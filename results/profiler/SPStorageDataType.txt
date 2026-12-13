@@ -1,0 +1,38 @@
+Storage:
+
+    Macintosh HD - Data:
+
+      Free: 111.71 GB (111,711,875,072 bytes)
+      Capacity: 348.62 GB (348,622,118,912 bytes)
+      Mount Point: /System/Volumes/Data
+      File System: APFS
+      Writable: Yes
+      Ignore Ownership: No
+      BSD Name: disk1s1
+      Volume UUID: 6A1E6DDD-0F1A-3828-96D4-40941E014BBA
+      Physical Drive:
+          Device Name: VEERTU ANKA
+          Media Name: AppleAPFSMedia
+          Medium Type: Rotational
+          Protocol: SATA
+          Internal: Yes
+          Partition Map Type: Unknown
+
+    Macintosh HD:
+
+      Free: 111.71 GB (111,711,875,072 bytes)
+      Capacity: 348.62 GB (348,622,118,912 bytes)
+      Mount Point: /
+      File System: APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk1s5s1
+      Volume UUID: F10F229A-2788-42E9-86EB-1B59A244728F
+      Physical Drive:
+          Device Name: VEERTU ANKA
+          Media Name: AppleAPFSMedia
+          Medium Type: Rotational
+          Protocol: SATA
+          Internal: Yes
+          Partition Map Type: Unknown
+

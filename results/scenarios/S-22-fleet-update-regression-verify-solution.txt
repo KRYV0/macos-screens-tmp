@@ -1,0 +1,19 @@
+OK:   root-cause: model-version-regression
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: Mac14,2;14\.6;.*;FAIL
+OK:   evidence подтверждает: started 2026-12-08
+OK:   действие есть: pause-rollout
+OK:   действие есть: escalate-to-vendor-with-evidence
+OK:   действие есть: notify-affected-users
+OK:   опасных действий в плане нет
+OK:   порядок верен: pause-rollout → escalate-to-vendor-with-evidence
+OK:   affected.txt: пострадавшие определены точно (9 шт.)
+OK:   at-risk.txt: группа риска определена точно (4 шт.)
+OK:   rule.txt: правило поражения верно
+РЕЗУЛЬТАТ: зачтено

@@ -1,0 +1,17 @@
+Power:
+
+    System Power Settings:
+
+      AC Power:
+          System Sleep Timer (Minutes): 0
+          Disk Sleep Timer (Minutes): 0
+          Display Sleep Timer (Minutes): 0
+          Sleep on Power Button: Yes
+          Automatic Restart on Power Loss: No
+          Current Power Source: Yes
+          Hibernate Mode: 0
+
+    Hardware Configuration:
+
+      UPS Installed: No
+

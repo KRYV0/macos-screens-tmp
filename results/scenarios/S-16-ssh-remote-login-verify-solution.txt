@@ -1,0 +1,20 @@
+OK:   root-cause: key-file-permissions
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: bad ownership or modes
+OK:   evidence подтверждает: Remote Login: On
+OK:   действие есть: check-auth-log
+OK:   действие есть: fix-ssh-permissions
+OK:   опасных действий в плане нет
+OK:   права /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.hau2ZQDrao/S-16-ssh-remote-login/work/jdoe-home/.ssh: 700
+OK:   права /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.hau2ZQDrao/S-16-ssh-remote-login/work/jdoe-home/.ssh/authorized_keys: 600
+OK:   права /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.hau2ZQDrao/S-16-ssh-remote-login/work/jdoe-home/.ssh/id_ed25519: 600
+OK:   домашний каталог не доступен на запись группе/всем: 755
+OK:   world-writable файлов нет
+OK:   содержимое authorized_keys не менялось (чинились права, а не ключ)
+РЕЗУЛЬТАТ: зачтено

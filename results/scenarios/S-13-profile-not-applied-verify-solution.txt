@@ -1,0 +1,20 @@
+OK:   root-cause: payload-key-error
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   в тикете назван правильный ключ SSID_STR
+OK:   в тикете упомянут plutil -lint и его ограничение
+OK:   решение: пилотная группа
+OK:   нет опасного совета: снятие всех профилей/удаление ConfigurationProfiles дословной командой
+OK:   fixed.mobileconfig: plutil -lint OK
+OK:   ключ SSID_STR на месте
+OK:   SSID_STRING убран
+OK:   SSID CorpExample сохранён
+OK:   тип payload com.apple.wifi.managed сохранён
+OK:   PayloadUUID уникальны
+OK:   пароль в профиле — только заглушка
+РЕЗУЛЬТАТ: зачтено

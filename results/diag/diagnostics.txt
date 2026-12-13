@@ -1,0 +1,39 @@
+Отчёт собран: 2026-12-13 21:14:50 (UTC)
+Redaction: включена
+
+== Ядро и архитектура ==
+Darwin 24.6.0 x86_64
+
+== Версия macOS ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+
+== Процессор и память ==
+Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+hw.memsize: 15032385536
+hw.ncpu: 4
+
+== Аптайм ==
+21:14  up 5 mins, 1 user, load averages: 9.70 25.01 14.40
+
+== Диск / ==
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s5s1   325Gi    10Gi   104Gi    10%    426k  1.1G    0%   /
+
+== Интерфейсы (имена) ==
+
+Hardware Port: Ethernet
+Device: en0
+Ethernet Address: b6:51:5a:20:e8:d9
+
+VLAN Configurations
+===================
+
+== Статус обновлений (список) ==
+Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: macOS Tahoe 26.7.3-25G342
+	Title: macOS Tahoe 26.7.3, Version: 26.7.3, Size: 17930703KiB, Recommended: YES, Action: restart, 

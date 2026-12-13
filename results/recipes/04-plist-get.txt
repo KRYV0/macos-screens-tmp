@@ -1,0 +1,12 @@
+
+== Проверка синтаксиса ==
+$ plutil -lint /System/Library/CoreServices/SystemVersion.plist
+/System/Library/CoreServices/SystemVersion.plist: OK
+
+== plutil -extract (формат raw) ==
+$ plutil -extract ProductVersion raw -o - /System/Library/CoreServices/SystemVersion.plist
+15.8.3
+
+== PlistBuddy (ключи через двоеточие) ==
+$ /usr/libexec/PlistBuddy -c Print :ProductVersion /System/Library/CoreServices/SystemVersion.plist
+15.8.3

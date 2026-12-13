@@ -1,0 +1,8 @@
+Software:
+
+    System Software Overview:
+
+      System Version: macOS 15.8.3 (24H241)
+      Kernel Version: Darwin 24.6.0
+      Time since boot: 1 minute, 49 seconds
+

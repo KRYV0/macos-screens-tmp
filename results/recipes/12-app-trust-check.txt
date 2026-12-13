@@ -1,0 +1,30 @@
+
+== codesign --verify (глубокая, строгая) ==
+$ codesign --verify --deep --strict --verbose=2 /System/Applications/Calculator.app
+/System/Applications/Calculator.app: valid on disk
+/System/Applications/Calculator.app: satisfies its Designated Requirement
+
+== codesign -dv: ключевые поля ==
+Identifier=com.apple.calculator
+Format=app bundle with Mach-O universal (x86_64 arm64e)
+CodeDirectory v=20400 size=13037 flags=0x0(none) hashes=397+7 location=embedded
+Signature size=4442
+Authority=Software Signing
+Authority=Apple Code Signing Certification Authority
+Authority=Apple Root CA
+TeamIdentifier=not set
+
+== spctl --assess --type execute ==
+$ spctl --assess --type execute -vv /System/Applications/Calculator.app
+/System/Applications/Calculator.app: accepted
+source=Apple System
+origin=Software Signing
+
+== Атрибут карантина ==
+(атрибута com.apple.quarantine нет)
+
+== stapler validate (наличие приклеенного тикета нотаризации) ==
+$ xcrun stapler validate /System/Applications/Calculator.app
+Processing: /System/Applications/Calculator.app
+Calculator.app does not have a ticket stapled to it.
+[код возврата 65]

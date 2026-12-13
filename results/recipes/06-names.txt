@@ -1,0 +1,5 @@
+ComputerName   iad20-fj925-5b546c51-e70d-4e2f-b42d-89ddeb06a3aa-2A88CA9BBD4A
+HostName       iad20-fj925-5b546c51-e70d-4e2f-b42d-89ddeb06a3aa-2A88CA9BBD4A.local
+LocalHostName  iad20-fj925-5b546c51-e70d-4e2f-b42d-89ddeb06a3aa-2A88CA9BBD4A
+hostname       iad20-fj925-5b546c51-e70d-4e2f-b42d-89ddeb06a3aa-2A88CA9BBD4A.local
+hostname -s    iad20-fj925-5b546c51-e70d-4e2f-b42d-89ddeb06a3aa-2A88CA9BBD4A

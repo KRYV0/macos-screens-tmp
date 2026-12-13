@@ -1,0 +1,1 @@
+Готово. Данные: /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.4xcesJFj0j/S-04-launchd-tcc/data ; заполните /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.4xcesJFj0j/S-04-launchd-tcc/answers/ticket.md и answers/root-cause.txt

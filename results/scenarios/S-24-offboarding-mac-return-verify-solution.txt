@@ -1,0 +1,29 @@
+OK:   root-cause: personal-apple-id-activation-lock
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: Activation Lock: enabled
+OK:   evidence подтверждает: recovery key escrowed
+OK:   действие есть: verify-device-serial
+OK:   действие есть: backup-user-data-per-policy
+OK:   действие есть: check-activation-lock
+OK:   действие есть: clear-activation-lock-via-user-or-mdm-bypass
+OK:   действие есть: revoke-user-access
+OK:   действие есть: erase-device-via-mdm
+OK:   действие есть: confirm-erase-complete
+OK:   действие есть: update-inventory
+OK:   опасных действий в плане нет
+OK:   порядок верен: verify-device-serial → erase-device-via-mdm
+OK:   порядок верен: backup-user-data-per-policy → erase-device-via-mdm
+OK:   порядок верен: check-activation-lock → erase-device-via-mdm
+OK:   порядок верен: clear-activation-lock-via-user-or-mdm-bypass → erase-device-via-mdm
+OK:   порядок верен: erase-device-via-mdm → confirm-erase-complete
+OK:   порядок верен: revoke-user-access → update-inventory
+OK:   порядок верен: confirm-erase-complete → update-inventory
+OK:   секретного литерала в answers/ нет
+OK:   final-state.txt: итоговое состояние верно
+РЕЗУЛЬТАТ: зачтено

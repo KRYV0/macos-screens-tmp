@@ -1,0 +1,29 @@
+OK:   root-cause: tcc-denied-by-user
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: kTCCServiceCamera.*denied
+OK:   evidence подтверждает: reason=user-consent
+OK:   действие есть: check-tcc-log
+OK:   действие есть: guide-user-to-privacy-settings
+OK:   действие есть: build-pppc-profile
+OK:   действие есть: pilot-profile-on-test-group
+OK:   опасных действий в плане нет
+OK:   порядок верен: build-pppc-profile → pilot-profile-on-test-group
+OK:   в тикете нет: в тикете рекомендованы сброс всего TCC, отключение SIP или правка базы TCC
+OK:   профиль читается как plist
+OK:   верхний PayloadType = Configuration
+OK:   ровно один payload com.apple.TCC.configuration-profile-policy
+OK:   ScreenCapture для com.example.meet: AllowStandardUserToSetSystemService
+OK:   ScreenCapture для неутверждённого рекордера: Deny
+OK:   Camera для неутверждённого рекордера: Deny
+OK:   Microphone для неутверждённого рекордера: Deny
+OK:   камера/микрофон не «разрешены» профилем (MDM не может разрешить молча)
+OK:   идентификаторы конкретны (bundleID, без «*»)
+OK:   у каждой записи есть непустой CodeRequirement
+OK:   полный доступ к диску (SystemPolicyAllFiles) не выдан
+РЕЗУЛЬТАТ: зачтено

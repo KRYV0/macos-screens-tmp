@@ -1,0 +1,24 @@
+ФАЙЛ	LABEL	ПРОГРАММА	RUNATLOAD
+/Users/runner/Library/LaunchAgents/hca.plist	runner-provisioner	/opt/hca/start_hca.sh	true
+/Library/LaunchAgents/com.veertu.anka.addons.ankacp.plist	com.veertu.anka.addons.ankacp	/Library/Application Support/Veertu/Anka/addons/ankacpd	true
+/Library/LaunchAgents/com.veertu.anka.addons.ankarun.plist	com.veertu.anka.addons.ankarun	/Library/Application Support/Veertu/Anka/addons/ankarund	true
+/Library/LaunchAgents/com.veertu.anka.addons.copypaste.plist	com.veertu.anka.addons.copypaste	/Library/Application Support/Veertu/Anka/addons/copypaste	true
+/Library/LaunchAgents/com.veertu.anka.addons.locale.plist	com.veertu.anka.addons.locale	/usr/bin/defaults	true
+/Library/LaunchAgents/com.veertu.anka.addons.screenunsaver.plist	com.veertu.anka.addons.screenunsaver	/usr/bin/defaults	true
+/Library/LaunchDaemons/change_hostname.plist	change-hostname	/usr/local/bin/change_hostname.sh	true
+/Library/LaunchDaemons/com.veertu.anka.addons.ankaupd.plist	com.veertu.anka.addons.ankaupd	/Library/Application Support/Veertu/Anka/addons/ankaupd.sh	true
+/Library/LaunchDaemons/com.veertu.anka.addons.plist	com.veertu.anka.addons	/Library/Application Support/Veertu/Anka/addons/addonsd	true
+/Library/LaunchDaemons/com.veertu.anka.addons.proxy.plist	com.veertu.anka.addons.proxy	/Library/Application Support/Veertu/Anka/addons/proxyd	true
+/Library/LaunchDaemons/com.veertu.anka.addons.ssh.plist	com.veertu.anka.addons.ssh	/bin/launchctl	true
+/Library/LaunchDaemons/com.veertu.anka.addons.systemsetup.plist	com.veertu.anka.addons.systemsetup	/usr/sbin/systemsetup	true
+/Library/LaunchDaemons/SessionManagerPlugin.plist	session-manager-plugin	-	-
+
+== Отключённые сервисы текущего пользователя (первые 20 строк) ==
+
+	disabled services = {
+		"com.apple.Siri.agent" => disabled
+		"com.apple.FolderActionsDispatcher" => disabled
+		"com.apple.notificationcenterui.agent" => disabled
+		"com.apple.appleseed.seedusaged.postinstall" => disabled
+		"com.apple.ScriptMenuApp" => disabled
+	}

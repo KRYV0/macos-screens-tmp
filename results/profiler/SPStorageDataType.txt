@@ -1,0 +1,68 @@
+Storage:
+
+    Data:
+
+      Free: 102.57 GB (102,572,371,968 bytes)
+      Capacity: 343.07 GB (343,073,095,680 bytes)
+      Mount Point: /System/Volumes/Data
+      File System: APFS
+      Writable: Yes
+      Ignore Ownership: No
+      BSD Name: disk2s5
+      Volume UUID: 2EE0BDFC-4550-4A09-BBFD-70DD50FC16FA
+      Physical Drive:
+          Media Name: AppleAPFSMedia
+          Medium Type: SSD
+          Internal: Yes
+          Partition Map Type: Unknown
+
+    RevivalC13M302392.UC_SIRI_ASR_ASSISTANT_EN_US_EN_US_MACVM_Cryptex:
+
+      Free: 22.2 MB (22,228,992 bytes)
+      Capacity: 545.3 MB (545,259,520 bytes)
+      Mount Point: /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/c10eb90af2d4996616c3cd0f6bac0833eb4925fa.asset/.AssetData
+      File System: Case-sensitive APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk4s1
+      Volume UUID: 5619C7BA-DE04-4110-B04E-15DD4710CA2A
+      Physical Drive:
+          Device Name: Disk Image
+          Media Name: AppleAPFSMedia
+          Protocol: Disk Image
+          Internal: No
+          Partition Map Type: Unknown
+
+    Creedence11M6270.SECUREPKITRUSTSTOREASSETS_SECUREPKITRUSTSTORE_Cryptex:
+
+      Free: 3.1 MB (3,149,824 bytes)
+      Capacity: 4.2 MB (4,194,304 bytes)
+      Mount Point: /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData
+      File System: Case-sensitive APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk6s1
+      Volume UUID: A4B97E21-47AA-4E5E-A5D5-1F7563C37536
+      Physical Drive:
+          Device Name: Disk Image
+          Media Name: AppleAPFSMedia
+          Protocol: Disk Image
+          Internal: No
+          Partition Map Type: Unknown
+
+    Macintosh HD:
+
+      Free: 102.57 GB (102,572,371,968 bytes)
+      Capacity: 343.07 GB (343,073,095,680 bytes)
+      Mount Point: /
+      File System: APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk2s1s1
+      Volume UUID: EE4C17BD-DB67-4481-AAF9-80A45B4D1D2D
+      Physical Drive:
+          Media Name: AppleAPFSMedia
+          Medium Type: SSD
+          Internal: Yes
+          Partition Map Type: Unknown
+

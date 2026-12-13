@@ -1,0 +1,5 @@
+ComputerName   sjc22-bt147-e47b2cff-0a13-42bf-aa07-dc4b8619d6d9-8A77964D1F75
+HostName       sjc22-bt147-e47b2cff-0a13-42bf-aa07-dc4b8619d6d9-8A77964D1F75.local
+LocalHostName  sjc22-bt147-e47b2cff-0a13-42bf-aa07-dc4b8619d6d9-8A77964D1F75
+hostname       sjc22-bt147-e47b2cff-0a13-42bf-aa07-dc4b8619d6d9-8A77964D1F75.local
+hostname -s    sjc22-bt147-e47b2cff-0a13-42bf-aa07-dc4b8619d6d9-8A77964D1F75

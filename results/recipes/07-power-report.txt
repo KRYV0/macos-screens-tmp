@@ -1,0 +1,44 @@
+
+== Текущие настройки ==
+$ pmset -g
+System-wide power settings:
+Currently in use:
+ powernap             1
+ sleep                0 (sleep prevented by addonsd, powerd)
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ tcpkeepalive         1
+ disksleep            0
+ standby              0
+ displaysleep         0 (display sleep prevented by addonsd)
+
+== Источник питания и батарея ==
+$ pmset -g batt
+Now drawing from 'AC Power'
+
+== Блокировки сна (assertions) ==
+2026-12-13 21:14:11 +0000 
+Assertion status system-wide:
+   BackgroundTask                 0
+   PreventDiskIdle                1
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    1
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            1
+Listed by owning process:
+   pid 274(addonsd): [0x0000000d00018029] 00:02:07 PreventUserIdleSystemSleep named: "Anka sleeplessness"  
+   pid 274(addonsd): [0x0000000d00058028] 00:02:07 NoDisplaySleepAssertion named: "Anka sleeplessness"  
+   pid 274(addonsd): [0x0000000d000f802a] 00:02:07 PreventDiskIdle named: "Anka sleeplessness"  
+   pid 274(addonsd): [0x0000000d0011802b] 00:02:07 NetworkClientActive named: "Anka sleeplessness"  
+   pid 157(WindowServer): [0x0000000e0009802d] 00:02:07 UserIsActive named: "com.apple.iohideventsystem.queue.tickle.nxevent service:IOHIDSystem pid:350 process:Dock"  
+   pid 114(mds): [0x00000029000b809c] 00:01:40 BackgroundTask named: "com.apple.metadata.mds.power"  
+   pid 99(powerd): [0x0000000800018000] 00:02:12 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 99(powerd): [0x0000000800098001] 00:02:12 UserIsActive named: "com.apple.powerd.ws.initialize"  
+   pid 410(mds_stores): [0x0000002b000b80a1] 00:01:38 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+Kernel Assertions: 0x4=USB
+   id=501  level=255 0x4=USB creat= description=com.apple.usb.externaldevice.0ca00000 owner=Virtual USB Digitizer
+   id=502  level=255 0x4=USB creat= description=com.apple.usb.externaldevice.0c900000 owner=Virtual USB Keyboard

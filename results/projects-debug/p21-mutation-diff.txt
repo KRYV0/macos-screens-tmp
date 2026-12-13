@@ -1,0 +1,4 @@
+47c47
+< if [ -n "$out" ]; then collect 2>&1 | scrub > "$out"; else collect 2>&1 | scrub; fi
+---
+> if [ -n "$out" ]; then collect 2>&1 | cat > "$out"; else collect 2>&1 | scrub; fi

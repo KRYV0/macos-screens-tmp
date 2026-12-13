@@ -1,0 +1,311 @@
+Отчёт: 2026-12-13 05:04:24 (UTC)
+
+== ОС ==
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+[exit 0]
+
+== Ядро и архитектура ==
+$ uname -srm
+Darwin 27.0.0 arm64
+[exit 0]
+
+== Оболочка ==
+$ bash -c echo "SHELL=$SHELL"; zsh --version
+SHELL=/bin/bash
+zsh 5.9 (arm64-apple-darwin26.0)
+[exit 0]
+
+== PID 1 ==
+$ ps -o pid,ppid,comm -p 1
+  PID  PPID COMM
+    1     0 /sbin/launchd
+[exit 0]
+
+== Диск / ==
+$ df -h /
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s1s1   190Gi    13Gi    45Gi    22%    484k  474M    0%   /
+[exit 0]
+
+== Тома ==
+$ diskutil list
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *209.4 GB   disk0
+   1:             Apple_APFS_ISC Container disk1         524.3 MB   disk0s1
+   2:                 Apple_APFS Container disk2         203.5 GB   disk0s2
+   3:        Apple_APFS_Recovery                         5.4 GB     disk0s3
+
+/dev/disk2 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +203.5 GB   disk2
+                                 Physical Store disk0s2
+   1:                APFS Volume Macintosh HD            13.7 GB    disk2s1
+   2:              APFS Snapshot com.apple.os.update-... 13.7 GB    disk2s1s1
+   3:                APFS Volume Preboot                 10.7 GB    disk2s2
+   4:                APFS Volume Recovery                1.5 GB     disk2s3
+   5:                APFS Volume Data                    128.9 GB   disk2s5
+   6:                APFS Volume VM                      20.5 KB    disk2s6
+
+[exit 0]
+
+== Тома APFS ==
+$ diskutil apfs list
+APFS Containers (3 found)
+|
++-- Container disk2 818BAEA9-8396-43A7-865C-2D5969A6897A
+|   ====================================================
+|   APFS Container Reference:     disk2
+|   Size (Capacity Ceiling):      203486658560 B (203.5 GB)
+|   Capacity In Use By Volumes:   154978865152 B (155.0 GB) (76.2% used)
+|   Capacity Not Allocated:       48507793408 B (48.5 GB) (23.8% free)
+|   |
+|   +-< Physical Store disk0s2 747F8806-55F0-4DA4-A357-0BF48084C683
+|   |   -----------------------------------------------------------
+|   |   APFS Physical Store Disk:   disk0s2
+|   |   Size:                       203486658560 B (203.5 GB)
+|   |
+|   +-> Volume disk2s1 5B125E01-05B8-4D68-8B18-E2F8C2FF3AFD
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s1 (System)
+|   |   Name:                      Macintosh HD (Case-insensitive)
+|   |   Mount Point:               Not Mounted
+|   |   Capacity Consumed:         13653508096 B (13.7 GB)
+|   |   Sealed:                    Yes
+|   |   FileVault:                 No
+|   |   |
+|   |   Snapshot:                  D00E65B3-FBD3-4698-8D76-972E9FA32A4C
+|   |   Snapshot Disk:             disk2s1s1
+|   |   Snapshot Mount Point:      /
+|   |   Snapshot Sealed:           Yes
+|   |
+|   +-> Volume disk2s2 943AC116-E1B6-4B3A-AAAE-0590B6303926
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s2 (Preboot)
+|   |   Name:                      Preboot (Case-insensitive)
+|   |   Mount Point:               /System/Volumes/Preboot
+|   |   Capacity Consumed:         10730655744 B (10.7 GB)
+|   |   Sealed:                    No
+|   |   FileVault:                 No
+|   |
+|   +-> Volume disk2s3 8BC41399-0463-4EFF-B285-A7CB5ADB9EFE
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s3 (Recovery)
+|   |   Name:                      Recovery (Case-insensitive)
+|   |   Mount Point:               Not Mounted
+|   |   Capacity Consumed:         1495040000 B (1.5 GB)
+|   |   Sealed:                    No
+|   |   FileVault:                 No
+|   |
+|   +-> Volume disk2s5 D9E48A93-490F-4E51-A138-45C41519285A
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s5 (Data)
+|   |   Name:                      Data (Case-insensitive)
+|   |   Mount Point:               /System/Volumes/Data
+|   |   Capacity Consumed:         128965861376 B (129.0 GB)
+|   |   Sealed:                    No
+|   |   FileVault:                 No
+|   |
+|   +-> Volume disk2s6 8052FEAB-DD54-486E-8E44-AE4CC77C6C1A
+|       ---------------------------------------------------
+|       APFS Volume Disk (Role):   disk2s6 (VM)
+|       Name:                      VM (Case-insensitive)
+|       Mount Point:               /System/Volumes/VM
+|       Capacity Consumed:         20480 B (20.5 KB)
+|       Sealed:                    No
+|       FileVault:                 No
+[exit 0]
+
+== SIP ==
+$ csrutil status
+System Integrity Protection status: disabled.
+[exit 0]
+
+== FileVault ==
+$ fdesetup status
+FileVault is Off.
+[exit 0]
+
+== Gatekeeper ==
+$ spctl --status
+assessments enabled
+[exit 0]
+
+== Время работы ==
+$ uptime
+ 5:04  up 3 mins, 1 user, load averages: 20.43 30.75 15.50
+[exit 0]
+
+== Сетевые порты (имена) ==
+$ networksetup -listallhardwareports
+
+Hardware Port: Ethernet
+Device: en0
+Ethernet Address: 46:c0:d4:6a:94:b1
+
+Hardware Port: Ethernet Adapter (en1)
+Device: en1
+Ethernet Address: ca:f1:0d:83:fc:bb
+
+VLAN Configurations
+===================
+[exit 0]
+
+== Сетевые сервисы ==
+$ networksetup -listallnetworkservices
+An asterisk (*) denotes that a network service is disabled.
+Ethernet
+[exit 0]
+
+== DNS системы ==
+$ scutil --dns
+DNS configuration
+
+resolver #1
+  nameserver[0] : 192.168.64.1
+  if_index : 7 (en0)
+  flags    : Request A records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+
+resolver #2
+  domain   : local
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300000
+
+resolver #3
+  domain   : 254.169.in-addr.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300200
+
+resolver #4
+  domain   : 8.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300400
+
+resolver #5
+  domain   : 9.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300600
+
+resolver #6
+  domain   : a.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300800
+
+resolver #7
+  domain   : b.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 301000
+
+DNS configuration (for scoped queries)
+
+resolver #1
+  nameserver[0] : 192.168.64.1
+  if_index : 7 (en0)
+  flags    : Scoped, Request A records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+[exit 0]
+
+== Маршрут по умолчанию ==
+$ route -n get default
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.64.1
+  interface: en0
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500         0 
+[exit 0]
+
+== Версия sed (BSD или GNU?) ==
+$ bash -c sed --version 2>&1 | head -1 || true
+sed: illegal option -- -
+[exit 0]
+
+== Версия bash ==
+$ bash --version
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+Copyright (C) 2007 Free Software Foundation, Inc.
+[exit 0]
+
+== Профили ==
+$ profiles list
+runner[1] attribute: profileIdentifier: com.apple.ManagedSettings.macOS.7BE22211-B222-4C33-9D44-110000000055
+There are 1 user configuration profiles installed for 'runner'
+[exit 0]
+
+== Системные расширения ==
+$ systemextensionsctl list
+0 extension(s)
+[exit 0]
+
+== Время загрузки Time Machine (статус) ==
+$ tmutil status
+Backup session status:
+{
+    ClientID = "com.apple.backupd";
+    Running = 0;
+}
+[exit 0]
+
+== Железо (первые строки) ==
+$ bash -c system_profiler SPHardwareDataType | head -20
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: Apple Virtual Machine 1
+      Model Identifier: VirtualMac2,1
+      Model Number: VM0001LL/A
+      Chip: Apple M1 (Virtual)
+      Total Number of Cores: 3
+      Memory: 7 GB
+      System Firmware Version: 20457.1.29
+      OS Loader Version: 20457.1.29
+      Serial Number (system): ZP2RLCNLV6
+      Hardware UUID: C5A3496E-6140-5911-9168-E007A05F9861
+      Provisioning UDID: 448c1bb79d2cbcd8b3d4392269cbfd6f62b62603
+      Activation Lock Status: Disabled
+
+[exit 0]
+
+== Версия plutil ==
+$ bash -c plutil -help 2>&1 | head -3
+plutil: [command_option] [other_options] file...
+The file '-' means stdin
+Running in Swift mode
+[exit 0]
+
+== Версия git ==
+$ git --version
+git version 2.56.1
+[exit 0]
+
+== Python ==
+$ bash -c python3 --version
+Python 3.15.2
+[exit 0]
+
+== Конец отчёта ==

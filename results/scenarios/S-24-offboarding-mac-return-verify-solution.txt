@@ -1,0 +1,2 @@
+OK:   root-cause: personal-apple-id-activation-lock
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-24-offboarding-mac-return/../_scenario_ext.sh: line 25: hÂ: unbound variable

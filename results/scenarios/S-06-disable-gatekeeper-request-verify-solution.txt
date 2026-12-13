@@ -1,0 +1,2 @@
+OK:   root-cause: unsigned-untrusted-source
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-06-disable-gatekeeper-request/../_scenario_lib.sh: line 49: hÂ: unbound variable

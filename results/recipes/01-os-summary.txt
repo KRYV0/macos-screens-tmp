@@ -1,0 +1,30 @@
+
+== ОС ==
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+== Архитектура процесса и модель ==
+$ uname -m
+arm64
+$ sysctl -n hw.model
+VirtualMac2,1
+$ sysctl -n sysctl.proc_translated
+0
+
+== Аппаратная сводка (без идентификаторов) ==
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: Apple Virtual Machine 1
+      Model Identifier: VirtualMac2,1
+      Model Number: VM0001LL/A
+      Chip: Apple M1 (Virtual)
+      Total Number of Cores: 3
+      Memory: 7 GB
+      System Firmware Version: 20457.1.29
+      OS Loader Version: 20457.1.29
+      Activation Lock Status: Disabled
+

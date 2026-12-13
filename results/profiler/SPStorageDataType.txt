@@ -1,0 +1,51 @@
+Storage:
+
+    Data:
+
+      Free: 48.65 GB (48,648,364,032 bytes)
+      Capacity: 203.49 GB (203,486,658,560 bytes)
+      Mount Point: /System/Volumes/Data
+      File System: APFS
+      Writable: Yes
+      Ignore Ownership: No
+      BSD Name: disk2s5
+      Volume UUID: D9E48A93-490F-4E51-A138-45C41519285A
+      Physical Drive:
+          Media Name: AppleAPFSMedia
+          Medium Type: SSD
+          Internal: Yes
+          Partition Map Type: Unknown
+
+    Creedence11M6270.SECUREPKITRUSTSTOREASSETS_SECUREPKITRUSTSTORE_Cryptex:
+
+      Free: 3.1 MB (3,149,824 bytes)
+      Capacity: 4.2 MB (4,194,304 bytes)
+      Mount Point: /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData
+      File System: Case-sensitive APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk4s1
+      Volume UUID: A4B97E21-47AA-4E5E-A5D5-1F7563C37536
+      Physical Drive:
+          Device Name: Disk Image
+          Media Name: AppleAPFSMedia
+          Protocol: Disk Image
+          Internal: No
+          Partition Map Type: Unknown
+
+    Macintosh HD:
+
+      Free: 48.65 GB (48,648,364,032 bytes)
+      Capacity: 203.49 GB (203,486,658,560 bytes)
+      Mount Point: /
+      File System: APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk2s1s1
+      Volume UUID: D00E65B3-FBD3-4698-8D76-972E9FA32A4C
+      Physical Drive:
+          Media Name: AppleAPFSMedia
+          Medium Type: SSD
+          Internal: Yes
+          Partition Map Type: Unknown
+

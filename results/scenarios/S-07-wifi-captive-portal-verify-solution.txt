@@ -1,0 +1,2 @@
+OK:   root-cause: captive-portal
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-07-wifi-captive-portal/../_scenario_s07_15.sh: line 33: hÂ: unbound variable

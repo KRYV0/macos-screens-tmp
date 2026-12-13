@@ -1,0 +1,151 @@
+== PATH=/usr/bin:/bin:/usr/sbin:/sbin
+== bash: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+
+== test-labs.sh
+== 04-01-backup-restore
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  ok   эталон зачтён
+  ok   cleanup
+  ok   каталог удалён
+== 05-01-shell-basics
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  ok   эталон зачтён
+  ok   cleanup
+  ok   каталог удалён
+== 06-01-permissions
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== 07-01-processes
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  ok   эталон зачтён
+  ok   cleanup
+  ok   каталог удалён
+== 08-01-net-check
+Нужна команда: timeout
+  BAD  setup (ожидался 0, получен 1)
+  ok   пустая работа не зачтена
+/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.c5VImCNtpW/labs/linux-vm/08-01-net-check//solution/solve.sh: line 7: /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.bcztqgpkaG/08-01-net-check/answers/check.sh: No such file or directory
+  BAD  эталонное решение выполнено (ожидался 0, получен 1)
+  BAD  эталон зачтён (ожидался 0, получен 2)
+  ok   cleanup
+  ok   каталог удалён
+== S-01-dns-after-vpn
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== S-02-slow-after-update
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== S-03-disk-full
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== S-04-launchd-tcc
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== S-05-link-local-wifi
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+== S-06-disable-gatekeeper-request
+  ok   setup
+  ok   пустая работа не зачтена
+  ok   эталонное решение выполнено
+  BAD  эталон зачтён (ожидался 0, получен 1)
+  ok   cleanup
+  ok   каталог удалён
+  ok   S-01-dns-after-vpn: неверная первопричина не зачтена
+  ok   S-01-dns-after-vpn: секрет в тикете не зачтён
+  ok   S-02-slow-after-update: неверная первопричина не зачтена
+  ok   S-02-slow-after-update: секрет в тикете не зачтён
+  ok   S-03-disk-full: неверная первопричина не зачтена
+  ok   S-03-disk-full: секрет в тикете не зачтён
+  ok   S-04-launchd-tcc: неверная первопричина не зачтена
+  ok   S-04-launchd-tcc: секрет в тикете не зачтён
+  ok   S-05-link-local-wifi: неверная первопричина не зачтена
+  ok   S-05-link-local-wifi: секрет в тикете не зачтён
+  ok   S-06-disable-gatekeeper-request: неверная первопричина не зачтена
+  ok   S-06-disable-gatekeeper-request: секрет в тикете не зачтён
+  ok   cleanup не трогает каталог без маркера
+  ok   setup не перезаписывает чужой каталог
+ЕСТЬ ОШИБКИ
+
+== collect-diagnostics.sh (ветка macOS)
+Отчёт собран: 2026-12-13 03:36:22 (UTC)
+Redaction: включена
+
+== Ядро и архитектура ==
+Darwin 25.6.0 arm64
+
+== Версия macOS ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+
+== Процессор и память ==
+Apple M1 (Virtual)
+hw.memsize: 7516192768
+hw.ncpu: 3
+
+== Аптайм ==
+ 3:36  up 11 mins, 1 user, load averages: 0.79 8.49 11.12
+
+== Диск / ==
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s1s1   320Gi    12Gi    96Gi    11%    459k  1.0G    0%   /
+
+== Интерфейсы (имена) ==
+
+Hardware Port: Ethernet
+Device: en0
+Ethernet Address: c2:24:2c:06:33:ca
+
+Hardware Port: Ethernet Adapter (en1)
+Device: en1
+Ethernet Address: 46:9e:f9:6e:10:29
+
+VLAN Configurations
+===================
+
+== Статус обновлений (список) ==
+Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: macOS 27.2.1-26B131
+	Title: macOS 27.2.1, Version: 27.2.1, Size: 17362949KiB, Recommended: YES, Action: restart, 
+
+== check_plist.py
+OK   configs/com.example.hello.plist: Label, ProgramArguments, RunAtLoad, StandardOutPath, StartInterval
+OK   configs/example-wifi.mobileconfig: PayloadContent, PayloadDisplayName, PayloadIdentifier, PayloadType, PayloadUUID, PayloadVersion
+
+== plutil -lint (настоящая проверка)
+configs/com.example.hello.plist: OK
+configs/example-wifi.mobileconfig: OK

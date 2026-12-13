@@ -1,0 +1,2 @@
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-03-disk-full/../_scenario_lib.sh: line 5: /Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-03-disk-full/../../linux-vm/_lib.sh: No such file or directory
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-03-disk-full//cleanup.sh: line 6: remove_lab: command not found

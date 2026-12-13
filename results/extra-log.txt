@@ -1,0 +1,86 @@
+09:57:43 тёмная тема: defaults + osascript + перезапуск оболочки
+09:57:51 AppleInterfaceStyle=Dark
+09:57:55 снято 01-desktop
+09:57:59 снято 30-osascript-dialog
+09:58:04 снято 31-osascript-alert
+09:58:07 снято 32-osascript-notification
+09:58:16 снято 33-terminal-man-top
+09:58:30 снято 34-terminal-sudo-defaults
+09:58:38 снято 40-pane-wifi
+09:58:44 снято 41-pane-bluetooth
+09:58:51 снято 42-pane-displays
+09:58:57 снято 43-pane-lock-screen
+09:59:03 снято 44-pane-touch-id
+09:59:10 снято 45-pane-notifications
+09:59:16 снято 46-pane-keyboard
+09:59:23 снято 47-pane-accessibility
+09:59:29 снято 48-pane-screen-time
+09:59:35 снято 49-pane-printers
+09:59:42 снято 50-pane-date-time
+09:59:48 снято 51-pane-language-region
+09:59:54 снято 52-pane-startup-disk
+10:00:01 снято 53-pane-transfer-reset
+10:00:07 снято 54-pane-passwords
+10:00:14 снято 55-pane-internet-accounts
+10:00:20 снято 56-pane-battery
+10:00:26 снято 57-pane-desktop-dock
+10:00:33 снято 58-pane-sound
+10:00:39 снято 59-pane-filevault
+10:00:45 снято 60-pane-full-disk-access
+10:00:52 снято 61-pane-camera
+10:00:58 снято 62-pane-automation
+10:01:05 снято 63-pane-accessibility-privacy
+10:01:19 снято 70-setup-assistant
+10:01:26 снято 71-connect-to-server-attempt
+information window of application file Safari.app of folder Applications of folder System of folder App of folder Cryptexes of disk Preboot
+10:01:33 снято 72-get-info-safari
+10:01:38 снято 73-package-contents
+10:01:43 снято 74-coreservices
+10:01:52 снято 75-sysinfo-default
+10:01:58 снято 76-disk-utility
+10:02:07 снято 77-activity-monitor
+10:02:17 снято 78-console
+10:02:25 снято 79-terminal-empty
+10:02:26 тема: AppleInterfaceStyle=Dark
+total 11888
+-rw-r--r--@ 1 runner  staff   77484 Dec 13 09:57 01-desktop.png
+-rw-r--r--@ 1 runner  staff   87292 Dec 13 09:57 30-osascript-dialog.png
+-rw-r--r--@ 1 runner  staff   95281 Dec 13 09:58 31-osascript-alert.png
+-rw-r--r--@ 1 runner  staff   78369 Dec 13 09:58 32-osascript-notification.png
+-rw-r--r--@ 1 runner  staff  184822 Dec 13 09:58 33-terminal-man-top.png
+-rw-r--r--@ 1 runner  staff  139299 Dec 13 09:58 34-terminal-sudo-defaults.png
+-rw-r--r--@ 1 runner  staff  158926 Dec 13 09:58 40-pane-wifi.png
+-rw-r--r--@ 1 runner  staff  141353 Dec 13 09:58 41-pane-bluetooth.png
+-rw-r--r--@ 1 runner  staff  171258 Dec 13 09:58 42-pane-displays.png
+-rw-r--r--@ 1 runner  staff  166507 Dec 13 09:58 43-pane-lock-screen.png
+-rw-r--r--@ 1 runner  staff  134431 Dec 13 09:59 44-pane-touch-id.png
+-rw-r--r--@ 1 runner  staff  177511 Dec 13 09:59 45-pane-notifications.png
+-rw-r--r--@ 1 runner  staff  169623 Dec 13 09:59 46-pane-keyboard.png
+-rw-r--r--@ 1 runner  staff  164079 Dec 13 09:59 47-pane-accessibility.png
+-rw-r--r--@ 1 runner  staff  178411 Dec 13 09:59 48-pane-screen-time.png
+-rw-r--r--@ 1 runner  staff  136136 Dec 13 09:59 49-pane-printers.png
+-rw-r--r--@ 1 runner  staff  149656 Dec 13 09:59 50-pane-date-time.png
+-rw-r--r--@ 1 runner  staff  171880 Dec 13 09:59 51-pane-language-region.png
+-rw-r--r--@ 1 runner  staff  146978 Dec 13 09:59 52-pane-startup-disk.png
+-rw-r--r--@ 1 runner  staff  147207 Dec 13 10:00 53-pane-transfer-reset.png
+-rw-r--r--@ 1 runner  staff  180064 Dec 13 10:00 54-pane-passwords.png
+-rw-r--r--@ 1 runner  staff  128268 Dec 13 10:00 55-pane-internet-accounts.png
+-rw-r--r--@ 1 runner  staff  134260 Dec 13 10:00 56-pane-battery.png
+-rw-r--r--@ 1 runner  staff  179583 Dec 13 10:00 57-pane-desktop-dock.png
+-rw-r--r--@ 1 runner  staff  169488 Dec 13 10:00 58-pane-sound.png
+-rw-r--r--@ 1 runner  staff  169545 Dec 13 10:00 59-pane-filevault.png
+-rw-r--r--@ 1 runner  staff  156843 Dec 13 10:00 60-pane-full-disk-access.png
+-rw-r--r--@ 1 runner  staff  129734 Dec 13 10:00 61-pane-camera.png
+-rw-r--r--@ 1 runner  staff  149503 Dec 13 10:00 62-pane-automation.png
+-rw-r--r--@ 1 runner  staff  174470 Dec 13 10:01 63-pane-accessibility-privacy.png
+-rw-r--r--@ 1 runner  staff   73048 Dec 13 10:01 70-setup-assistant.png
+-rw-r--r--@ 1 runner  staff   89303 Dec 13 10:01 71-connect-to-server-attempt.png
+-rw-r--r--@ 1 runner  staff  140827 Dec 13 10:01 72-get-info-safari.png
+-rw-r--r--@ 1 runner  staff  160556 Dec 13 10:01 73-package-contents.png
+-rw-r--r--@ 1 runner  staff  245406 Dec 13 10:01 74-coreservices.png
+-rw-r--r--@ 1 runner  staff  178523 Dec 13 10:01 75-sysinfo-default.png
+-rw-r--r--@ 1 runner  staff  156960 Dec 13 10:01 76-disk-utility.png
+-rw-r--r--@ 1 runner  staff  231131 Dec 13 10:02 77-activity-monitor.png
+-rw-r--r--@ 1 runner  staff  141110 Dec 13 10:02 78-console.png
+-rw-r--r--@ 1 runner  staff  142780 Dec 13 10:02 79-terminal-empty.png
+-rw-r--r--  1 runner  staff    1891 Dec 13 10:02 extra-log.txt

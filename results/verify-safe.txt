@@ -1,0 +1,645 @@
+verify-book-commands.sh режим=safe, 2026-12-13 02:04:01 UTC
+
+### S00 — версия ОС
+$ sw_vers; uname -srm; arch; sysctl -n hw.model; sysctl hw.memsize hw.ncpu
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 arm64
+arm64VirtualMac2,1
+hw.memsize: 7516192768
+hw.ncpu: 3
+
+[exit 0]
+
+### S02 — bash/zsh: слова и шаблоны
+$ bash -c 'n="Mac Book"; printf "[%s]\n" $n; ls *.nomatch 2>&1 | head -1'; zsh -c 'n="Mac Book"; printf "[%s]\n" $n; ls *.nomatch' 2>&1 | head -3
+[Mac]
+[Book]
+ls: *.nomatch: No such file or directory
+[Mac Book]
+zsh:1: no matches found: *.nomatch
+
+[exit 0]
+
+### S02b — type и PATH
+$ type cd ls; type -a echo; echo "$PATH"
+cd is a shell builtin
+ls is /bin/ls
+echo is a shell builtin
+echo is /bin/echo
+/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.3.0/bin:/opt/homebrew/opt/ruby@3.3/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
+
+[exit 0]
+
+### S03 — GNU-опции в BSD-утилитах
+$ ls --help 2>&1 | head -2; sed --version 2>&1 | head -1; stat -c "%a" /etc 2>&1 | head -1; date -d yesterday 2>&1 | head -1; readlink -f /tmp 2>&1 | head -1; du --max-depth=1 /etc 2>&1 | head -1; ps --forest 2>&1 | head -1; grep -P a /dev/null 2>&1 | head -1
+ls: unrecognized option `--help'
+usage: ls [-@ABCFGHILOPRSTUWXabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]
+sed: illegal option -- -
+stat: illegal option -- c
+date: illegal option -- d
+/private/tmp
+du: unrecognized option `--max-depth=1'
+ps: illegal option -- -
+grep: invalid option -- P
+
+[exit 0]
+
+### S03b — BSD-эквиваленты
+$ stat -f "%Lp %Sp" /etc; date -v-1d +%F; du -d 1 /etc 2>/dev/null | tail -1; sed -i "" "s/a/b/" /dev/null 2>&1 | head -1; printf "a\n" > "$T/f"; sed -i "" "s/a/b/" "$T/f"; cat "$T/f"; printf "a\n" > "$T/g"; sed -i "s/a/b/" "$T/g" 2>&1 | head -1
+755 lrwxr-xr-x
+2026-12-12
+0	/etc
+sed: /dev/null: in-place editing only works for regular files
+b
+sed: 1: "/var/folders/h1/3fttc54 ...": invalid command code f
+
+[exit 0]
+
+### S03c — коды возврата ls
+$ /bin/ls /nonexistent; echo "ls rc=$?"; true; echo "true=$?"; false; echo "false=$?"
+ls: /nonexistent: No such file or directory
+ls rc=1
+true=0
+false=1
+
+[exit 0]
+
+### S03d — mktemp
+$ mktemp; mktemp -t lab; mktemp -d "${TMPDIR:-/tmp}/lab.XXXXXX"
+/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/tmp.PHqlQIIjW1
+/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/lab.NhrGsPelVn
+/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T//lab.fyEvS9
+
+[exit 0]
+
+### S03e — сигналы и их номера
+$ kill -l | tr "\n" " " | head -c 400; echo; sleep 30 & p=$!; kill -STOP $p; ps -o pid,stat,comm -p $p | tail -1; kill -CONT $p; ps -o stat= -p $p; kill -TERM $p; wait $p; echo "wait rc=$?"
+ 1) SIGHUP	 2) SIGINT	 3) SIGQUIT	 4) SIGILL  5) SIGTRAP	 6) SIGABRT	 7) SIGEMT	 8) SIGFPE  9) SIGKILL	10) SIGBUS	11) SIGSEGV	12) SIGSYS 13) SIGPIPE	14) SIGALRM	15) SIGTERM	16) SIGURG 17) SIGSTOP	18) SIGTSTP	19) SIGCONT	20) SIGCHLD 21) SIGTTIN	22) SIGTTOU	23) SIGIO	24) SIGXCPU 25) SIGXFSZ	26) SIGVTALRM	27) SIGPROF	28) SIGWINCH 29) SIGINFO	30) SIGUSR1	31) SIGUSR2	 
+ 2930 T<   /bin/bash
+U<  
+/bin/bash: line 1:  2930 Terminated: 15          sleep 30
+wait rc=143
+
+[exit 0]
+
+### S03f — ps BSD-синтаксис
+$ ps -ax -o pid,ppid,comm | head -4; ps aux | head -2
+  PID  PPID COMM
+    1     0 /sbin/launchd
+   82     1 /usr/libexec/logd
+   83     1 /usr/libexec/smd
+ps: stdout: Broken pipe
+USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND
+_softwareupdate    255  36.1  1.6 431450464 120016   ??  Ss    2:02AM   0:08.19 /System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated
+ps: stdout: Broken pipe
+
+[exit 0]
+
+### S04 — df и тома
+$ df -h /; df -h /System/Volumes/Data; mount | head -8
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s1s1   320Gi    10Gi    44Gi    20%    426k  460M    0%   /
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   258Gi    44Gi    86%    2.2M  460M    0%   /System/Volumes/Data
+/dev/disk2s1s1 on / (apfs, sealed, local, read-only, journaled)
+devfs on /dev (devfs, local, nobrowse)
+/dev/disk2s6 on /System/Volumes/VM (apfs, local, noexec, journaled, noatime, nobrowse)
+/dev/disk2s2 on /System/Volumes/Preboot (apfs, local, journaled, nobrowse)
+/dev/disk2s4 on /System/Volumes/Update (apfs, local, journaled, nobrowse)
+/dev/disk1s2 on /System/Volumes/xarts (apfs, local, noexec, journaled, noatime, nobrowse)
+/dev/disk1s1 on /System/Volumes/iSCPreboot (apfs, local, journaled, nobrowse)
+/dev/disk1s3 on /System/Volumes/Hardware (apfs, local, journaled, nobrowse)
+
+[exit 0]
+
+### S04b — diskutil info /
+$ diskutil info / | grep -E "Volume Name|File System|Mount Point|Sealed|Snapshot|Device Node|Role"
+   Device Node:               /dev/disk2s1s1
+   Volume Name:               Macintosh HD
+   Mount Point:               /
+   File System Personality:   APFS
+   This disk is an APFS Volume Snapshot.  APFS Information:
+   APFS Snapshot Name:        com.apple.os.update-C3E67B36246419E7B5B942B642D438D3519D4097DAC68C5404EDFB8E838B91A8
+   APFS Snapshot UUID:        C59A3FBF-B650-4E9D-A4A0-B7242BE5FECF
+   Sealed:                    Yes
+   APFS Snapshots are defined upon this APFS Volume.  Snapshot list:
+   Snapshot UUID:             C59A3FBF-B650-4E9D-A4A0-B7242BE5FECF
+
+[exit 0]
+
+### S04c — firmlinks
+$ cat /usr/share/firmlinks | head -8; ls -ld /etc /var /tmp; readlink /etc /var /tmp; ls /System/Volumes
+/AppleInternal	AppleInternal
+/Applications	Applications
+/Library	Library
+/System/Library/Caches	System/Library/Caches
+/System/Library/Assets	System/Library/Assets
+/System/Library/PreinstalledAssets	System/Library/PreinstalledAssets
+/System/Library/AssetsV2	System/Library/AssetsV2
+/System/Library/PreinstalledAssetsV2	System/Library/PreinstalledAssetsV2
+lrwxr-xr-x@ 1 root  wheel  11 Nov  5 07:31 /etc -> private/etc
+lrwxr-xr-x@ 1 root  wheel  11 Nov  5 07:31 /tmp -> private/tmp
+lrwxr-xr-x@ 1 root  wheel  11 Nov  5 07:31 /var -> private/var
+private/etc
+private/var
+private/tmp
+BaseSystem
+Data
+FieldService
+FieldServiceDiagnostic
+FieldServiceRepair
+Hardware
+iSCPreboot
+Preboot
+Recovery
+Update
+VM
+xarts
+
+[exit 0]
+
+### S04d — флаг restricted
+$ ls -lO /System | head -5; ls -lOd /usr /usr/bin /usr/local /bin | head -5
+total 0
+drwxr-xr-x   47 root  wheel  restricted 1504 Nov  5 07:31 Applications
+drwxr-xr-x    4 root  wheel  restricted  128 Nov  5 07:31 Cryptexes
+drwxr-xr-x@   2 root  wheel  restricted   64 Nov  5 07:31 Developer
+drwxr-xr-x    5 root  wheel  restricted  160 Nov  5 07:31 DriverKit
+drwxr-xr-x@  39 root  wheel  restricted,hidden  1248 Nov  5 07:31 /bin
+drwxr-xr-x@  11 root  wheel  restricted,hidden   352 Nov  5 07:31 /usr
+drwxr-xr-x  917 root  wheel  restricted        29344 Nov  5 07:31 /usr/bin
+drwxr-xr-x    7 root  wheel  sunlnk              224 Dec  7 05:00 /usr/local
+
+[exit 0]
+
+### S04e — Time Machine (чтение)
+$ tmutil destinationinfo; tmutil listlocalsnapshots /; tmutil status | head -6
+tmutil: No destinations configured.
+Snapshots for disk /:
+Backup session status:
+{
+    ClientID = "com.apple.backupd";
+    Running = 0;
+}
+
+[exit 0]
+
+### S05 — id, dscl, группы
+$ id; dscl . -list /Users | head -12; dscl . -read /Users/$me UniqueID UserShell NFSHomeDirectory; dscl . -read /Groups/admin GroupMembership; dseditgroup -o checkmember -m $me admin; dscacheutil -q user | head -10
+uid=501(runner) gid=20(staff) groups=20(staff),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),264(_webdeveloper),701(com.apple.sharepoint.group.1),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+_accessoryupdater
+_amavisd
+_analyticsd
+_aonsensed
+_appinstalld
+_appleevents
+_applepay
+_appowner
+_appserver
+_appstore
+_ard
+_assetcache
+NFSHomeDirectory: /Users/runner
+UniqueID: 501
+UserShell: /bin/bash
+GroupMembership: root runner
+yes runner is a member of admin
+name: _appowner
+password: *
+uid: 87
+gid: 87
+dir: /var/empty
+shell: /usr/bin/false
+gecos: Application Owner
+
+name: _knowledgegraphd
+password: *
+
+[exit 0]
+
+### S05b — /etc/passwd на macOS
+$ cut -d: -f1 /etc/passwd | head -6; grep -c "^$me:" /etc/passwd; $S true && echo sudo-n-ok; umask
+##
+# User Database
+# 
+# Note that this file is consulted directly only when the system is running
+# in single-user mode.  At other times this information is provided by
+# Open Directory.
+0
+sudo-n-ok
+0022
+
+[exit 0]
+
+### S05c — TCC.db защищена
+$ ls -lOd "$HOME/Library/Application Support/com.apple.TCC" 2>&1; sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" ".tables" 2>&1 | head -3; tccutil help 2>&1 | head -3
+drwx------  3 runner  staff  - 96 Dec  7 03:53 /Users/runner/Library/Application Support/com.apple.TCC
+access     access_overrides     active_policy     admin     expired     policies
+tccutil: Usage: tccutil reset SERVICE [BUNDLE_ID]
+
+[exit 0]
+
+### S06 — launchd PID 1 и списки
+$ ps -o pid,ppid,comm -p 1; launchctl list | head -6; ls /Library/LaunchDaemons /Library/LaunchAgents "$HOME/Library/LaunchAgents" 2>&1 | head -8; ls /System/Library/LaunchDaemons | head -3
+  PID  PPID COMM
+    1     0 /sbin/launchd
+PID	Status	Label
+-	0	com.apple.SafariHistoryServiceAgent
+-	0	com.apple.progressd
+-	0	com.apple.cloudphotod
+-	0	com.apple.MENotificationService
+317	0	com.apple.Finder
+/Library/LaunchAgents:
+com.veertu.anka.addons.ankacp.plist
+com.veertu.anka.addons.ankarun.plist
+com.veertu.anka.addons.copypaste.plist
+com.veertu.anka.addons.locale.plist
+com.veertu.anka.addons.screenunsaver.plist
+
+/Library/LaunchDaemons:
+bootps.plist
+com.apple.accessoryd.plist
+com.apple.accessoryupdaterd.plist
+
+[exit 0]
+
+### S06b — launchctl print домена
+$ launchctl print gui/$uid | head -12
+gui/501 = {
+	type = login
+	handle = 100003
+	active count = 393
+	service count = 392
+	active service count = 140
+	creator = loginwindow[150]
+	creator euid = 0
+	session = Aqua
+	endpoint destination = com.apple.xpc.launchd.domain.user.501
+	auxiliary bootstrapper = com.apple.xpc.otherbsd (complete)
+	security context = {
+
+[exit 0]
+
+### S06c — метрики
+$ top -l 1 -n 4 | head -12; vm_stat | head -6; memory_pressure | head -8; iostat -c 2 | head -4; pmset -g | head -8; uptime
+Processes: 443 total, 2 running, 1 stuck, 440 sleeping, 1593 threads 
+2026/12/13 02:04:03
+Load Avg: 35.09, 22.86, 9.76 
+CPU usage: 4.54% user, 31.81% sys, 63.63% idle 
+SharedLibs: 569M resident, 157M data, 108M linkedit.
+MemRegions: 38538 total, 1294M resident, 608M private, 468M shared.
+PhysMem: 7028M used (786M wired, 76M compressor), 124M unused.
+VM: 174T vsize, 5703M framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 12046/14M in, 6731/1584K out.
+Disks: 133884/2888M read, 46685/1462M written.
+
+PID   COMMAND %CPU TIME     #TH #WQ #PORTS MEM   PURG CMPRS PGRP PPID STATE    BOOSTS %CPU_ME %CPU_OTHRS UID FAULTS COW MSGSENT MSGRECV SYSBSD SYSMACH CSW PAGEINS IDLEW POWER INSTRS CYCLES JETPRI USER   #MREGS RPRVT VPRVT VSIZE KPRVT KSHRD
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                4028.
+Pages active:                            198272.
+Pages inactive:                          196292.
+Pages speculative:                         3927.
+Pages throttled:                              0.
+The system has 7516192768 (458752 pages with a page size of 16384).
+
+Stats: 
+Pages free: 3842 
+Pages purgeable: 377 
+Pages purged: 3230 
+
+Swap I/O:
+              disk0               disk3       cpu    load average
+    KB/t  tps  MB/s     KB/t  tps  MB/s  us sy id   1m   5m   15m
+   24.68 1605 38.67     3.72    1  0.00  39 25 36  35.09 22.86 9.76
+    6.26  618  3.78     0.00    0  0.00   2  3 95  35.09 22.86 9.76
+System-wide power settings:
+Currently in use:
+ powernap             1
+ sleep                0 (sleep prevented by powerd, addonsd)
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ tcpkeepalive         1
+ disksleep            0
+ 2:04  up 2 mins, 1 user, load averages: 35.09 22.86 9.76
+
+[exit 0]
+
+### S06d — lsof и порты
+$ lsof -iTCP -sTCP:LISTEN -n -P | head -5; netstat -an | head -4
+Active Internet connections (including servers)
+Proto Recv-Q Send-Q  Local Address          Foreign Address        (state)    
+tcp4       0      0  127.0.0.1.631          *.*                    LISTEN     
+tcp6       0      0  ::1.631                *.*                    LISTEN     
+
+[exit 0]
+
+### S07 — networksetup
+$ networksetup -listallnetworkservices; networksetup -getinfo Ethernet; networksetup -getdnsservers Ethernet; networksetup -listnetworkserviceorder | head -6
+An asterisk (*) denotes that a network service is disabled.
+Ethernet
+DHCP Configuration
+IP address: 192.168.64.8
+Subnet mask: 255.255.255.0
+Router: 192.168.64.1
+Client ID: 
+IPv6: Automatic
+IPv6 IP address: none
+IPv6 Router: none
+Ethernet Address: 12:cf:c9:0a:7a:e9
+There aren't any DNS Servers set on Ethernet.
+An asterisk (*) denotes that a network service is disabled.
+(1) Ethernet
+(Hardware Port: Ethernet, Device: en0)
+
+
+[exit 0]
+
+### S07b — scutil
+$ scutil --nwi | head -10; scutil --proxy | head -6; scutil --get ComputerName; scutil --get LocalHostName
+Network information
+
+IPv4 network interface information
+     en0 : flags      : 0x5 (IPv4,DNS)
+           address    : 192.168.64.8
+           reach      : 0x00000002 (Reachable)
+
+   REACH : flags 0x00000002 (Reachable)
+
+IPv6 network interface information
+<dictionary> {
+  ExceptionsList : <array> {
+    0 : *.local
+    1 : 169.254/16
+  }
+  FTPPassive : 1
+sat12-dp155-da43d074-bccc-4bff-8a91-712fe2de8f6e-12CFC90A7AE9
+sat12-dp155-da43d074-bccc-4bff-8a91-712fe2de8f6e-12CFC90A7AE9
+
+[exit 0]
+
+### S07c — адреса и маршруты
+$ ipconfig getifaddr en0; ifconfig en0 | head -6; route -n get default | head -5; netstat -rn | head -6; arp -a | head -3
+192.168.64.8
+en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+	options=400<CHANNEL_IO>
+	ether 12:cf:c9:0a:7a:e9
+	inet6 fe80::92:111d:28e8:4acb%en0 prefixlen 64 secured scopeid 0x7 
+	inet 192.168.64.8 netmask 0xffffff00 broadcast 192.168.64.255
+	nd6 options=201<PERFORMNUD,DAD>
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.64.1
+  interface: en0
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            192.168.64.1       UGScg                 en0       
+127                127.0.0.1          UCS                   lo0       
+? (192.168.64.1) at a6:77:f3:0:51:64 on en0 ifscope [ethernet]
+? (192.168.64.255) at ff:ff:ff:ff:ff:ff on en0 ifscope [ethernet]
+mdns.mcast.net (224.0.0.251) at 1:0:5e:0:0:fb on en0 ifscope permanent [ethernet]
+
+[exit 0]
+
+### S07d — DNS и TLS
+$ dig +short example.com | head -2; dscacheutil -q host -a name example.com | head -4; curl -sI https://example.com | head -2; nc -zv example.com 443 2>&1 | tail -1; openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | head -4
+104.20.23.154
+172.66.147.243
+name: example.com
+ipv6_address: 2606:4700:10::6814:179a
+ipv6_address: 2606:4700:10::ac42:93f3
+
+HTTP/2 200 
+date: Sun, 13 Dec 2026 02:04:05 GMT
+Connection to example.com port 443 [tcp/https] succeeded!
+CONNECTED(00000006)
+---
+Certificate chain
+ 0 s:CN = example.com
+
+[exit 0]
+
+### S07e — брандмауэры (чтение)
+$ /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate; $S pfctl -s info 2>&1 | head -4
+Firewall is disabled. (State = 0)
+No ALTQ support in kernel
+ALTQ related functions disabled
+Status: Disabled                              Debug: Urgent
+
+
+[exit 0]
+
+### S08 — SIP, FileVault, Gatekeeper
+$ csrutil status; csrutil authenticated-root status; fdesetup status; spctl --status
+System Integrity Protection status: disabled.
+Authenticated Root status: enabled
+FileVault is Off.
+assessments enabled
+
+[exit 0]
+
+### S08b — codesign системного приложения
+$ codesign -dv --verbose=2 /System/Applications/Calculator.app 2>&1 | head -8; codesign --verify --deep --strict --verbose=2 /System/Applications/Calculator.app 2>&1 | head -3; spctl --assess --type execute --verbose /System/Applications/Calculator.app 2>&1 | head -2
+Executable=/System/Applications/Calculator.app/Contents/MacOS/Calculator
+Identifier=com.apple.calculator
+Format=app bundle with Mach-O universal (x86_64 arm64e)
+CodeDirectory v=20400 size=13037 flags=0x0(none) hashes=397+7 location=embedded
+Platform identifier=16
+Signature size=4442
+Authority=Software Signing
+Authority=Apple Code Signing Certification Authority
+/System/Applications/Calculator.app: valid on disk
+/System/Applications/Calculator.app: satisfies its Designated Requirement
+/System/Applications/Calculator.app: accepted
+source=Apple System
+
+[exit 0]
+
+### S08c — расширения и профили
+$ systemextensionsctl list; profiles list; profiles status -type enrollment 2>&1 | head -4; kmutil showloaded --list-only 2>&1 | head -4
+0 extension(s)
+There are no configuration profiles installed for user 'runner'
+Enrolled via DEP: No
+MDM enrollment: No
+No variant specified, falling back to release
+    1  100 0                  0          0          com.apple.kpi.bsd (24.6.0) 73031B6B-063A-3DFC-BD99-19BD48EC8C1E <>
+    2   11 0                  0          0          com.apple.kpi.dsep (24.6.0) 73031B6B-063A-3DFC-BD99-19BD48EC8C1E <>
+    3  116 0                  0          0          com.apple.kpi.iokit (24.6.0) 73031B6B-063A-3DFC-BD99-19BD48EC8C1E <>
+
+[exit 0]
+
+### S08d — Keychain (чтение)
+$ security list-keychains; security default-keychain 2>&1 | head -2
+    "/Users/runner/Library/Keychains/login.keychain-db"
+    "/Library/Keychains/System.keychain"
+    "/Users/runner/Library/Keychains/login.keychain-db"
+
+[exit 0]
+
+### S09 — pkgutil и Homebrew
+$ pkgutil --pkgs | head -5; brew --version | head -1; brew --prefix; ls /opt/homebrew /usr/local 2>&1 | head -4
+com.apple.pkg.CLTools_SDK_macOS13
+com.apple.pkg.CLTools_SDK_macOS12
+com.apple.pkg.CLTools_Executables
+com.apple.files.data-template
+com.apple.pkg.CLTools_SDK_macOS_LMOS
+Homebrew 7.0.19
+/opt/homebrew
+/opt/homebrew:
+AGENTS.md
+bin
+Caskroom
+
+[exit 0]
+
+### S09b — инструменты разработки
+$ xcode-select -p; xcodebuild -version 2>&1 | head -2; swift --version 2>&1 | head -2; clang --version | head -1; git --version; python3 --version
+/Applications/Xcode_16.4.app/Contents/Developer
+Xcode 16.4
+Build version 16F6
+swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)
+Target: arm64-apple-macosx15.0
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+git version 2.56.1
+Python 3.15.2
+
+[exit 0]
+
+### S09c — форматы файлов
+$ file /bin/ls /usr/bin/python3; lipo -archs /bin/ls; otool -hv /bin/ls | head -3; otool -L /bin/ls | head -3
+/bin/ls:          Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
+/bin/ls (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/bin/ls (for architecture arm64e):	Mach-O 64-bit executable arm64e
+/usr/bin/python3: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
+/usr/bin/python3 (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/usr/bin/python3 (for architecture arm64e):	Mach-O 64-bit executable arm64e
+x86_64 arm64e
+/bin/ls:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+/bin/ls:
+	/usr/lib/libutil.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+
+[exit 0]
+
+### S10 — osascript, plutil, defaults
+$ osascript -e "return (system version of (system info))"; osascript -l JavaScript -e "1+1"; plutil -p /System/Library/CoreServices/SystemVersion.plist | head -6; plutil -convert json -o - /System/Library/CoreServices/SystemVersion.plist; plutil -lint /System/Library/CoreServices/SystemVersion.plist; defaults read NSGlobalDomain AppleInterfaceStyle 2>&1 | head -1; defaults read com.apple.finder AppleShowAllFiles 2>&1 | head -1
+15.8.3
+2
+{
+  "BuildID" => "DE2B4D4C-D8EA-11F1-A8C1-62FF3938C3F6"
+  "iOSSupportVersion" => "18.8"
+  "ProductBuildVersion" => "24H241"
+  "ProductCopyright" => "1983-2026 Apple Inc."
+  "ProductName" => "macOS"
+{"ProductBuildVersion":"24H241","ProductVersion":"15.8.3","BuildID":"DE2B4D4C-D8EA-11F1-A8C1-62FF3938C3F6","ProductCopyright":"1983-2026 Apple Inc.","ProductName":"macOS","iOSSupportVersion":"18.8","ProductUserVisibleVersion":"15.8.3"}/System/Library/CoreServices/SystemVersion.plist: OK
+2026-12-13 02:04:10.766 defaults[3306:11461] 
+2026-12-13 02:04:10.775 defaults[3308:11465] 
+
+[exit 0]
+
+### S10b — system_profiler -json, shortcuts, pasteboard
+$ system_profiler SPHardwareDataType -json | head -8; shortcuts list 2>&1 | head -3; echo hello | pbcopy; pbpaste; mdfind -name Calculator | head -2
+{
+  "SPHardwareDataType" : [
+    {
+      "_name" : "hardware_overview",
+      "activation_lock_status" : "activation_lock_disabled",
+      "boot_rom_version" : "mBoot-20457.41.3",
+      "chip_type" : "Apple M1 (Virtual)",
+      "machine_model" : "VirtualMac2,1",
+hello
+2026-12-13 02:04:11.246 mdfind[3322:11534] [UserQueryParser] Loading keywords and predicates for locale "en_US"
+2026-12-13 02:04:11.247 mdfind[3322:11534] [UserQueryParser] Loading keywords and predicates for locale "en"
+/System/Applications/Calculator.app
+/Users/runner/hostedtoolcache/Ruby/3.2.11/arm64/lib/ruby/gems/3.2.0/gems/rbs-2.8.2/sig/variance_calculator.rbs
+
+[exit 0]
+
+### S11 — Unified Logging
+$ log show --last 1m --style compact 2>&1 | head -4; log show --last 5m --predicate "process == \"launchd\"" --style compact 2>&1 | head -4; log show --last 3m --predicate "eventMessage CONTAINS[c] \"error\"" --info --style compact 2>&1 | head -4
+Timestamp               Ty Process[PID:TID]
+2026-12-13 02:03:11.958 Df accessoryupdaterd[91:1123] [com.apple.accessoryupdater.uarp:iCloudAssetManager] Fetching CHIPAccessories Record for Container:<private>
+2026-12-13 02:03:11.958 Df sharingd[387:1237] [com.apple.xpc:connection] [0x62a909e00] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-13 02:03:11.959 Df sharingd[387:16c9] [com.apple.accounts:core] "The connection to ACDAccountStore was invalidated."
+Timestamp               Ty Process[PID:TID]
+2026-12-13 02:02:13.001 Df launchd[1:1d4] [restore-datapartition:] Doing boot task
+2026-12-13 02:02:13.002 Df launchd[1:1d4] [restore-datapartition:] optional boot task not present
+2026-12-13 02:02:13.002 Df launchd[1:1d4] [mount-phase-2:] Doing boot task
+Timestamp               Ty Process[PID:TID]
+2026-12-13 02:02:11.595 Df kernel[0:28b] (apfs) getVolumeGroupMountFrom:9609: disk0s2 nx_get_volume_group(428DF0F7-17CA-466E-B4D3-DE19436B629E) failed with error 2
+2026-12-13 02:02:11.596 Df kernel[0:28b] (apfs) getVolumeGroupMountFrom:9609: disk0s2 nx_get_volume_group(428DF0F7-17CA-466E-B4D3-DE19436B629E) failed with error 2
+2026-12-13 02:02:11.608 Df kernel[0:2df] (apfs) getVolumeGroupMountFrom:9609: disk2 nx_get_volume_group(428DF0F7-17CA-466E-B4D3-DE19436B629E) failed with error 2
+
+[exit 0]
+
+### S11b — sample, powermetrics
+$ sample Finder 1 -mayDie 2>&1 | head -12; $S powermetrics -n 1 -i 500 --samplers cpu_power 2>&1 | head -12; sysdiagnose -h 2>&1 | head -6
+Sampling process 317 for 1 second with 1 millisecond of run time between samples
+Sampling completed, processing symbols...
+Sample analysis of process 317 written to file /tmp/Finder_2026-12-13_020422_xWZh.sample.txt
+
+Analysis of sampling Finder (pid 317) every 1 millisecond
+Process:         Finder [317]
+Path:            /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+Load Address:    0x10404c000
+Identifier:      com.apple.finder
+Version:         15.5 (1732.6.4.2)
+Build Info:      Finder_FE-1732006004002000~20
+Code Type:       ARM64E
+ERROR: cannot find the IO registry entry for IODeviceTree:/arm-io/pmgr
+Machine model: VirtualMac2,1
+OS version: 24H241
+Boot arguments: 
+Boot time: Sun Dec 13 02:02:11 2026
+
+
+
+*** Sampled system activity (Sun Dec 13 02:04:40 2026 +0000) (562.17ms elapsed) ***
+
+sysdiagnose version 3.0
+USAGE: sysdiagnose [args] [process_name | pid]
+          -h                      Display this help.
+          -H                      Print the path to the default sysdiagnose output directory.
+          -v                      Enable verbose mode to display the container information as it executes.
+          -f results_directory    Specify the directory where results will be stored.
+
+[exit 0]
+
+### S11c — обновления ОС
+$ softwareupdate -l 2>&1 | head -10
+Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: macOS 27.2.1-26B131
+	Title: macOS 27.2.1, Version: 27.2.1, Size: 17362949KiB, Recommended: YES, Action: restart, 
+
+[exit 0]
+
+### S12 — виртуализация
+$ sysctl kern.hv_support kern.hv_vmm_present 2>&1; ls /System/Library/Frameworks | grep -E "^(Virtualization|Hypervisor)"; sysctl -n kern.version; ioreg -l | head -3
+sysctl: unknown oid 'kern.hv_support'
+kern.hv_vmm_present: 1
+Hypervisor.framework
+Virtualization.framework
+Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE
++-o Root  <class IORegistryEntry, id 0x100000100, retain 8>
+  | {
+  |   "IOKitBuildVersion" = "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE"
+
+[exit 0]
+
+### S12b — Rosetta без установки
+$ arch -x86_64 uname -m 2>&1 | head -2; ls -d /Library/Apple/usr/share/rosetta 2>&1 | head -1
+x86_64
+/Library/Apple/usr/share/rosetta
+
+[exit 0]
+
+Конец (safe)

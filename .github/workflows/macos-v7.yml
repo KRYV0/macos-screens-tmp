@@ -1,0 +1,38 @@
+# v7: прогон новых сценариев S-01..S-24, проектов, рецептов и baseline-check на настоящей macOS.
+# Одноразовый публичный репозиторий. Скрипты НЕ меняют системные настройки (рецепт 03 — только сухой прогон).
+name: macos-v7
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  newrun:
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, tag: macos-15 }
+          - { os: macos-15-intel, tag: macos-15-intel }
+          - { os: macos-26, tag: macos-26 }
+          - { os: xcode-27, tag: xcode-27 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Распаковать материалы
+        run: |
+          (base64 -D < pkg7.b64 2>/dev/null || base64 -d < pkg7.b64) | tar xz
+      - name: Прогон новых материалов
+        timeout-minutes: 30
+        run: bash labs/macos/run-new-on-mac.sh newrun || true
+      - name: Сохранить результаты
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results7-${{ matrix.tag }}"
+          mkdir -p results
+          cp -R newrun/* results/ || true
+          git add -f results
+          git commit -m "newrun ${{ matrix.tag }}"
+          git push origin "results7-${{ matrix.tag }}"

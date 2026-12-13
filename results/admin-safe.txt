@@ -1,0 +1,432 @@
+verify-admin-support.sh режим=safe, 2026-12-13 02:23:31 UTC
+
+### A00 — версия
+$ sw_vers; uname -srm
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+Darwin 25.6.0 arm64
+
+[exit 0]
+
+### A01 — кто и откуда
+$ hostname; scutil --get HostName 2>&1 | head -1; who; w | head -3; last | head -4; groups; id -Gn
+sat12-bq150-0a00b704-5425-41dc-acaa-93a9f93e0683-66B87E07B546.local
+sat12-bq150-0a00b704-5425-41dc-acaa-93a9f93e0683-66B87E07B546.local
+runner           console      Dec 13 02:20 
+ 2:23  up 4 mins, 1 user, load averages: 16.57 32.47 16.77
+USER       TTY      FROM    LOGIN@  IDLE WHAT
+runner     console  -       2:20       3 -
+runner     console                         Sun Dec 13 02:20   still logged in
+reboot time                                Sun Dec 13 02:19
+shutdown time                              Mon Dec  7 05:53
+runner     console                         Mon Dec  7 05:38 - shutdown  (00:15)
+staff everyone localaccounts _appserverusr admin _appserveradm _webdeveloper com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+staff everyone localaccounts _appserverusr admin _appserveradm _webdeveloper com.apple.sharepoint.group.1 _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae
+
+[exit 0]
+
+### A02 — sudo и sudoers
+$ $S -l 2>&1 | head -6; $S visudo -c 2>&1 | head -3; ls -l /etc/sudoers /etc/sudoers.d; sudo -V | head -1
+Matching Defaults entries for runner on sat12-bq150-0a00b704-5425-41dc-acaa-93a9f93e0683-66B87E07B546:
+    env_reset, env_keep+=BLOCKSIZE, env_keep+="COLORFGBG COLORTERM", env_keep+=__CF_USER_TEXT_ENCODING, env_keep+="CHARSET LANG LANGUAGE LC_ALL LC_COLLATE LC_CTYPE", env_keep+="LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME", env_keep+="LINES COLUMNS", env_keep+=LSCOLORS, env_keep+=SSH_AUTH_SOCK, env_keep+=TZ, env_keep+="DISPLAY XAUTHORIZATION XAUTHORITY", env_keep+="EDITOR VISUAL", env_keep+="HOME MAIL", lecture_file=/etc/sudo_lecture, !log_allowed
+
+User runner may run the following commands on sat12-bq150-0a00b704-5425-41dc-acaa-93a9f93e0683-66B87E07B546:
+    (ALL) NOPASSWD: ALL
+    (root) NOPASSWD: ALL
+/private/etc/sudoers: parsed OK
+/private/etc/sudoers.d/anka: parsed OK
+/private/etc/sudoers.d/runner: parsed OK
+-r--r-----  1 root  wheel  1719 Dec  7 04:23 /etc/sudoers
+
+/etc/sudoers.d:
+total 16
+-r--r-----  1 root  wheel  29 Jul 20 18:01 anka
+-r--r-----  1 root  wheel  31 Dec  1 18:37 runner
+Sudo version 1.9.17p2
+
+[exit 0]
+
+### A03 — время и часовой пояс
+$ date; $S systemsetup -gettimezone 2>&1 | head -1; $S systemsetup -getnetworktimeserver 2>&1 | head -1; $S systemsetup -getusingnetworktime 2>&1 | head -1; sntp time.apple.com 2>&1 | head -3
+Sun Dec 13 02:23:31 UTC 2026
+Time Zone: GMT
+Network Time Server: 0.pool.ntp.org
+Network Time: Off
+sntp: Exchange failed: Timeout
+sntp: Exchange failed: Timeout
+sntp: Exchange failed: Timeout
+
+[exit 0]
+
+### A04 — питание и энергия
+$ pmset -g | head -12; pmset -g assertions | head -8; pmset -g batt; system_profiler SPPowerDataType | head -12; caffeinate -t 1; echo "caffeinate rc=$?"; pmset -g log 2>&1 | head -4
+System-wide power settings:
+Currently in use:
+ powernap             1
+ sleep                0 (sleep prevented by addonsd, powerd)
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ tcpkeepalive         1
+ disksleep            0
+ standby              0
+ displaysleep         0 (display sleep prevented by addonsd)
+2026-12-13 02:23:37 +0000 
+Assertion status system-wide:
+   BackgroundTask                 0
+   PreventDiskIdle                1
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    1
+   SoftwareUpdateTask             0
+Now drawing from 'AC Power'
+Power:
+
+    System Power Settings:
+
+      AC Power:
+          System Sleep Timer (Minutes): 0
+          Disk Sleep Timer (Minutes): 0
+          Display Sleep Timer (Minutes): 0
+          Sleep on Power Button: Yes
+          Current Power Source: Yes
+
+    Hardware Configuration:
+caffeinate rc=0
+PM ASL data store: /var/log/powermanagement
+
+Time stamp                Domain              	Message                                                                    	Duration  	Delay     
+==========                ======              	=======                                                                    	========  	=====     
+
+[exit 0]
+
+### A05 — профили оборудования system_profiler
+$ for x in SPSoftwareDataType SPStorageDataType SPNetworkDataType SPDisplaysDataType SPUSBDataType SPThunderboltDataType SPBluetoothDataType SPAirPortDataType SPPrintersDataType SPMemoryDataType SPAudioDataType SPCameraDataType SPNVMeDataType; do echo "== $x"; system_profiler $x 2>&1 | head -7; done
+== SPSoftwareDataType
+Software:
+
+    System Software Overview:
+
+      System Version: macOS 26.7.3 (25G342)
+      Kernel Version: Darwin 25.6.0
+      Boot Volume: Macintosh HD
+== SPStorageDataType
+Storage:
+
+    Data:
+
+      Free: 102.68 GB (102,679,773,184 bytes)
+      Capacity: 343.07 GB (343,073,095,680 bytes)
+      Mount Point: /System/Volumes/Data
+== SPNetworkDataType
+Network:
+
+    Ethernet:
+
+      Type: Ethernet
+      Hardware: Ethernet
+      BSD Device Name: en0
+== SPDisplaysDataType
+== SPUSBDataType
+== SPThunderboltDataType
+Thunderbolt/USB4:
+
+      Thunderbolt/USB4: No hardware was found.
+
+== SPBluetoothDataType
+Bluetooth:
+
+      Bluetooth Controller:
+          Address: NULL
+          State: Off
+          Chipset: APPLE_VIRTUAL
+          Discoverable: Off
+== SPAirPortDataType
+Wi-Fi:
+
+      Software Versions:
+          CoreWLAN: 16.0 (1657)
+          CoreWLANKit: 16.0 (1657)
+          Menu Extra: 1.0 (19155.4)
+          System Information: 15.0 (1502)
+== SPPrintersDataType
+Printers:
+
+      Status: The printers list is empty. To add printers, choose Apple menu > System Settings…, click Printers & Scanners, and then click Add Printer, Scanner, or Fax…
+      CUPS Version: CUPS/2.3.4 (macOS 26.7.3; arm64) IPP/2.0
+
+== SPMemoryDataType
+Memory:
+
+      Memory: 7 GB
+      Type: Unknown
+      Manufacturer: Unknown
+
+== SPAudioDataType
+Audio:
+
+    Devices:
+
+        Apple Virtual Sound Device:
+
+          Default Input Device: Yes
+== SPCameraDataType
+== SPNVMeDataType
+
+[exit 0]
+
+### A06 — печать (CUPS)
+$ lpstat -p -d 2>&1 | head -4; lpstat -v 2>&1 | head -3; cupsctl 2>&1 | head -4; lpinfo -v 2>&1 | head -4; ls /etc/cups 2>&1 | head -4
+lpstat: No destinations added.
+no system default destination
+lpstat: No destinations added.
+_debug_logging=0
+_remote_admin=0
+_remote_any=0
+_share_printers=0
+network smb
+network https
+network lpd
+network ipps
+certs
+cups-files.conf
+cups-files.conf.default
+cupsd.conf
+
+[exit 0]
+
+### A07 — сетевые утилиты поддержки
+$ ping -c 2 127.0.0.1 | tail -2; ping -c 2 -t 4 example.com | tail -2; traceroute -m 4 -w 1 example.com 2>&1 | head -6; nettop -l 1 -J bytes_in 2>&1 | head -4; networksetup -listpreferredwirelessnetworks en0 2>&1 | head -3; $S wdutil info 2>&1 | head -10; networkQuality -c -M 8 2>&1 | head -10
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.054/0.088/0.122/0.034 ms
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 10.089/11.636/13.183/1.547 ms
+traceroute: Warning: example.com has multiple addresses; using 172.66.147.243
+traceroute to example.com (172.66.147.243), 4 hops max, 40 byte packets
+ 1  * * *
+ 2  100.83.129.93 (100.83.129.93)  2.286 ms  1.291 ms  0.784 ms
+ 3  100.83.129.27 (100.83.129.27)  0.946 ms
+    100.83.129.23 (100.83.129.23)  1.282 ms
+                                                                     bytes_in
+launchd.1                                                               0 B  
+   tcp4 *:22<->*:*
+   tcp6 *.22<->*.*
+en0 is not a Wi-Fi interface.
+** Error: Error obtaining wireless information.
+
+No Wi-Fi hardware installed
+
+{
+  "base_rtt" : 57.260463714599609,
+  "dl_bytes_transferred" : 1103363793,
+  "dl_flows" : 8,
+  "dl_phase_duration" : 7.7796499729156494,
+  "dl_phase_end" : "2026-12-13 02:23:56.657",
+  "dl_phase_start" : "2026-12-13 02:23:48.878",
+  "dl_throughput" : 1260912384,
+  "end_date" : "2026-12-13 02:23:56.688",
+
+[exit 0]
+
+### A08 — MDM: profiles, mdmclient, управляемые настройки
+$ profiles list; profiles status -type enrollment 2>&1 | head -4; $S profiles show -type enrollment 2>&1 | head -6; $S mdmclient QueryInstalledProfiles 2>&1 | head -10; $S mdmclient QueryCertificates 2>&1 | head -5; ls "/Library/Managed Preferences" /var/db/ConfigurationProfiles 2>&1 | head -6; defaults read /Library/Preferences/com.apple.SoftwareUpdate 2>&1 | head -8
+There are no configuration profiles installed for user 'runner'
+Enrolled via DEP: No
+MDM enrollment: No
+Error fetching Device Enrollment configuration: Client is not DEP enabled.
+sudo: mdmclient: command not found
+sudo: mdmclient: command not found
+/Library/Managed Preferences:
+
+/var/db/ConfigurationProfiles:
+Settings
+Store
+{
+    AutoUpdate = 0;
+    AutoUpdateRestartRequired = 0;
+    AutomaticDownload = 0;
+    AutomaticallyInstallMacOSUpdates = 0;
+    ConfigDataInstall = 0;
+    CriticalUpdateInstall = 0;
+    DDMPersistedErrorKey =     {
+
+[exit 0]
+
+### A09 — обновления ОС
+$ softwareupdate --history 2>&1 | head -8; softwareupdate --schedule 2>&1 | head -2; $S softwareupdate --list-full-installers 2>&1 | head -6
+Display Name                                       Version    Date                  
+------------                                       -------    ----                  
+macOS Tahoe 26.7.3                                 26.7.3     12/01/2026, 18:48:30  
+Safari                                             27.2       12/01/2026, 18:51:09  
+Command Line Tools for Xcode 26.6                  26.6       12/07/2026, 04:21:15  
+Automatic checking for updates is turned on
+Finding available software
+Software Update found the following full installers:
+* Title: macOS 27 Golden Gate, Version: 27.2.1, Size: 17389262KiB, Build: 26B131, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.2, Size: 17389792KiB, Build: 26B123, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.0.1, Size: 17955378KiB, Build: 26A434, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.0, Size: 17969056KiB, Build: 26A428, Deferred: NO
+
+[exit 0]
+
+### A10 — Spotlight
+$ mdutil -s / 2>&1; mdutil -a -s 2>&1 | head -6; mdfind -onlyin /System/Applications Calculator | head -2; mdls /System/Applications/Calculator.app 2>&1 | head -8
+/:
+	Indexing enabled. 
+/:
+	Indexing enabled. 
+/System/Volumes/Data:
+	Indexing enabled. 
+/System/Volumes/Preboot:
+	Indexing enabled. 
+2026-12-13 02:24:14.314 mdfind[3975:15871] [UserQueryParser] Loading keywords and predicates for locale "en_US"
+2026-12-13 02:24:14.315 mdfind[3975:15871] [UserQueryParser] Loading keywords and predicates for locale "en"
+/System/Applications/Calculator.app
+_kMDItemDisplayNameWithExtensions      = "Calculator.app"
+kMDItemAlternateNames                  = (
+    "Calculator.app"
+)
+kMDItemCFBundleIdentifier              = "com.apple.calculator"
+kMDItemContentCreationDate             = 2026-11-06 05:12:15 +0000
+kMDItemContentCreationDate_Ranking     = 2026-11-06 00:00:00 +0000
+kMDItemContentModificationDate         = 2026-11-06 05:12:15 +0000
+
+[exit 0]
+
+### A11 — состояние дисков
+$ diskutil verifyVolume / 2>&1 | tail -6; diskutil info disk0 | grep -E "SMART|Solid State|Protocol|Device / Media Name"; diskutil apfs list | grep -E "Capacity|Sealed|FileVault" | head -6
+Verifying volume object map space
+Verifying allocated space
+The volume /dev/rdisk2s1 with UUID 13E9F596-0225-4AC7-BA87-A13B9C134134 appears to be OK
+File system check exit code is 0
+Restoring the original state found as mounted
+Finished file system verification on disk2s1 (Macintosh HD)
+   Device / Media Name:       Apple Inc. VirtIO Block Media
+   Protocol:                  
+   SMART Status:              Not Supported
+   Solid State:               Yes
+|   Size (Capacity Ceiling):      343073095680 B (343.1 GB)
+|   Capacity In Use By Volumes:   240441528320 B (240.4 GB) (70.1% used)
+|   Capacity Not Allocated:       102631567360 B (102.6 GB) (29.9% free)
+|   |   Capacity Consumed:         12644745216 B (12.6 GB)
+|   |   Sealed:                    Yes
+|   |   FileVault:                 No
+
+[exit 0]
+
+### A12 — каталоги, AD и Kerberos (наличие инструментов)
+$ dsconfigad -show 2>&1 | head -4; klist 2>&1 | head -3; dscl /Search -list /Users 2>&1 | head -3; for c in kinit klist smbutil mount_smbfs mount_nfs ldapsearch dsconfigad dsmemberutil showmount; do printf "%s: " $c; command -v $c || echo "нет"; done; dsmemberutil checkmembership -U $me -G admin
+klist: Cache not found: API:F3DBA15D-8EF7-436D-8892-98DDA1BDFD1B
+_accessoryupdater
+_amavisd
+_analyticsd
+kinit: /usr/bin/kinit
+klist: /usr/bin/klist
+smbutil: /usr/bin/smbutil
+mount_smbfs: /sbin/mount_smbfs
+mount_nfs: /sbin/mount_nfs
+ldapsearch: /usr/bin/ldapsearch
+dsconfigad: /usr/sbin/dsconfigad
+dsmemberutil: /usr/bin/dsmemberutil
+showmount: /usr/bin/showmount
+user is a member of the group
+
+[exit 0]
+
+### A13 — удалённое управление и службы
+$ $S systemsetup -getremotelogin 2>&1 | head -1; launchctl print-disabled system 2>&1 | head -5; $S launchctl print system 2>&1 | head -8; ls /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources 2>&1 | head -4
+Remote Login: On
+
+	disabled services = {
+		"com.veertu.anka.addons" => enabled
+		"com.veertu.anka.addons.systemsetup" => enabled
+		"com.apple.CSCSupportd" => disabled
+system = {
+	type = system
+	handle = 0
+	active count = 953
+	service count = 413
+	active service count = 180
+	maximum allowed shutdown time = 71 s
+	service stats = {
+AppIcon.icns
+ar.lproj
+Assets.car
+ca.lproj
+
+[exit 0]
+
+### A14 — сертификаты и доверие
+$ security find-certificate -a -c Apple /System/Library/Keychains/SystemRootCertificates.keychain 2>&1 | grep labl | head -3; security dump-trust-settings -d 2>&1 | head -3; openssl version; curl --version | head -1; ls /etc/ssl 2>&1 | head -3
+    "labl"<blob>="Apple Platform Code Signing ECC Root CA - G1"
+    "labl"<blob>="Apple Platform Developer ECC Root CA - G1"
+    "labl"<blob>="Apple Platform ECC Root CA - G1"
+SecTrustSettingsCopyCertificates: No Trust Settings were found.
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1
+cert.pem
+cert.pem.orig
+certs
+
+[exit 0]
+
+### A15 — группы и учётки
+$ dscl . -list /Groups | head -8; dscl . -list /Users UniqueID | head -6; dscl . -read /Groups/staff 2>&1 | head -4; id -P $me | cut -d: -f1-3
+_accessoryupdater
+_amavisd
+_analyticsd
+_analyticsusers
+_aonsensed
+_appinstalld
+_appleevents
+_applepay
+_accessoryupdater        278
+_amavisd                 83
+_analyticsd              263
+_aonsensed               300
+_appinstalld             273
+_appleevents             55
+AppleMetaNodeLocation: /Local/Default
+GeneratedUID: ABCDEFAB-CDEF-ABCD-EFAB-CDEF00000014
+GroupMembers: FFFFEEEE-DDDD-CCCC-BBBB-AAAA00000000
+GroupMembership: root
+runner:********:501
+
+[exit 0]
+
+### A16 — что собирать в тикет
+$ ls /Library/Logs/DiagnosticReports "$HOME/Library/Logs/DiagnosticReports" 2>&1 | head -4; ls /var/log | head -6; system_profiler SPDiagnosticsDataType 2>&1 | head -6; log show --last 5m --predicate "process == \"kernel\"" --style compact 2>&1 | head -3
+/Library/Logs/DiagnosticReports:
+bsdtar_2026-12-07-053909_Ankas-Virtual-Machine.diag
+com.apple.MobileSoftwareUpdate.UpdateBrainService_2026-12-01-104326_Ankas-Virtual-Machine.diag
+com.apple.StreamingUnzipService.privileged_2026-12-01-104044_Ankas-Virtual-Machine.diag
+anka.log
+apache2
+asl
+CDIS.custom
+com.apple.wifi.analytics
+com.apple.xpc.launchd
+Timestamp               Ty Process[PID:TID]
+2026-12-13 02:19:59.448 Df kernel[0:0] kprintf initialized
+2026-12-13 02:19:59.448 Df kernel[0:0] initialize_screen: b=22FF40000, w=00000280, h=00000470, r=00000A00, d=00000000
+
+[exit 0]
+
+### A17 — spindump и fs_usage
+$ $S spindump -h 2>&1 | head -5; $S spindump Finder 1 10 -file "$T/spin.txt" 2>&1 | tail -2; ls -l "$T/spin.txt" 2>&1 | cut -c1-60; $S fs_usage -w -f filesys -t 2 2>&1 | head -4
+
+usage: spindump [<pid/partial name> [duration [interval]]] <options>
+
+   Spindump gathers user and kernel callstacks for every process.
+
+Sampling completed, processing symbols...
+Spindump analysis written to file /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.PFFJqpd750/spin.txt
+-rw-r--r--  1 root  staff  4033398 Dec 13 02:24 /var/folders
+02:24:35.410755  fstat64           F=2                                                                                                                                                                                        0.000010   thermalmonitord.678
+02:24:35.410792    WrData[S]       D=0x00000035  B=0x5c     /dev/NOTFOUND                                                                                                                                                     0.000001 W thermalmonitord.678
+02:24:35.410793  writev            F=2    B=0x5c                                                                                                                                                                              0.000015   thermalmonitord.678
+02:24:35.411614    RdData[AT3]     D=0x007a5c44  B=0xc000   /dev/disk2s1s1                                                                                                                                                    0.000385 W ecosystemd.6732
+
+[exit 0]
+
+Конец (safe)

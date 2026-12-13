@@ -1,0 +1,91 @@
+# Полный прогон на Mac-раннерах GitHub (виртуальные машины Apple): снимки экранов и программ + проверка команд книги (безопасных и рискованных).
+# Запускался 2026-12-13 в ОДНОРАЗОВОМ публичном репозитории (затем удаляется). Рискованный режим меняет настройки раннера — НЕ запускайте его на своём Mac.
+# Результаты пушатся в ветки results-<TAG> / verify-safe-<os> / verify-risky-<os>; забираются без авторизации из публичного репозитория.
+# Метки раннеров и условия — [ПРОВЕРИТЬ] в документации GitHub. Не кладите секреты в репозиторий.
+name: macos-full
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screens:
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, lang: en }
+          - { os: macos-15, lang: en }
+          - { os: macos-15, lang: ru }
+          - { os: macos-15-intel, lang: en }
+          - { os: macos-26, lang: en }
+          - { os: macos-26, lang: ru }
+          - { os: macos-26-intel, lang: en }
+          - { os: xcode-27, lang: en }
+          - { os: xcode-27, lang: ru }
+          - { os: xcode-27, lang: en, dark: "1" }
+    runs-on: ${{ matrix.os }}
+    env:
+      TAG: ${{ matrix.os }}-${{ matrix.lang }}${{ matrix.dark && '-dark' || '' }}
+      CAPTURE_LANG: ${{ matrix.lang == 'ru' && 'ru' || '' }}
+      CAPTURE_DARK: ${{ matrix.dark || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Отчёт только для чтения
+        run: bash labs/macos/collect-readonly.sh > report.txt 2>&1 || true
+      - name: Снимки окон
+        run: bash labs/macos/capture-screens.sh shots || true
+      - name: Снимки программ
+        run: bash labs/macos/capture-apps.sh apps || true
+      - name: Сохранить результаты в ветку results-TAG
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results-$TAG"
+          mkdir -p results
+          cp report.txt results/
+          rm -f shots/demo.command shots/tcc.command
+          cp -R shots results/ || true
+          cp -R apps results/ || true
+          git add -f results
+          git commit -m "results $TAG"
+          git push origin "results-$TAG"
+
+  verify:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Лабораторные книги на системной bash и BSD-утилитах
+        run: bash labs/macos/run-labs-on-mac.sh vout || true
+      - name: Безопасная проверка команд
+        run: bash labs/macos/verify-book-commands.sh safe vout || true
+      - name: Сохранить результаты (безопасная часть)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "verify-safe-${{ matrix.os }}"
+          mkdir -p results
+          cp -R vout/* results/ || true
+          git add -f results
+          git commit -m "verify safe ${{ matrix.os }}"
+          git push origin "verify-safe-${{ matrix.os }}"
+      - name: Рискованная проверка (раннер одноразовый)
+        if: always()
+        run: bash labs/macos/verify-book-commands.sh risky vout || true
+      - name: Сохранить результаты (рискованная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$GITHUB_SHA" || true
+          git checkout -b "verify-risky-${{ matrix.os }}"
+          mkdir -p results
+          cp -R vout/* results/ || true
+          git add -f results
+          git commit -m "verify risky ${{ matrix.os }}"
+          git push origin "verify-risky-${{ matrix.os }}"

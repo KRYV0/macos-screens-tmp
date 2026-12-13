@@ -1,0 +1,370 @@
+verify-book-commands.sh режим=risky, 2026-12-13 04:53:26 UTC
+
+### S00 — версия ОС
+$ sw_vers; uname -srm; arch; sysctl -n hw.model; sysctl hw.memsize hw.ncpu
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 x86_64
+i386Macmini6,2
+hw.memsize: 15032385536
+hw.ncpu: 4
+
+[exit 0]
+
+### R01 — агент launchd: жизненный цикл
+$ mkdir -p "$HOME/Library/LaunchAgents"; p="$HOME/Library/LaunchAgents/com.example.hello.plist"; printf "%s\n" "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"><plist version=\"1.0\"><dict><key>Label</key><string>com.example.hello</string><key>ProgramArguments</key><array><string>/bin/echo</string><string>hello from launchd</string></array><key>StandardOutPath</key><string>/tmp/com.example.hello.out</string><key>RunAtLoad</key><true/></dict></plist>" > "$p"; plutil -lint "$p"; launchctl bootstrap gui/$uid "$p"; echo "bootstrap rc=$?"; sleep 3; cat /tmp/com.example.hello.out; launchctl print gui/$uid/com.example.hello | head -14; launchctl kickstart -k gui/$uid/com.example.hello; launchctl bootout gui/$uid/com.example.hello; echo "bootout rc=$?"; launchctl list | grep -c example; rm -f "$p" /tmp/com.example.hello.out
+/Users/runner/Library/LaunchAgents/com.example.hello.plist: OK
+bootstrap rc=0
+hello from launchd
+gui/501/com.example.hello = {
+	active count = 0
+	path = /Users/runner/Library/LaunchAgents/com.example.hello.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /bin/echo
+	arguments = {
+		/bin/echo
+		hello from launchd
+	}
+
+	stdout path = /tmp/com.example.hello.out
+	inherited environment = {
+bootout rc=0
+0
+
+[exit 0]
+
+### R01b — агент launchd: испорченный plist и legacy load
+$ p="$T/bad.plist"; printf "not a plist" > "$p"; plutil -lint "$p"; launchctl bootstrap gui/$uid "$p" 2>&1 | head -3; q="$HOME/Library/LaunchAgents/com.example.legacy.plist"; mkdir -p "$HOME/Library/LaunchAgents"; printf "%s\n" "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Label</key><string>com.example.legacy</string><key>ProgramArguments</key><array><string>/usr/bin/true</string></array></dict></plist>" > "$q"; launchctl load "$q" 2>&1 | head -2; launchctl list | grep -c legacy; launchctl unload "$q" 2>&1 | head -2; rm -f "$q"
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/bad.plist: Unexpected character n at line 1
+Bootstrap failed: 5: Input/output error
+Try re-running the command as root for richer errors.
+2
+
+[exit 0]
+
+### R01c — демон launchd: владелец и права файла
+$ d=/Library/LaunchDaemons/com.example.daemon.plist; printf "%s\n" "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>Label</key><string>com.example.daemon</string><key>ProgramArguments</key><array><string>/usr/bin/true</string></array></dict></plist>" > "$T/d.plist"; $S cp "$T/d.plist" $d; $S chmod 666 $d; $S launchctl bootstrap system $d 2>&1 | head -3; $S chown root:wheel $d; $S chmod 644 $d; $S launchctl bootstrap system $d 2>&1 | head -3; $S launchctl print system/com.example.daemon 2>&1 | head -4; $S launchctl bootout system/com.example.daemon 2>&1 | head -2; $S rm -f $d
+Bootstrap failed: 5: Input/output error
+system/com.example.daemon = {
+	active count = 0
+	path = /Library/LaunchDaemons/com.example.daemon.plist
+	type = LaunchDaemon
+
+[exit 0]
+
+### R02 — defaults write/read/delete и plist
+$ defaults write com.example.test key -string value; defaults read com.example.test key; defaults read-type com.example.test key; plutil -p "$HOME/Library/Preferences/com.example.test.plist"; defaults export com.example.test - | head -6; defaults delete com.example.test; defaults read com.example.test 2>&1 | head -1
+value
+Type is string
+{
+  "key" => "value"
+}
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>key</key>
+	<string>value</string>
+2026-12-13 04:53:47.249 defaults[9363:28591] 
+
+[exit 0]
+
+### R03 — создание и удаление пользователя
+$ $S sysadminctl -addUser labtest -fullName "Lab Test" -password "LabOnly-1!" 2>&1 | head -3; dscl . -read /Users/labtest UniqueID NFSHomeDirectory UserShell; dseditgroup -o checkmember -m labtest admin; $S dseditgroup -o edit -a labtest -t user admin; dseditgroup -o checkmember -m labtest admin; $S dseditgroup -o edit -d labtest -t user admin; dseditgroup -o checkmember -m labtest admin; $S sysadminctl -deleteUser labtest 2>&1 | head -2; dscl . -list /Users | grep -c labtest
+2026-12-13 04:53:47.598 sysadminctl[9372:28610] ----------------------------
+2026-12-13 04:53:47.599 sysadminctl[9372:28610] No clear text password or interactive option was specified (adduser, change/reset password will not allow user to use FDE) !
+2026-12-13 04:53:47.599 sysadminctl[9372:28610] ----------------------------
+NFSHomeDirectory: /Users/labtest
+UniqueID: 502
+UserShell: /bin/zsh
+no labtest is NOT a member of admin
+yes labtest is a member of admin
+no labtest is NOT a member of admin
+2026-12-13 04:53:52.595 sysadminctl[9549:29119] ----------------------------
+2026-12-13 04:53:52.595 sysadminctl[9549:29119] No clear text password or interactive option was specified (adduser, change/reset password will not allow user to use FDE) !
+0
+
+[exit 1]
+
+### R04 — права: root против обычного пользователя
+$ echo secret > "$T/p"; chmod 600 "$T/p"; $S cp "$T/p" "$T/rootonly"; $S chown root:wheel "$T/rootonly"; $S chmod 600 "$T/rootonly"; cat "$T/rootonly" 2>&1 | head -1; $S cat "$T/rootonly"; mkdir "$T/d0"; chmod 000 "$T/d0"; ls "$T/d0" 2>&1 | head -1; $S ls "$T/d0" | head -1; chmod 755 "$T/d0"
+cat: /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/rootonly: Permission denied
+secret
+ls: /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/d0: Permission denied
+
+[exit 0]
+
+### R04b — ACL и флаги файла
+$ f="$T/acl"; echo x > "$f"; chmod +a "user:nobody allow read" "$f"; ls -le "$f"; chflags uchg "$f"; rm -f "$f" 2>&1 | head -1; ls -lO "$f"; chflags nouchg "$f"; rm -f "$f"; echo removed=$?
+-rw-r--r--+ 1 runner  staff  2 Dec 13 04:53 /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/acl
+ 0: user:nobody allow read
+rm: /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/acl: Operation not permitted
+-rw-r--r--+ 1 runner  staff  uchg 2 Dec 13 04:53 /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/acl
+removed=0
+
+[exit 0]
+
+### R04c — SIP и системные каталоги
+$ $S touch /System/lab-test 2>&1 | head -1; $S touch /usr/bin/lab-test 2>&1 | head -1; $S touch /usr/local/lab-test 2>&1 | head -1; $S rm -f /usr/local/lab-test; $S csrutil disable 2>&1 | head -3
+touch: /System/lab-test: Read-only file system
+touch: /usr/bin/lab-test: Read-only file system
+csrutil: This tool needs to be executed from Recovery OS.
+
+[exit 0]
+
+### R05 — подпись ad-hoc, изменение, карантин, spctl
+$ app="$T/DemoApp.app"; mkdir -p "$app/Contents/MacOS"; printf "#!/bin/bash\nexit 0\n" > "$app/Contents/MacOS/DemoApp"; chmod +x "$app/Contents/MacOS/DemoApp"; printf "%s\n" "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict><key>CFBundleExecutable</key><string>DemoApp</string><key>CFBundleIdentifier</key><string>com.example.demoapp</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>" > "$app/Contents/Info.plist"; codesign -dv "$app" 2>&1 | head -2; codesign -s - --force --deep "$app" 2>&1 | head -2; codesign -dv --verbose=2 "$app" 2>&1 | head -6; codesign --verify --strict --verbose=2 "$app" 2>&1 | head -2; spctl --assess --type execute --verbose "$app" 2>&1 | head -2; echo "# tamper" >> "$app/Contents/MacOS/DemoApp"; codesign --verify --strict --verbose=2 "$app" 2>&1 | head -3; xattr -w com.apple.quarantine "0083;$(printf "%x" $(date +%s));Safari;" "$app"; xattr -l "$app"; xattr -d com.apple.quarantine "$app"; xattr -l "$app" | wc -l
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app: code object is not signed at all
+Executable=/private/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app/Contents/MacOS/DemoApp
+Identifier=com.example.demoapp
+Format=app bundle with generic
+CodeDirectory v=20100 size=196 flags=0x2(adhoc) hashes=1+3 location=embedded
+Signature=adhoc
+Info.plist entries=3
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app: valid on disk
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app: satisfies its Designated Requirement
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app: rejected
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/DemoApp.app: invalid or unsupported format for signature
+com.apple.quarantine: 0083;6b1e24e3;Safari;
+       0
+
+[exit 0]
+
+### R05b — Gatekeeper выключить и включить
+$ $S spctl --master-disable 2>&1 | head -2; spctl --status; $S spctl --master-enable 2>&1 | head -2; spctl --status
+Globally disabling the assessment system needs to be confirmed in System Settings.
+assessments enabled
+assessments enabled
+
+[exit 0]
+
+### R06 — образ APFS, клон и снимок
+$ cd "$T"; hdiutil create -quiet -size 200m -fs APFS -volname LabVol lab.dmg; hdiutil attach -quiet lab.dmg; diskutil info /Volumes/LabVol | grep -E "File System|Mount Point|Volume Name"; dd if=/dev/urandom of=/Volumes/LabVol/big bs=1m count=40 2>/dev/null; df -k /Volumes/LabVol | tail -1; cp -c /Volumes/LabVol/big /Volumes/LabVol/clone; echo "--- после клона cp -c"; df -k /Volumes/LabVol | tail -1; cp /Volumes/LabVol/big /Volumes/LabVol/copy; echo "--- после обычной копии"; df -k /Volumes/LabVol | tail -1; ls -l /Volumes/LabVol | head -6
+   Volume Name:               LabVol
+   Mount Point:               /Volumes/LabVol
+   File System Personality:   APFS
+/dev/disk3s1      204760 40984    162348    21%       3 1623480    0%   /Volumes/LabVol
+--- после клона cp -c
+/dev/disk3s1      204760 40984    162348    21%       4 1623480    0%   /Volumes/LabVol
+--- после обычной копии
+/dev/disk3s1      204760 81944    121388    41%       5 1213880    0%   /Volumes/LabVol
+total 245760
+-rw-r--r--  1 runner  staff  41943040 Dec 13 04:54 big
+-rw-r--r--  1 runner  staff  41943040 Dec 13 04:54 clone
+-rw-r--r--  1 runner  staff  41943040 Dec 13 04:54 copy
+
+[exit 0]
+
+### R06b — снимок тома и место
+$ diskutil apfs snapshot LabVol -name snap1 2>&1 | head -2; diskutil apfs listSnapshots LabVol 2>&1 | head -8; df -k /Volumes/LabVol | tail -1; rm /Volumes/LabVol/big /Volumes/LabVol/copy; echo "--- после удаления файлов при живом снимке"; df -k /Volumes/LabVol | tail -1; diskutil apfs deleteSnapshot LabVol -name snap1 2>&1 | head -2; echo "--- после удаления снимка"; df -k /Volumes/LabVol | tail -1
+diskutil: did not recognize APFS verb "snapshot"; type "diskutil apfs" for a list
+No snapshots for disk3s1
+/dev/disk3s1      204760 81944    121388    41%       5 1213880    0%   /Volumes/LabVol
+--- после удаления файлов при живом снимке
+/dev/disk3s1      204760 40984    162348    21%       3 1623480    0%   /Volumes/LabVol
+Error finding APFS Snapshot by name: No APFS Snapshots currently exist on the target APFS Volume (-69525)
+--- после удаления снимка
+/dev/disk3s1      204760 40984    162348    21%       3 1623480    0%   /Volumes/LabVol
+
+[exit 0]
+
+### R06c — стереть и отмонтировать образ
+$ diskutil eraseVolume APFS NewName /Volumes/LabVol 2>&1 | head -3; diskutil list | grep -E "NewName|LabVol"; hdiutil detach -quiet /Volumes/NewName 2>&1 | head -1; hdiutil detach -quiet /Volumes/LabVol 2>&1 | head -1; ls /Volumes
+Started erase
+Preparing to erase APFS Volume content
+Checking mount state
+   1:                APFS Volume NewName                 24.6 KB    disk3s1
+Macintosh HD
+
+[exit 0]
+
+### R06d — локальный снимок Time Machine
+$ $S tmutil localsnapshot 2>&1 | head -3; tmutil listlocalsnapshots / 2>&1 | head -3; d=$(tmutil listlocalsnapshotdates / 2>/dev/null | tail -1); echo "date=$d"; [ -n "$d" ] && $S tmutil deletelocalsnapshots "$d" 2>&1 | head -2; tmutil listlocalsnapshots / 2>&1 | head -3
+Failed to create local snapshot
+NOTE: local snapshots are considered purgeable and may be removed at any time by deleted(8).
+Snapshots for disk /:
+date=Snapshot dates for disk /:
+Snapshot dates for disk /: is not a valid disk
+Snapshots for disk /:
+
+[exit 0]
+
+### R07 — pkg: сборка, проверка подписи, установка, удаление записи
+$ cd "$T"; pkgbuild --nopayload --identifier com.example.demo --version 1.0 demo.pkg 2>&1 | tail -1; pkgutil --check-signature demo.pkg 2>&1 | head -3; $S installer -pkg demo.pkg -target / 2>&1 | tail -2; pkgutil --pkgs | grep com.example.demo; pkgutil --pkg-info com.example.demo | head -4; $S pkgutil --forget com.example.demo 2>&1 | head -1; pkgutil --pkgs | grep -c com.example.demo
+pkgbuild: Wrote package to demo.pkg
+Package "demo.pkg":
+   Status: no signature
+installer: Installing at base path /
+installer: The install was successful.
+No receipt for 'com.example.demo' found at '/'.
+No receipt for 'com.example.demo' found at '/'.
+0
+
+[exit 1]
+
+### R07b — dmg: образ, монтирование, список, отмонтирование
+$ cd "$T"; mkdir src; echo demo > src/readme.txt; hdiutil create -quiet -volname DemoVolume -srcfolder src demo.dmg; hdiutil attach -quiet demo.dmg; ls -l /Volumes/DemoVolume; hdiutil info | grep -E "image-path|/Volumes/DemoVolume" | head -3; hdiutil detach -quiet /Volumes/DemoVolume; ls /Volumes
+total 8
+-rw-r--r--  1 runner  staff  5 Dec 13 04:54 readme.txt
+image-path      : /private/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/demo.dmg
+/dev/disk3s1	41504653-0000-11AA-AA11-00306543ECAC	/Volumes/DemoVolume
+Macintosh HD
+
+[exit 0]
+
+### R08 — DNS: подмена сервера и восстановление
+$ networksetup -getdnsservers Ethernet; $S networksetup -setdnsservers Ethernet 192.0.2.53; networksetup -getdnsservers Ethernet; scutil --dns | head -6; dig +time=2 +tries=1 example.com 2>&1 | grep -E "status|timed out|no servers" | head -2; dscacheutil -q host -a name example.com 2>&1 | head -2; $S networksetup -setdnsservers Ethernet Empty; networksetup -getdnsservers Ethernet; $S dscacheutil -flushcache; $S killall -HUP mDNSResponder; sleep 2; dig +short +time=3 example.com | head -1; scutil --dns | head -4
+There aren't any DNS Servers set on Ethernet.
+192.0.2.53
+DNS configuration
+
+resolver #1
+  nameserver[0] : 192.0.2.53
+  flags    : Request A records
+  reach    : 0x00000002 (Reachable)
+;; connection timed out; no servers could be reached
+There aren't any DNS Servers set on Ethernet.
+172.66.147.243
+DNS configuration
+
+resolver #1
+  nameserver[0] : 192.168.64.1
+
+[exit 0]
+
+### R08b — имя хоста и восстановление
+$ old=$(scutil --get LocalHostName); echo "old=$old"; $S scutil --set LocalHostName labhost1; scutil --get LocalHostName; $S scutil --set LocalHostName "$old"; scutil --get LocalHostName
+old=sjc20-av658-a1322349-ef0f-4382-b90a-422e21a16299-1EC5CB10926B
+labhost1
+sjc20-av658-a1322349-ef0f-4382-b90a-422e21a16299-1EC5CB10926B
+
+[exit 0]
+
+### R08c — PF: синтаксис, включение, правила, выключение
+$ printf "pass all\n" > "$T/pf-ok.conf"; printf "block banana\n" > "$T/pf-bad.conf"; $S pfctl -n -f "$T/pf-ok.conf" 2>&1 | head -2; echo "ok-rc=$?"; $S pfctl -n -f "$T/pf-bad.conf" 2>&1 | head -3; $S pfctl -e 2>&1 | head -2; $S pfctl -f "$T/pf-ok.conf" 2>&1 | head -2; $S pfctl -s rules 2>&1 | head -3; $S pfctl -s info 2>&1 | head -3; $S pfctl -d 2>&1 | head -2; curl -sI --max-time 10 https://example.com | head -1
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+ok-rc=0
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+See /etc/pf.conf for further details.
+No ALTQ support in kernel
+ALTQ related functions disabled
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+No ALTQ support in kernel
+ALTQ related functions disabled
+pass all flags S/SA keep state
+No ALTQ support in kernel
+ALTQ related functions disabled
+Status: Enabled for 0 days 00:00:00           Debug: Urgent
+No ALTQ support in kernel
+ALTQ related functions disabled
+HTTP/2 200 
+
+[exit 0]
+
+### R08d — Application Firewall
+$ f=/usr/libexec/ApplicationFirewall/socketfilterfw; $f --getglobalstate; $S $f --setglobalstate on 2>&1 | head -2; $f --getglobalstate; $S $f --setglobalstate off 2>&1 | head -2; $f --getglobalstate
+Firewall is disabled. (State = 0)
+Firewall is enabled. (State = 1)
+Firewall is disabled. (State = 0)
+
+[exit 0]
+
+### R08e — tcpdump и lsof на loopback
+$ $S tcpdump -i lo0 -c 3 -nn icmp 2>&1 & sleep 2; ping -c 3 127.0.0.1 | tail -2; wait; nc -l 127.0.0.1 45679 & sleep 1; lsof -iTCP:45679 -sTCP:LISTEN -n -P | head -3; kill %2 2>/dev/null; true
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on lo0, link-type NULL (BSD loopback), snapshot length 524288 bytes
+04:55:27.989686 IP 127.0.0.1 > 127.0.0.1: ICMP echo request, id 39470, seq 0, length 64
+04:55:27.989754 IP 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 39470, seq 0, length 64
+04:55:29.083979 IP 127.0.0.1 > 127.0.0.1: ICMP echo request, id 39470, seq 1, length 64
+3 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.103/0.120/0.142/0.016 ms
+COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+nc      12152 runner    3u  IPv4 0xcbabc63cef7310f1      0t0  TCP 127.0.0.1:45679 (LISTEN)
+
+[exit 0]
+
+### R08f — SSH: права ключа и Remote Login
+$ ssh-keygen -q -t ed25519 -N "" -f "$T/k"; ls -l "$T/k" "$T/k.pub" | cut -c1-12,40-; chmod 644 "$T/k"; ssh -i "$T/k" -o BatchMode=yes -o ConnectTimeout=3 -o StrictHostKeyChecking=no localhost true 2>&1 | head -4; chmod 600 "$T/k"; $S systemsetup -getremotelogin 2>&1 | head -2; ssh-keygen -lf "$T/k.pub"
+-rw-------   04:55 /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/k
+-rw-r--r--   04:55 /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/k.pub
+Warning: Permanently added 'localhost' (ED25519) to the list of known hosts.
+runner@localhost: Permission denied (publickey,password,keyboard-interactive).
+Remote Login: On
+256 SHA256:sW4vV5iMvzqFGqEciu8e19x7SbyaoavqGvW7h5eRWHg runner@sjc20-av658-a1322349-ef0f-4382-b90a-422e21a16299-1EC5CB10926B.local (ED25519)
+
+[exit 0]
+
+### R09 — TCC: сброс разрешений и доступ к папкам
+$ $S tccutil reset All com.example.none 2>&1 | head -2; tccutil reset Camera 2>&1 | head -2; ls ~/Documents ~/Desktop ~/Downloads 2>&1 | head -4; echo "rc=$?"
+tccutil: No such bundle identifier "com.example.none": The operation couldn’t be completed. (OSStatus error -10814.)
+Successfully reset Camera
+/Users/runner/Desktop:
+
+/Users/runner/Documents:
+
+rc=0
+
+[exit 0]
+
+### R10 — Homebrew: установка GNU coreutils, sed и удаление
+$ brew --prefix; brew install coreutils gnu-sed 2>&1 | tail -2; gsed --version | head -1; gls --version | head -1; echo "a" > "$T/h"; gsed -i "s/a/b/" "$T/h"; cat "$T/h"; brew uninstall gnu-sed coreutils 2>&1 | tail -1
+/usr/local
+
+[exit 124]
+
+### R11 — Rosetta 2
+$ $S softwareupdate --install-rosetta --agree-to-license 2>&1 | tail -3; arch -x86_64 uname -m 2>&1 | head -2; arch -x86_64 /bin/bash -c "uname -m; arch" 2>&1 | head -3; file /bin/ls | head -2; lipo -archs /bin/ls
+Installing Rosetta 2 on this system is not supported.
+x86_64
+x86_64
+i386/bin/ls: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
+/bin/ls (for architecture x86_64):	Mach-O 64-bit executable x86_64
+x86_64 arm64e
+
+[exit 0]
+
+### R12 — sysdiagnose: запуск и размер архива
+$ mkdir -p "$T/sd"; $S sysdiagnose -u -f "$T/sd" -n 2>&1 | tail -4; ls -l "$T/sd" | cut -c1-12,25-100 | head -4; du -sh "$T/sd"; $S rm -rf "$T/sd"
+Completed all phases. Wrapping up.
+Stopping TaskDepot.
+
+Output available at '/private/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/sd/sysdiagnose_2026.12.13_05-02-12+0000_macOS_Macmini6-2_24H241'.
+total 0
+drwxr-xr-x  501  3616 Dec 13 05:03 sysdiagnose_2026.12.13_05-02-12+0000_macOS_Macmini6-2
+364M	/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.y1Mlvm3U9m/sd
+
+[exit 0]
+
+### R13 — dtrace, kmutil, ioreg, sysctl
+$ $S dtrace -l 2>&1 | head -3; $S dtrace -l 2>/dev/null | wc -l; kmutil showloaded --list-only 2>&1 | wc -l; ioreg -l | wc -l; sysctl kern.version; sysctl -a 2>/dev/null | wc -l
+   ID   PROVIDER            MODULE                          FUNCTION NAME
+    1     dtrace                                                     BEGIN
+    2     dtrace                                                     END
+  376776
+     132
+    6144
+kern.version: Darwin Kernel Version 24.6.0: Sun Oct 11 23:36:58 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_X86_64
+    1748
+
+[exit 0]
+
+### R14 — kill -9 своего процесса и коды
+$ sleep 100 & p=$!; kill -9 $p; wait $p; echo "after kill -9: $?"; sleep 100 & p=$!; kill -INT $p; wait $p; echo "after INT: $?"; sleep 100 & p=$!; kill -HUP $p; wait $p; echo "after HUP: $?"
+/bin/bash: line 1: 49360 Killed: 9               sleep 100
+after kill -9: 137
+after INT: 130
+/bin/bash: line 1: 49362 Hangup: 1               sleep 100
+after HUP: 129
+
+[exit 0]
+
+Конец (risky)

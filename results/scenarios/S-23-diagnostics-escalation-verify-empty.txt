@@ -1,0 +1,15 @@
+FAIL: answers/root-cause.txt отсутствует или пуст
+FAIL: секция «Симптомы» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Масштаб» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Root cause» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Решение» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Verification» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Prevention» пуста или слишком короткая (нужно ≥ 30 символов)
+OK:   секретов в тикете не найдено
+FAIL: answers/evidence.txt отсутствует или пуст (формат строки: data/файл.txt:номер)
+FAIL: answers/actions.txt отсутствует или пуст
+FAIL: порядок redact-log → review-bundle-manually: нет actions.txt
+FAIL: порядок review-bundle-manually → send-via-approved-channel: нет actions.txt
+OK:   секретного литерала в answers/ нет
+FAIL: нет архива work/bundle.tar.gz
+РЕЗУЛЬТАТ: не зачтено

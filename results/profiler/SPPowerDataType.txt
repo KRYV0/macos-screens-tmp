@@ -1,0 +1,15 @@
+Power:
+
+    System Power Settings:
+
+      AC Power:
+          System Sleep Timer (Minutes): 0
+          Disk Sleep Timer (Minutes): 0
+          Display Sleep Timer (Minutes): 0
+          Sleep on Power Button: Yes
+          Current Power Source: Yes
+
+    Hardware Configuration:
+
+      UPS Installed: No
+

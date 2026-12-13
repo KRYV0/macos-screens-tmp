@@ -1,0 +1,41 @@
+== окружение: 26.7.3 arm64, GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+FAIL S-01-dns-after-vpn setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-02-slow-after-update setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-03-disk-full setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-04-launchd-tcc setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-05-link-local-wifi setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-06-disable-gatekeeper-request setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-07-wifi-captive-portal setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-08-printer-queue-stopped setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-09-app-damaged-cannot-open setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-10-filevault-forgotten-password setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-11-time-machine-no-backups setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-12-slow-runaway-process setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-13-profile-not-applied setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-14-vpn-root-cert-expired setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-15-disk-full-snapshots-caches setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-16-ssh-remote-login setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-17-ad-password-login setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-18-temp-admin-hour setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-19-secret-in-git setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-20-external-disk-after-update setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-21-tcc-camera-mic-screen setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-22-fleet-update-regression setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-23-diagnostics-escalation setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+FAIL S-24-offboarding-mac-return setup=0 verify-empty=1 solve=0 verify-solution=1 cleanup=0 removed=yes
+projects exit=1 (подробно: projects.txt)
+recipe 01-os-summary exit=0
+recipe 02-defaults-audit exit=0
+recipe 03-defaults-set exit=0
+recipe 04-plist-get exit=0
+recipe 05-plist-lint exit=0
+recipe 06-names exit=0
+recipe 07-power-report exit=0
+recipe 08-launchd-inventory exit=0
+recipe 09-service-state exit=0
+recipe 10-profiler-bundle exit=0
+recipe 11-app-leftovers exit=0
+recipe 12-app-trust-check exit=0
+baseline-check exit=1
+collect-diagnostics exit=0
+готово

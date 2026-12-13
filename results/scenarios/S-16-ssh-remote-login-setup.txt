@@ -1,0 +1,2 @@
+Готово. Данные: /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.c3YZcZLeWY/S-16-ssh-remote-login/data ; заполните /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.c3YZcZLeWY/S-16-ssh-remote-login/answers/ticket.md и answers/root-cause.txt
+Учебная копия: /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/tmp.c3YZcZLeWY/S-16-ssh-remote-login/work/jdoe-home

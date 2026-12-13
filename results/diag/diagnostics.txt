@@ -1,0 +1,43 @@
+Отчёт собран: 2026-12-13 21:07:50 (UTC)
+Redaction: включена
+
+== Ядро и архитектура ==
+Darwin 25.6.0 arm64
+
+== Версия macOS ==
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+
+== Процессор и память ==
+Apple M1 (Virtual)
+hw.memsize: 7516192768
+hw.ncpu: 3
+
+== Аптайм ==
+21:07  up 2 mins, 1 user, load averages: 63.42 47.20 20.61
+
+== Диск / ==
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s1s1   320Gi    12Gi    96Gi    11%    459k  1.0G    0%   /
+
+== Интерфейсы (имена) ==
+
+Hardware Port: Ethernet
+Device: en0
+Ethernet Address: 92:97:2d:66:4b:46
+
+Hardware Port: Ethernet Adapter (en1)
+Device: en1
+Ethernet Address: 46:9e:f9:6e:10:29
+
+VLAN Configurations
+===================
+
+== Статус обновлений (список) ==
+Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: macOS 27.2.1-26B131
+	Title: macOS 27.2.1, Version: 27.2.1, Size: 17362949KiB, Recommended: YES, Action: restart, 

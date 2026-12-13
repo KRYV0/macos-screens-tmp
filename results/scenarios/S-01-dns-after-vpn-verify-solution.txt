@@ -1,0 +1,2 @@
+OK:   root-cause: split-dns-missing
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-01-dns-after-vpn/../_scenario_lib.sh: line 49: hÂ: unbound variable

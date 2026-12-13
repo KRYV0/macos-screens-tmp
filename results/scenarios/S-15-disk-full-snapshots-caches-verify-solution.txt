@@ -1,0 +1,2 @@
+OK:   root-cause: snapshots-caches-ios-backups
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-15-disk-full-snapshots-caches/../_scenario_s07_15.sh: line 33: hÂ: unbound variable

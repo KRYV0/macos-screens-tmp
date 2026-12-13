@@ -1,0 +1,117 @@
+verify-admin-support.sh режим=risky, 2026-12-13 04:47:23 UTC
+
+### A00 — версия
+$ sw_vers; uname -srm
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 x86_64
+
+[exit 0]
+
+### B01 — systemsetup: Remote Login и часовой пояс (с возвратом)
+$ old=$($S systemsetup -gettimezone 2>&1 | sed "s/.*: //"); echo "tz=$old"; $S systemsetup -getremotelogin 2>&1 | head -1; $S systemsetup -setremotelogin on 2>&1 | head -2; $S systemsetup -getremotelogin 2>&1 | head -1; $S systemsetup -setremotelogin off 2>&1 | head -2; $S systemsetup -getremotelogin 2>&1 | head -1; $S systemsetup -settimezone Europe/Berlin 2>&1 | head -1; $S systemsetup -gettimezone 2>&1 | head -1; $S systemsetup -settimezone "$old" 2>&1 | head -1; $S systemsetup -gettimezone 2>&1 | head -1
+tz=GMT
+Remote Login: On
+setremotelogin: remote login is already On.
+Remote Login: On
+head: Error reading stdin
+
+[exit 124]
+
+### B02 — pmset: изменение и возврат
+$ old=$(pmset -g | awk "/displaysleep/ {print \$2}"); echo "old=$old"; $S pmset -a displaysleep 7; pmset -g | grep displaysleep; $S pmset -a displaysleep "$old"; pmset -g | grep displaysleep
+old=0
+ displaysleep         7 (display sleep prevented by addonsd)
+ displaysleep         0 (display sleep prevented by addonsd)
+
+[exit 0]
+
+### B03 — CUPS: виртуальный принтер
+$ lpadmin -p LabPrinter -E -v file:///dev/null -m raw 2>&1 | head -2; lpstat -p 2>&1 | head -3; echo test > "$T/p.txt"; lp -d LabPrinter "$T/p.txt" 2>&1 | head -2; lpstat -o 2>&1 | head -2; cancel -a LabPrinter 2>&1 | head -1; lpadmin -x LabPrinter 2>&1 | head -1; lpstat -p 2>&1 | head -2
+lpadmin: Raw queues are no longer supported on macOS.
+lpstat: No destinations added.
+lp: No such file or directory
+cancel: Error - unknown destination “LabPrinter”.
+lpadmin: The printer or class does not exist.
+lpstat: No destinations added.
+
+[exit 0]
+
+### B04 — Keychain: временная связка, секрет в аргументах, сертификат
+$ k="$T/lab.keychain-db"; security create-keychain -p labpass "$k" 2>&1 | head -1; security add-generic-password -a lab -s labsvc -w secret-in-argv -A "$k" 2>&1 | head -1; security find-generic-password -s labsvc -w "$k" 2>&1 | head -1; openssl req -x509 -newkey rsa:2048 -nodes -keyout "$T/k.pem" -out "$T/c.pem" -subj /CN=lab.example.test -days 1 2>/dev/null; security verify-cert -c "$T/c.pem" 2>&1 | head -2; security add-trusted-cert -d -r trustRoot -k "$k" "$T/c.pem" 2>&1 | head -2; security verify-cert -c "$T/c.pem" 2>&1 | head -2; security delete-keychain "$k" 2>&1 | head -1; ls "$k" 2>&1 | head -1
+secret-in-argv
+Cert Verify Result: CSSMERR_TP_NOT_TRUSTED
+
+[exit 124]
+
+### B05 — профиль конфигурации: установка из CLI и открытие
+$ printf "%s\n" "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\"><plist version=\"1.0\"><dict><key>PayloadType</key><string>Configuration</string><key>PayloadVersion</key><integer>1</integer><key>PayloadIdentifier</key><string>com.example.profile.test</string><key>PayloadUUID</key><string>00000000-0000-4000-8000-0000000000AA</string><key>PayloadDisplayName</key><string>Lab Test Profile</string><key>PayloadContent</key><array/></dict></plist>" > "$T/test.mobileconfig"; plutil -lint "$T/test.mobileconfig"; $S profiles install -type configuration -path "$T/test.mobileconfig" 2>&1 | head -4; $S profiles remove -identifier com.example.profile.test 2>&1 | head -3; profiles list 2>&1 | head -3
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.h6bY6b8K9f/test.mobileconfig: OK
+profiles tool no longer supports installs.  Use System Settings Profiles to add configuration profiles.
+profiles remove for identifier:'com.example.profile.test' and user:'root' returned -205 (The operation couldn’t be completed. (CPProfileManager error -205.))
+There are no configuration profiles installed for user 'runner'
+
+[exit 0]
+
+### B06 — /etc/hosts: локальная подмена имени и откат
+$ cp /etc/hosts "$T/hosts.bak"; echo "192.0.2.77 lab.example.test" | $S tee -a /etc/hosts >/dev/null; dscacheutil -q host -a name lab.example.test 2>&1 | head -3; ping -c 1 -t 2 lab.example.test 2>&1 | head -2; $S cp "$T/hosts.bak" /etc/hosts; dscacheutil -q host -a name lab.example.test 2>&1 | head -2; diff -q "$T/hosts.bak" /etc/hosts && echo hosts-restored
+name: lab.example.test
+ip_address: 192.0.2.77
+
+PING lab.example.test (192.0.2.77): 56 data bytes
+
+hosts-restored
+
+[exit 0]
+
+### B07 — launchctl disable/enable
+$ $S launchctl disable system/com.example.labsvc 2>&1 | head -1; launchctl print-disabled system 2>&1 | grep -c labsvc; $S launchctl enable system/com.example.labsvc 2>&1 | head -1; launchctl print-disabled system 2>&1 | grep labsvc | head -2
+1
+		"com.example.labsvc" => enabled
+
+[exit 0]
+
+### B08 — sudoers: проверка синтаксиса без применения
+$ printf "bad line here\n" > "$T/s1"; $S visudo -cf "$T/s1" 2>&1 | head -3; printf "%s ALL=(ALL) NOPASSWD: /usr/bin/true\n" "$me" > "$T/s2"; $S visudo -cf "$T/s2" 2>&1 | head -2
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.h6bY6b8K9f/s1:1:10: syntax error
+bad line here
+         ^~~~
+/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.h6bY6b8K9f/s2: parsed OK
+
+[exit 0]
+
+### B09 — метаданные при копировании: cp, cp -p, ditto
+$ cd "$T"; echo x > a; xattr -w com.example.test value a; cp a b; cp -p a c; ditto a d; for f in a b c d; do printf "%s: " $f; xattr -l $f | tr "\n" " "; echo; done; rsync --version | head -1
+a: com.example.test: value 
+b: com.example.test: value 
+c: com.example.test: value 
+d: com.example.test: value 
+openrsync: protocol version 29
+
+[exit 0]
+
+### B10 — FileVault и журнал
+$ $S fdesetup list 2>&1 | head -3; $S fdesetup isactive 2>&1 | head -1; $S log collect --last 1m --output "$T/lc.logarchive" 2>&1 | tail -2; du -sh "$T/lc.logarchive" 2>&1 | head -1
+runner,96FA0053-39B0-4039-B092-997C18A1F554
+false
+log: uuid text missing: /private/var/db/uuidtext/A2/FD422446A33BD1AC3A8A5EC06CFC54: No such file or directory (2)
+Archive successfully written to /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.h6bY6b8K9f/lc.logarchive
+174M	/var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.h6bY6b8K9f/lc.logarchive
+
+[exit 0]
+
+### B11 — профиль: открыть .mobileconfig (уведомление системы)
+$ open "$T/test.mobileconfig" 2>&1 | head -2; sleep 5; echo opened
+opened
+
+[exit 0]
+
+### B12 — Wi-Fi: питание и порты (если есть)
+$ networksetup -listallhardwareports | grep -c "Wi-Fi"; networksetup -getairportpower en1 2>&1 | head -1
+0
+Wi-Fi Power (en1): Off (forced)
+
+[exit 0]
+
+Конец (risky)

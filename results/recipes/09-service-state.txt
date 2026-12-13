@@ -1,0 +1,9 @@
+
+== gui/501/com.apple.Finder ==
+	path = /System/Library/LaunchAgents/com.apple.Finder.plist
+	type = LaunchAgent
+	state = running
+	program = /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+	runs = 1
+	pid = 356
+	last exit code = (never exited)

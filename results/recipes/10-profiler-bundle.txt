@@ -1,0 +1,6 @@
+SPSoftwareDataType       код=0 строк=8
+SPHardwareDataType       код=0 строк=16
+SPStorageDataType        код=0 строк=38
+SPNetworkDataType        код=0 строк=9
+SPPowerDataType          код=0 строк=17
+готово: /Users/runner/work/macos-screens-tmp/macos-screens-tmp/newrun/profiler

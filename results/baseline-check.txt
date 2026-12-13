@@ -1,0 +1,16 @@
+macOS 26.7.3 (build 25G342), arm64
+--------------------------------------------------------------
+FAIL  FileVault                    FileVault is Off.
+WARN  Application Firewall         Firewall is disabled. (State = 0)
+OK    Gatekeeper                   assessments enabled
+FAIL  SIP                          System Integrity Protection status: disabled.
+OK    Authenticated Root (SSV)     Authenticated Root status: enabled
+WARN  Автопроверка обновлений ключ не задан или нет доступа (возможно, управляется профилем)
+WARN  Текущий пользователь runner входит в группу admin (повседневная работа лучше под обычной учёткой)
+FAIL  Автоматический вход задан autoLoginUser
+OK    Remote Login (SSH)           порт 22 не слушается (для полной картины: systemsetup -getremotelogin с sudo)
+INFO  MDM-регистрация   Enrolled via DEP: No MDM enrollment: No
+INFO  Find My Mac                  проверьте вручную: System Settings -> Apple Account -> iCloud
+INFO  Lockdown Mode                проверьте вручную: System Settings -> Privacy & Security (если применимо)
+--------------------------------------------------------------
+Итого: FAIL=3 WARN=3

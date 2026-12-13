@@ -1,0 +1,5 @@
+ComputerName   sjc20-cw714-7ace8e6a-ccf3-49d7-b953-28530ac98228-CAE30C66B285
+HostName       sjc20-cw714-7ace8e6a-ccf3-49d7-b953-28530ac98228-CAE30C66B285.local
+LocalHostName  sjc20-cw714-7ace8e6a-ccf3-49d7-b953-28530ac98228-CAE30C66B285
+hostname       sjc20-cw714-7ace8e6a-ccf3-49d7-b953-28530ac98228-CAE30C66B285.local
+hostname -s    sjc20-cw714-7ace8e6a-ccf3-49d7-b953-28530ac98228-CAE30C66B285

@@ -1,0 +1,8 @@
+Software:
+
+    System Software Overview:
+
+      System Version: macOS 26.7.3 (25G342)
+      Kernel Version: Darwin 25.6.0
+      Time since boot: 2 minutes, 17 seconds
+

@@ -1,0 +1,16 @@
+09:59:24 тёмная тема: defaults + osascript + перезапуск оболочки
+09:59:31 AppleInterfaceStyle=Dark
+09:59:34 снято 01-desktop
+loginwindow, universalaccessd, WindowManager, CoreServicesUIAgent, talagentd, WallpaperAgent, AppSSOAgent, MenuBarAgent, CoreLocationAgent, sharingd, chronod, ControlCenter, ViewBridgeAuxiliary, TextInputMenuAgent, AirPlayUIAgent, Siri AI, CursorUIViewService, CampoRemoteService, SoftwareUpdateNotificationManager, TextInputSwitcher, AccessibilityUIServer, UIKitSystem, IOUIAgent, AppSSODaemon, WeatherWidget, WiFiAgent, GamePolicyAgent, BackgroundTaskManagementAgent, ShortcutsViewService, System Events, QuickLookUIService, SystemUIServer, Finder, Dock, com.apple.dock.extra, FolderActionsDispatcher, nsattributedstringagent, com.apple.WebKit.Networking, com.apple.WebKit.WebContent, com.apple.WebKit.WebContent, osascript
+09:59:42 снято 35-automation-system-events
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/tcc/tccdemo/TCCDemo.app: replacing existing signature
+tccutil: No such bundle identifier "com.example.tccdemo": The operation couldn’t be completed. (OSStatus error -10814.)
+10:00:12 снято 36-tcc-contacts
+Successfully reset All approval status for com.example.tccdemo
+10:00:24 снято 36-tcc-camera
+Successfully reset All approval status for com.example.tccdemo
+10:00:35 снято 36-tcc-microphone
+Successfully reset All approval status for com.example.tccdemo
+10:00:46 снято 36-tcc-calendar
+Successfully reset All approval status for com.example.tccdemo
+10:00:58 снято 36-tcc-reminders

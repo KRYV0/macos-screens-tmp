@@ -1,0 +1,44 @@
+# Проверка инструментов администратора и поддержки на Mac-раннерах GitHub (виртуальные машины Apple).
+# [ВОСПРОИЗВОДИМО] Запускался 2026-12-13 в ОДНОРАЗОВОМ публичном репозитории. Рискованный режим меняет настройки раннера — НЕ запускайте его на своём Mac.
+name: macos-admin
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  admin:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Безопасная часть
+        run: bash labs/macos/verify-admin-support.sh safe aout || true
+      - name: Сохранить результаты (безопасная часть)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "admin-safe-${{ matrix.os }}"
+          mkdir -p results
+          cp -R aout/* results/ || true
+          git add -f results
+          git commit -m "admin safe ${{ matrix.os }}"
+          git push origin "admin-safe-${{ matrix.os }}"
+      - name: Рискованная часть (раннер одноразовый)
+        if: always()
+        run: bash labs/macos/verify-admin-support.sh risky aout || true
+      - name: Сохранить результаты (рискованная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$GITHUB_SHA" || true
+          git checkout -b "admin-risky-${{ matrix.os }}"
+          mkdir -p results
+          cp -R aout/* results/ || true
+          git add -f results
+          git commit -m "admin risky ${{ matrix.os }}"
+          git push origin "admin-risky-${{ matrix.os }}"

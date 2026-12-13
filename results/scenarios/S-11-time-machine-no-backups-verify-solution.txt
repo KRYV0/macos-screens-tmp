@@ -1,0 +1,2 @@
+OK:   root-cause: destination-full-foreign-data
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-11-time-machine-no-backups/../_scenario_s07_15.sh: line 33: hÂ: unbound variable

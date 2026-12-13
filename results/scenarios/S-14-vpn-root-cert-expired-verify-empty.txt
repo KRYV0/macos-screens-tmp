@@ -1,0 +1,2 @@
+FAIL: answers/root-cause.txt отсутствует или пуст
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-14-vpn-root-cert-expired/../_scenario_s07_15.sh: line 33: h�: unbound variable

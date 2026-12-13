@@ -1,0 +1,1 @@
+Готово. Данные: /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.dxOHyKJt5I/S-01-dns-after-vpn/data ; заполните /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.dxOHyKJt5I/S-01-dns-after-vpn/answers/ticket.md и answers/root-cause.txt

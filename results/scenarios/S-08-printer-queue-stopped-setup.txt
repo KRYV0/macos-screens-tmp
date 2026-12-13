@@ -1,0 +1,1 @@
+Готово. Данные: /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.dxOHyKJt5I/S-08-printer-queue-stopped/data ; заполните /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/T/tmp.dxOHyKJt5I/S-08-printer-queue-stopped/answers/ticket.md и answers/root-cause.txt

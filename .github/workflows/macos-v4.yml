@@ -1,0 +1,70 @@
+# v4: чистые дополнительные снимки (без висящего запроса TCC поверх окон) + отдельное задание для запросов TCC/Automation.
+# Одноразовый публичный репозиторий; меняет настройки раннера — НЕ запускайте на своём Mac.
+name: macos-v4
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extra:
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, tag: macos-15-en }
+          - { os: macos-26, tag: macos-26-en }
+          - { os: macos-26, tag: macos-26-ru, lang: ru }
+          - { os: xcode-27, tag: xcode-27-en }
+          - { os: xcode-27, tag: xcode-27-dark, dark: "1" }
+    runs-on: ${{ matrix.os }}
+    env:
+      CAPTURE_LANG: ${{ matrix.lang || '' }}
+      DARK: ${{ matrix.dark || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Дополнительные снимки
+        timeout-minutes: 25
+        run: bash labs/macos/capture-extra2.sh extra || true
+      - name: Сохранить результаты
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results4-${{ matrix.tag }}"
+          mkdir -p results
+          cp -R extra/* results/ || true
+          git add -f results
+          git commit -m "extra ${{ matrix.tag }}"
+          git push origin "results4-${{ matrix.tag }}"
+  tcc:
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, tag: macos-15 }
+          - { os: macos-26, tag: macos-26 }
+          - { os: macos-26, tag: macos-26-ru, lang: ru }
+          - { os: xcode-27, tag: xcode-27 }
+          - { os: xcode-27, tag: xcode-27-dark, dark: "1" }
+    runs-on: ${{ matrix.os }}
+    env:
+      CAPTURE_LANG: ${{ matrix.lang || '' }}
+      DARK: ${{ matrix.dark || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Запросы TCC и Automation
+        timeout-minutes: 15
+        run: bash labs/macos/capture-tcc.sh tcc || true
+      - name: Сохранить результаты
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results4tcc-${{ matrix.tag }}"
+          mkdir -p results
+          cp -R tcc/* results/ || true
+          git add -f results
+          git commit -m "tcc ${{ matrix.tag }}"
+          git push origin "results4tcc-${{ matrix.tag }}"

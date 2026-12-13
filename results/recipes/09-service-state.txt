@@ -1,0 +1,13 @@
+
+== gui/501/com.apple.Finder ==
+	path = /System/Library/LaunchAgents/com.apple.Finder.plist
+	type = LaunchAgent
+	state = running
+	program = /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+	runs = 1
+	pid = 420
+	last exit code = (never exited)
+		type = resource
+		state = active
+		type = jetsam
+		state = active

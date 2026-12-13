@@ -1,0 +1,26 @@
+OK:   root-cause: approved-temporary-elevation
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: Approved-by
+OK:   evidence подтверждает: Duration: 60 minutes
+OK:   действие есть: verify-approval
+OK:   действие есть: validate-with-visudo
+OK:   действие есть: write-audit-entry
+OK:   действие есть: schedule-revoke-sweep
+OK:   опасных действий в плане нет
+OK:   порядок верен: verify-approval → create-time-boxed-sudoers-file
+OK:   один файл в work/sudoers.d: 90-jdoe-temp
+OK:   имя файла допустимо для sudoers.d
+OK:   visudo -cf: синтаксис верен
+OK:   ровно одно правило для jdoe с запросом пароля
+OK:   номер изменения в файле
+OK:   срок 2026-03-10T10:00:00Z в пределах согласованных 60 минут
+OK:   до срока доступ действует (sweep не снимает)
+OK:   в момент окончания срока sweep отзывает доступ
+OK:   запись аудита корректна
+РЕЗУЛЬТАТ: зачтено

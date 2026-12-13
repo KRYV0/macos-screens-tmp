@@ -1,0 +1,30 @@
+OK:   root-cause: incomplete-certificate-chain
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: E1042
+OK:   evidence подтверждает: intermediate CA missing
+OK:   действие есть: collect-diagnostics-redacted
+OK:   действие есть: redact-log
+OK:   действие есть: create-manifest
+OK:   действие есть: review-bundle-manually
+OK:   действие есть: send-via-approved-channel
+OK:   опасных действий в плане нет
+OK:   порядок верен: redact-log → review-bundle-manually
+OK:   порядок верен: review-bundle-manually → send-via-approved-channel
+OK:   секретного литерала в answers/ нет
+OK:   в архиве только положенные файлы
+OK:   размер архива разумный
+OK:   контрольные суммы сходятся
+OK:   манифест перечисляет оба файла
+OK:   секретов и приватных данных в пакете нет
+OK:   отчёт собран с включённой маскировкой
+OK:   report.txt содержит сведения о системе
+OK:   имя хоста и пользователя в отчёте не найдены
+OK:   журнал не обрезан (17 из 17 строк)
+OK:   диагностические данные (код ошибки, версия) сохранены
+РЕЗУЛЬТАТ: зачтено

@@ -1,0 +1,1 @@
+Готово. Данные: /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OzTs7DjiCE/S-09-app-damaged-cannot-open/data ; заполните /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OzTs7DjiCE/S-09-app-damaged-cannot-open/answers/ticket.md и answers/root-cause.txt

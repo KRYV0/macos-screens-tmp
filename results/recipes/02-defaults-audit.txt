@@ -1,0 +1,5 @@
+NSGlobalDomain         AppleInterfaceStyle        : (не задано)
+NSGlobalDomain         AppleShowAllExtensions     : (не задано)
+com.apple.finder       AppleShowAllFiles          : (не задано)
+com.apple.dock         autohide                   : (не задано)
+com.apple.screencapture location                   : (не задано)

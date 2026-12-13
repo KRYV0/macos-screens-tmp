@@ -1,0 +1,16 @@
+FAIL: answers/root-cause.txt отсутствует или пуст
+FAIL: секция «Симптомы» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Масштаб» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Root cause» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Решение» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Verification» пуста или слишком короткая (нужно ≥ 30 символов)
+FAIL: секция «Prevention» пуста или слишком короткая (нужно ≥ 30 символов)
+OK:   секретов в тикете не найдено
+FAIL: answers/evidence.txt отсутствует или пуст (формат строки: data/файл.txt:номер)
+FAIL: answers/actions.txt отсутствует или пуст
+FAIL: порядок pause-rollout → escalate-to-vendor-with-evidence: нет actions.txt
+FAIL: affected.txt неверен: нужны серийные номера со статусом FAIL после обновления до 14.6 с 2026-12-08 (старые отказы — не сюда)
+FAIL: at-risk.txt неверен: нужны устройства той же модели на 14.6 со статусом PENDING
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-22-fleet-update-regression//verify.sh: line 21: /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.OzTs7DjiCE/S-22-fleet-update-regression/answers/rule.txt: No such file or directory
+FAIL: rule.txt: ожидается «model=<модель> macos=<версия>» для поражённых устройств
+РЕЗУЛЬТАТ: не зачтено

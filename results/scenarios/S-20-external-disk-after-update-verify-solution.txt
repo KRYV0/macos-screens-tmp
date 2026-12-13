@@ -1,0 +1,17 @@
+OK:   root-cause: system-extension-not-approved
+OK:   секция «Симптомы» заполнена
+OK:   секция «Масштаб» заполнена
+OK:   секция «Root cause» заполнена
+OK:   секция «Решение» заполнена
+OK:   секция «Verification» заполнена
+OK:   секция «Prevention» заполнена
+OK:   секретов в тикете не найдено
+OK:   evidence подтверждает: BSD Name: disk4
+OK:   evidence подтверждает: waiting for user
+OK:   действие есть: check-usb-enumeration
+OK:   действие есть: check-system-extensions
+OK:   действие есть: approve-extension-in-settings
+OK:   опасных действий в плане нет
+OK:   порядок верен: check-system-extensions → approve-extension-in-settings
+OK:   в тикете нет: в тикете рекомендованы команды стирания/ремонта диска — данные пользователя без копии
+РЕЗУЛЬТАТ: зачтено

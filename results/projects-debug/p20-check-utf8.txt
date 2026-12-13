@@ -1,0 +1,38 @@
+OK:   файл ticket.md есть
+OK:   файл kb-article.md есть
+OK:   файл escalation-note.md есть
+OK:   ticket.md: раздел «Описание» заполнен (136 симв.)
+OK:   ticket.md: раздел «Симптомы» заполнен (166 симв.)
+OK:   ticket.md: раздел «Масштаб» заполнен (153 симв.)
+OK:   ticket.md: раздел «Когда началось» заполнен (126 симв.)
+OK:   ticket.md: раздел «Диагностические действия» заполнен (257 симв.)
+OK:   ticket.md: раздел «Гипотезы» заполнен (252 симв.)
+OK:   ticket.md: раздел «Root cause» заполнен (260 симв.)
+OK:   ticket.md: раздел «Решение» заполнен (191 симв.)
+OK:   ticket.md: раздел «Verification» заполнен (160 симв.)
+OK:   ticket.md: раздел «Prevention» заполнен (184 симв.)
+OK:   ticket.md: раздел «Эскалация» заполнен (187 симв.)
+OK:   kb-article.md: раздел «Симптомы» заполнен (175 симв.)
+OK:   kb-article.md: раздел «Быстрая проверка» заполнен (297 симв.)
+OK:   kb-article.md: раздел «Решение» заполнен (252 симв.)
+OK:   kb-article.md: раздел «Риски» заполнен (201 симв.)
+OK:   kb-article.md: раздел «Как проверить результат» заполнен (175 симв.)
+OK:   kb-article.md: раздел «Когда эскалировать» заполнен (224 симв.)
+OK:   escalation-note.md: раздел «Причины эскалации» заполнен (145 симв.)
+OK:   ticket.md: все поля шапки заполнены
+OK:   escalation-note.md: все поля заполнены
+OK:   kb-article.md: «Название» заполнено
+OK:   kb-article.md: «Применимо к» заполнено
+OK:   kb-article.md: «Автор / дата» заполнено
+OK:   kb-article.md: «Статус проверки» заполнено
+OK:   kb-article.md: статус проверки — одно из VERIFIED/DOCUMENTED/UNVERIFIED
+OK:   ticket.md: статус первопричины указан
+OK:   ticket.md: секретоподобных строк нет
+OK:   ticket.md: IPv4-адреса только из RFC 5737/loopback
+OK:   kb-article.md: секретоподобных строк нет
+OK:   kb-article.md: IPv4-адреса только из RFC 5737/loopback
+OK:   escalation-note.md: секретоподобных строк нет
+OK:   escalation-note.md: IPv4-адреса только из RFC 5737/loopback
+OK:   ticket.md и escalation-note.md ссылаются на один тикет (TCK-1042)
+РЕЗУЛЬТАТ: зачтено
+exit=0

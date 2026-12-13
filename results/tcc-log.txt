@@ -1,0 +1,14 @@
+09:56:04 снято 01-desktop
+loginwindow, universalaccessd, CoreServicesUIAgent, Dock, SystemUIServer, talagentd, WindowManager, ControlCenter, Finder, WallpaperAgent, ViewBridgeAuxiliary, QuickLookUIService, CoreLocationAgent, AccessibilityUIServer, AirPlayUIAgent, TextInputMenuAgent, chronod, Spotlight, com.apple.dock.extra, CursorUIViewService, TextInputSwitcher, UIKitSystem, SoftwareUpdateNotificationManager, AppSSOAgent, IOUIAgent, AppSSODaemon, WiFiAgent, GamePolicyAgent, BackgroundTaskManagementAgent, ShortcutsViewService, System Events, osascript
+09:56:13 снято 35-automation-system-events
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/tcc/tccdemo/TCCDemo.app: replacing existing signature
+tccutil: No such bundle identifier "com.example.tccdemo": The operation couldn’t be completed. (OSStatus error -10814.)
+09:56:38 снято 36-tcc-contacts
+Successfully reset All approval status for com.example.tccdemo
+09:56:50 снято 36-tcc-camera
+Successfully reset All approval status for com.example.tccdemo
+09:57:02 снято 36-tcc-microphone
+Successfully reset All approval status for com.example.tccdemo
+09:57:14 снято 36-tcc-calendar
+Successfully reset All approval status for com.example.tccdemo
+09:57:25 снято 36-tcc-reminders

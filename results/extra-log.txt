@@ -1,0 +1,104 @@
+09:45:04 снято 01-desktop
+09:45:09 снято 30-osascript-dialog
+09:45:13 снято 31-osascript-alert
+09:45:17 снято 32-osascript-notification
+09:45:27 снято 33-terminal-man-top
+09:45:41 снято 34-terminal-sudo-defaults
+Successfully reset AppleEvents
+09:45:54 снято 35-automation-prompt
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/extra/tccdemo/TCCDemo.app: replacing existing signature
+tccutil: No such bundle identifier "com.example.tccdemo": The operation couldn’t be completed. (OSStatus error -10814.)
+09:46:30 снято 36-tcc-contacts
+Successfully reset All approval status for com.example.tccdemo
+09:46:42 снято 36-tcc-camera
+Successfully reset All approval status for com.example.tccdemo
+09:46:53 снято 36-tcc-microphone
+Successfully reset All approval status for com.example.tccdemo
+09:47:05 снято 36-tcc-calendar
+Successfully reset All approval status for com.example.tccdemo
+09:47:16 снято 36-tcc-reminders
+09:47:23 снято 40-pane-wifi
+09:47:30 снято 41-pane-bluetooth
+09:47:36 снято 42-pane-displays
+09:47:42 снято 43-pane-lock-screen
+09:47:49 снято 44-pane-touch-id
+09:47:55 снято 45-pane-notifications
+09:48:01 снято 46-pane-keyboard
+09:48:08 снято 47-pane-accessibility
+09:48:14 снято 48-pane-screen-time
+09:48:20 снято 49-pane-printers
+09:48:26 снято 50-pane-date-time
+09:48:33 снято 51-pane-language-region
+09:48:39 снято 52-pane-startup-disk
+09:48:46 снято 53-pane-transfer-reset
+09:48:52 снято 54-pane-passwords
+09:48:58 снято 55-pane-internet-accounts
+09:49:05 снято 56-pane-battery
+09:49:11 снято 57-pane-desktop-dock
+09:49:18 снято 58-pane-sound
+09:49:24 снято 59-pane-filevault
+09:49:31 снято 60-pane-full-disk-access
+09:49:37 снято 61-pane-camera
+09:49:43 снято 62-pane-automation
+09:49:50 снято 63-pane-accessibility-privacy
+09:50:02 снято 70-setup-assistant
+09:50:30 снято 71-connect-to-server
+information window of application file Safari.app of folder Applications of folder System of folder App of folder Cryptexes of disk Preboot
+09:50:41 снято 72-get-info-safari
+09:50:47 снято 73-package-contents
+09:50:52 снято 74-coreservices
+09:51:01 снято 75-sysinfo-default
+09:51:07 снято 76-disk-utility
+09:51:16 снято 77-activity-monitor
+09:51:26 снято 78-console
+09:51:34 снято 79-terminal-empty
+09:51:36 тема: AppleInterfaceStyle=2026-12-13 09:51:36.042 defaults[11767:40471] 
+The domain/default pair of (kCFPreferencesAnyApplication, AppleInterfaceStyle) does not exist
+total 17000
+-rw-r--r--@ 1 runner  staff   80368 Dec 13 09:45 01-desktop.png
+-rw-r--r--@ 1 runner  staff   89487 Dec 13 09:45 30-osascript-dialog.png
+-rw-r--r--@ 1 runner  staff   97847 Dec 13 09:45 31-osascript-alert.png
+-rw-r--r--@ 1 runner  staff   80774 Dec 13 09:45 32-osascript-notification.png
+-rw-r--r--@ 1 runner  staff  184739 Dec 13 09:45 33-terminal-man-top.png
+-rw-r--r--@ 1 runner  staff  139871 Dec 13 09:45 34-terminal-sudo-defaults.png
+-rw-r--r--@ 1 runner  staff   94225 Dec 13 09:45 35-automation-prompt.png
+-rw-r--r--@ 1 runner  staff   96845 Dec 13 09:47 36-tcc-calendar.png
+-rw-r--r--@ 1 runner  staff   96858 Dec 13 09:46 36-tcc-camera.png
+-rw-r--r--@ 1 runner  staff   96859 Dec 13 09:46 36-tcc-contacts.png
+-rw-r--r--@ 1 runner  staff   96886 Dec 13 09:46 36-tcc-microphone.png
+-rw-r--r--@ 1 runner  staff   96845 Dec 13 09:47 36-tcc-reminders.png
+-rw-r--r--@ 1 runner  staff  206297 Dec 13 09:47 40-pane-wifi.png
+-rw-r--r--@ 1 runner  staff  202383 Dec 13 09:47 41-pane-bluetooth.png
+-rw-r--r--@ 1 runner  staff  220618 Dec 13 09:47 42-pane-displays.png
+-rw-r--r--@ 1 runner  staff  217244 Dec 13 09:47 43-pane-lock-screen.png
+-rw-r--r--@ 1 runner  staff  195558 Dec 13 09:47 44-pane-touch-id.png
+-rw-r--r--@ 1 runner  staff  234599 Dec 13 09:47 45-pane-notifications.png
+-rw-r--r--@ 1 runner  staff  231380 Dec 13 09:48 46-pane-keyboard.png
+-rw-r--r--@ 1 runner  staff  218681 Dec 13 09:48 47-pane-accessibility.png
+-rw-r--r--@ 1 runner  staff  218119 Dec 13 09:48 48-pane-screen-time.png
+-rw-r--r--@ 1 runner  staff  197996 Dec 13 09:48 49-pane-printers.png
+-rw-r--r--@ 1 runner  staff  207684 Dec 13 09:48 50-pane-date-time.png
+-rw-r--r--@ 1 runner  staff  224240 Dec 13 09:48 51-pane-language-region.png
+-rw-r--r--@ 1 runner  staff  201320 Dec 13 09:48 52-pane-startup-disk.png
+-rw-r--r--@ 1 runner  staff  200133 Dec 13 09:48 53-pane-transfer-reset.png
+-rw-r--r--@ 1 runner  staff  231281 Dec 13 09:48 54-pane-passwords.png
+-rw-r--r--@ 1 runner  staff  192970 Dec 13 09:48 55-pane-internet-accounts.png
+-rw-r--r--@ 1 runner  staff  193374 Dec 13 09:49 56-pane-battery.png
+-rw-r--r--@ 1 runner  staff  242779 Dec 13 09:49 57-pane-desktop-dock.png
+-rw-r--r--@ 1 runner  staff  232511 Dec 13 09:49 58-pane-sound.png
+-rw-r--r--@ 1 runner  staff  223376 Dec 13 09:49 59-pane-filevault.png
+-rw-r--r--@ 1 runner  staff  212066 Dec 13 09:49 60-pane-full-disk-access.png
+-rw-r--r--@ 1 runner  staff  192939 Dec 13 09:49 61-pane-camera.png
+-rw-r--r--@ 1 runner  staff  194049 Dec 13 09:49 62-pane-automation.png
+-rw-r--r--@ 1 runner  staff  228776 Dec 13 09:49 63-pane-accessibility-privacy.png
+-rw-r--r--@ 1 runner  staff  107877 Dec 13 09:50 70-setup-assistant.png
+-rw-r--r--@ 1 runner  staff  122446 Dec 13 09:50 71-connect-to-server.png
+-rw-r--r--@ 1 runner  staff  183524 Dec 13 09:50 72-get-info-safari.png
+-rw-r--r--@ 1 runner  staff  261328 Dec 13 09:50 73-package-contents.png
+-rw-r--r--@ 1 runner  staff  332590 Dec 13 09:50 74-coreservices.png
+-rw-r--r--@ 1 runner  staff  258922 Dec 13 09:51 75-sysinfo-default.png
+-rw-r--r--@ 1 runner  staff  253289 Dec 13 09:51 76-disk-utility.png
+-rw-r--r--@ 1 runner  staff  226969 Dec 13 09:51 77-activity-monitor.png
+-rw-r--r--@ 1 runner  staff  233917 Dec 13 09:51 78-console.png
+-rw-r--r--@ 1 runner  staff  251168 Dec 13 09:51 79-terminal-empty.png
+-rw-r--r--  1 runner  staff    2630 Dec 13 09:51 extra-log.txt

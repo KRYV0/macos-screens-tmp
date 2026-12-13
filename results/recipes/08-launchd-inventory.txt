@@ -1,0 +1,37 @@
+ФАЙЛ	LABEL	ПРОГРАММА	RUNATLOAD
+/Users/runner/Library/LaunchAgents/hca.plist	runner-provisioner	/Users/runner/Library/LaunchAgents/hca.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchAgents/com.veertu.anka.addons.ankacp.plist	com.veertu.anka.addons.ankacp	/Library/LaunchAgents/com.veertu.anka.addons.ankacp.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchAgents/com.veertu.anka.addons.ankarun.plist	com.veertu.anka.addons.ankarun	/Library/LaunchAgents/com.veertu.anka.addons.ankarun.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchAgents/com.veertu.anka.addons.copypaste.plist	com.veertu.anka.addons.copypaste	/Library/LaunchAgents/com.veertu.anka.addons.copypaste.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchAgents/com.veertu.anka.addons.locale.plist	com.veertu.anka.addons.locale	/Library/LaunchAgents/com.veertu.anka.addons.locale.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchAgents/com.veertu.anka.addons.screenunsaver.plist	com.veertu.anka.addons.screenunsaver	/Library/LaunchAgents/com.veertu.anka.addons.screenunsaver.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/change_hostname.plist	change-hostname	/usr/local/bin/change_hostname.sh	true
+/Library/LaunchDaemons/com.veertu.anka.addons.ankaupd.plist	com.veertu.anka.addons.ankaupd	/Library/LaunchDaemons/com.veertu.anka.addons.ankaupd.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/com.veertu.anka.addons.plist	com.veertu.anka.addons	/Library/LaunchDaemons/com.veertu.anka.addons.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/com.veertu.anka.addons.proxy.plist	com.veertu.anka.addons.proxy	/Library/LaunchDaemons/com.veertu.anka.addons.proxy.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/com.veertu.anka.addons.ssh.plist	com.veertu.anka.addons.ssh	/Library/LaunchDaemons/com.veertu.anka.addons.ssh.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/com.veertu.anka.addons.systemsetup.plist	com.veertu.anka.addons.systemsetup	/Library/LaunchDaemons/com.veertu.anka.addons.systemsetup.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	true
+/Library/LaunchDaemons/SessionManagerPlugin.plist	session-manager-plugin	/Library/LaunchDaemons/SessionManagerPlugin.plist: Could not extract value, error: No value at that key path or invalid key path: Program
+-	/Library/LaunchDaemons/SessionManagerPlugin.plist: Could not extract value, error: No value at that key path or invalid key path: RunAtLoad
+-
+
+== Отключённые сервисы текущего пользователя (первые 20 строк) ==
+
+	disabled services = {
+		"com.apple.Siri.agent" => disabled
+		"com.apple.FolderActionsDispatcher" => disabled
+		"com.apple.notificationcenterui.agent" => disabled
+		"com.apple.appleseed.seedusaged.postinstall" => disabled
+		"com.apple.ScriptMenuApp" => disabled
+	}

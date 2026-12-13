@@ -1,0 +1,2 @@
+OK:   root-cause: tcc-denied
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-04-launchd-tcc/../_scenario_lib.sh: line 49: hÂ: unbound variable

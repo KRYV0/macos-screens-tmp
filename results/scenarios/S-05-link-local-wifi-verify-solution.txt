@@ -1,0 +1,2 @@
+OK:   root-cause: dhcp-no-lease
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-05-link-local-wifi/../_scenario_lib.sh: line 49: hÂ: unbound variable

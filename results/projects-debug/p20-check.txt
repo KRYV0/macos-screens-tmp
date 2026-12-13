@@ -1,0 +1,5 @@
+OK:   файл ticket.md есть
+OK:   файл kb-article.md есть
+OK:   файл escalation-note.md есть
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/projects/P-20-support-docs/check.sh: line 27: h�: unbound variable
+exit=1

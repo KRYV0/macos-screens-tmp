@@ -1,0 +1,11 @@
+
+== Пользовательские данные ==
+4.0K	/Users/runner/Library/Preferences/com.apple.Safari.PasswordBreachAgent.plist
+  0B	/Users/runner/Library/Caches/com.apple.Safari
+488K	/Users/runner/Library/Containers/com.apple.Safari
+
+== Системные каталоги ==
+
+== Записи об установке пакетов (pkgutil) ==
+
+найдено путей: 3 (пакеты pkgutil считаются отдельно)

@@ -1,0 +1,2 @@
+OK:   root-cause: expired-root-ca
+/Users/runner/work/macos-screens-tmp/macos-screens-tmp/labs/professional-scenarios/S-14-vpn-root-cert-expired/../_scenario_s07_15.sh: line 33: hÂ: unbound variable

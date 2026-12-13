@@ -1,0 +1,140 @@
+# Повторный прогон (v2) после исправления зависаний: тайм-ауты по группе процессов, сохранение результатов даже при сбое шага.
+# Одноразовый публичный репозиторий; рискованные шаги меняют настройки раннера — НЕ запускайте их на своём Mac.
+name: macos-v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screens:
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, lang: en }
+          - { os: macos-15, lang: ru }
+          - { os: macos-15-intel, lang: en }
+          - { os: macos-26, lang: en }
+          - { os: macos-26, lang: ru }
+          - { os: macos-26-intel, lang: en }
+          - { os: xcode-27, lang: en }
+          - { os: xcode-27, lang: ru }
+          - { os: xcode-27, lang: en, dark: "1" }
+    runs-on: ${{ matrix.os }}
+    env:
+      TAG: ${{ matrix.os }}-${{ matrix.lang }}${{ matrix.dark && '-dark' || '' }}
+      CAPTURE_LANG: ${{ matrix.lang == 'ru' && 'ru' || '' }}
+      CAPTURE_DARK: ${{ matrix.dark || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Обновлённые скрипты (v2)
+        run: (base64 -D < override.b64 || base64 -d < override.b64) | tar xz
+      - name: Отчёт только для чтения
+        run: bash labs/macos/collect-readonly.sh > report.txt 2>&1 || true
+      - name: Снимки окон
+        timeout-minutes: 12
+        run: bash labs/macos/capture-screens.sh shots || true
+      - name: Снимки программ
+        timeout-minutes: 20
+        run: bash labs/macos/capture-apps.sh apps || true
+      - name: Сохранить результаты в ветку results2-TAG
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results2-$TAG"
+          mkdir -p results
+          cp report.txt results/
+          rm -f shots/demo.command shots/tcc.command
+          cp -R shots results/ || true
+          cp -R apps results/ || true
+          git add -f results
+          git commit -m "results $TAG"
+          git push origin "results2-$TAG"
+
+  verify:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Обновлённые скрипты (v2)
+        run: (base64 -D < override.b64 || base64 -d < override.b64) | tar xz
+      - name: Лабораторные книги на системной bash и BSD-утилитах
+        timeout-minutes: 10
+        run: bash labs/macos/run-labs-on-mac.sh vout || true
+      - name: Безопасная проверка команд
+        timeout-minutes: 15
+        run: bash labs/macos/verify-book-commands.sh safe vout || true
+      - name: Сохранить результаты (безопасная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "verify2-safe-${{ matrix.os }}"
+          mkdir -p results
+          cp -R vout/* results/ || true
+          git add -f results
+          git commit -m "verify safe ${{ matrix.os }}"
+          git push origin "verify2-safe-${{ matrix.os }}"
+      - name: Рискованная проверка (раннер одноразовый)
+        if: always()
+        timeout-minutes: 20
+        run: bash labs/macos/verify-book-commands.sh risky vout || true
+      - name: Сохранить результаты (рискованная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$GITHUB_SHA" || true
+          git checkout -b "verify2-risky-${{ matrix.os }}"
+          mkdir -p results
+          cp -R vout/* results/ || true
+          git add -f results
+          git commit -m "verify risky ${{ matrix.os }}"
+          git push origin "verify2-risky-${{ matrix.os }}"
+  admin:
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Обновлённые скрипты (v2)
+        run: (base64 -D < override.b64 || base64 -d < override.b64) | tar xz
+      - name: Безопасная часть
+        timeout-minutes: 15
+        run: bash labs/macos/verify-admin-support.sh safe aout || true
+      - name: Сохранить результаты (безопасная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "admin2-safe-${{ matrix.os }}"
+          mkdir -p results
+          cp -R aout/* results/ || true
+          git add -f results
+          git commit -m "admin safe ${{ matrix.os }}"
+          git push origin "admin2-safe-${{ matrix.os }}"
+      - name: Рискованная часть (раннер одноразовый)
+        if: always()
+        timeout-minutes: 20
+        run: bash labs/macos/verify-admin-support.sh risky aout || true
+      - name: Сохранить результаты (рискованная часть)
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --detach "$GITHUB_SHA" || true
+          git checkout -b "admin2-risky-${{ matrix.os }}"
+          mkdir -p results
+          cp -R aout/* results/ || true
+          git add -f results
+          git commit -m "admin risky ${{ matrix.os }}"
+          git push origin "admin2-risky-${{ matrix.os }}"

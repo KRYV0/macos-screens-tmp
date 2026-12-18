@@ -1,0 +1,177 @@
+# версия окружения
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 x86_64
+=== ssh -V
+OpenSSH_9.9p2, LibreSSL 3.3.6
+
+[exit 0]
+=== ssh -G github.com | head -5
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+host github.com
+user runner
+hostname github.com
+port 22
+addressfamily any
+
+[exit 0]
+=== which ssh-copy-id; echo rc=$?
+/usr/bin/ssh-copy-id
+rc=0
+
+[exit 0]
+=== scp -h 2>&1 | head -3
+scp: illegal option -- h
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit] [-o ssh_option]
+
+[exit 0]
+=== ls /nonexistent-xyz; echo rc=$?
+ls: /nonexistent-xyz: No such file or directory
+rc=1
+
+[exit 0]
+=== which lscpu free; echo rc=$?
+rc=1
+
+[exit 0]
+=== ls /proc 2>&1 | head -2
+ls: /proc: No such file or directory
+
+[exit 0]
+=== zsh -c 'type ls; type cd'
+ls is /bin/ls
+cd is a shell builtin
+
+[exit 0]
+=== bash -c 'type ls; type cd'
+ls is /bin/ls
+cd is a shell builtin
+
+[exit 0]
+=== mktemp; echo rc=$?
+/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.5KSlmWTkyn
+rc=0
+
+[exit 0]
+=== which jq; echo rc=$?
+/usr/local/bin/jq
+rc=0
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --help 2>&1 | head -12
+usage: /usr/libexec/ApplicationFirewall/socketfilterfw [-h] [--getglobalstate] [--setglobalstate on | off] [--getblockall] [--setblockall on | off] [--listapps] [--getappblocked <path>] [--blockapp <path>] [--unblockapp <path>] [--add <path>] [--remove <path>] [--getallowsigned] [--setallowsigned on | off] [--setallowsignedapp on | off] [--getstealthmode] [--setstealthmode on | off]
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
+Firewall is disabled. (State = 0)
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode
+Firewall stealth mode is off
+
+[exit 0]
+=== lsof +L1 2>&1 | head -3
+COMMAND    PID   USER   FD   TYPE DEVICE SIZE/OFF NLINK        NODE NAME
+loginwind  158 runner  txt    REG    1,9    67496     0 12888183225 /Library/Preferences/Logging/.plist-cache.PjIYoMFh
+distnoted  401 runner  txt    REG    1,9    67496     0 12888183225 /Library/Preferences/Logging/.plist-cache.PjIYoMFh
+
+[exit 0]
+=== defaults read com.apple.finder AppleShowAllFiles
+2026-12-18 22:20:27.442 defaults[3450:13581] 
+The domain/default pair of (com.apple.finder, AppleShowAllFiles) does not exist
+
+[exit 1]
+=== sudo -n sfltool dumpbtm 2>&1 | head -5
+========================
+ Records for UID -2 : FFFFEEEE-DDDD-CCCC-BBBB-AAAAFFFFFFFE
+========================
+
+ ServiceManagement migrated: true
+
+[exit 0]
+=== pkgutil --pkg-info com.apple.pkg.CLTools_Executables 2>&1 | head -4
+package-id: com.apple.pkg.CLTools_Executables
+version: 16.4.0.0.1.1747106510
+volume: /
+location: /
+
+[exit 0]
+=== ls /var/db/receipts | head -3
+com.amazon.aws.cli2.bom
+com.amazon.aws.cli2.plist
+com.microsoft.powershell.bom
+
+[exit 0]
+=== ls -l /usr/lib/libncurses.5.4.dylib 2>&1 | head -2
+ls: /usr/lib/libncurses.5.4.dylib: No such file or directory
+
+[exit 0]
+=== which crontab; crontab -l 2>&1 | head -2
+/usr/bin/crontab
+crontab: no crontab for runner
+
+[exit 0]
+=== networksetup -getairportnetwork en1
+All Wi-Fi network services are disabled.
+
+[exit 0]
+=== printf '{"a":[1]}' > j.json; plutil -p - < j.json
+<stdin>: Unexpected character { at line 1
+
+[exit 1]
+=== plutil -extract a.0 raw j.json
+1
+
+[exit 0]
+=== security show-keychain-info "$HOME/Library/Keychains/login.keychain-db" 2>&1 | head -3
+Keychain "/Users/runner/Library/Keychains/login.keychain-db" no-timeout
+
+[exit 0]
+=== security list-keychains -d user
+    "/Users/runner/Library/Keychains/login.keychain-db"
+
+[exit 0]
+=== osascript -e 'tell application "Finder" to get name' 2>&1 | head -2
+Finder
+
+[exit 0]
+=== osascript -e 'return 1+1'
+2
+
+[exit 0]
+=== scutil --get HostName; echo rc=$?
+sat12-jr311-5062ed1e-e058-4ed3-8caa-24668afa3006-56191C16A913.local
+rc=0
+
+[exit 0]
+=== /usr/libexec/PlistBuddy -c "Print :ProductName" /System/Library/CoreServices/SystemVersion.plist
+macOS
+
+[exit 0]
+=== plutil -extract ProgramArguments.0 raw /System/Library/LaunchDaemons/ssh.plist
+sshd-keygen-wrapper
+
+[exit 0]
+=== xcrun stapler validate /Applications/Safari.app 2>&1 | head -3
+Processing: /Applications/Safari.app
+Stapler is incapable of working with Alias files.
+
+[exit 0]
+=== launchctl print system/com.apple.cfprefsd.xpc.daemon 2>&1 | head -12
+system/com.apple.cfprefsd.xpc.daemon = {
+	active count = 2
+	path = /System/Library/LaunchDaemons/com.apple.cfprefsd.xpc.daemon.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /usr/sbin/cfprefsd
+	arguments = {
+		/usr/sbin/cfprefsd
+		daemon
+	}
+
+
+[exit 0]
+=== shortcuts list 2>&1 | head -3

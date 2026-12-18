@@ -1,0 +1,412 @@
+# версия окружения
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 arm64
+=== ssh -V
+OpenSSH_9.9p2, LibreSSL 3.3.6
+
+[exit 0]
+=== ssh -G github.com | head -5
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+host github.com
+user runner
+hostname github.com
+port 22
+addressfamily any
+
+[exit 0]
+=== which ssh-copy-id; echo rc=$?
+/usr/bin/ssh-copy-id
+rc=0
+
+[exit 0]
+=== scp -h 2>&1 | head -3
+scp: illegal option -- h
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit] [-o ssh_option]
+
+[exit 0]
+=== ls /nonexistent-xyz; echo rc=$?
+ls: /nonexistent-xyz: No such file or directory
+rc=1
+
+[exit 0]
+=== which lscpu free; echo rc=$?
+rc=1
+
+[exit 0]
+=== ls /proc 2>&1 | head -2
+ls: /proc: No such file or directory
+
+[exit 0]
+=== zsh -c 'type ls; type cd'
+ls is /bin/ls
+cd is a shell builtin
+
+[exit 0]
+=== bash -c 'type ls; type cd'
+ls is /bin/ls
+cd is a shell builtin
+
+[exit 0]
+=== mktemp; echo rc=$?
+/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.GQ4txBgMth
+rc=0
+
+[exit 0]
+=== which jq; echo rc=$?
+/opt/homebrew/bin/jq
+rc=0
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --help 2>&1 | head -12
+usage: /usr/libexec/ApplicationFirewall/socketfilterfw [-h] [--getglobalstate] [--setglobalstate on | off] [--getblockall] [--setblockall on | off] [--listapps] [--getappblocked <path>] [--blockapp <path>] [--unblockapp <path>] [--add <path>] [--remove <path>] [--getallowsigned] [--setallowsigned on | off] [--setallowsignedapp on | off] [--getstealthmode] [--setstealthmode on | off]
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate
+Firewall is disabled. (State = 0)
+
+[exit 0]
+=== /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode
+Firewall stealth mode is off
+
+[exit 0]
+=== lsof +L1 2>&1 | head -3
+COMMAND    PID   USER   FD   TYPE DEVICE SIZE/OFF NLINK    NODE NAME
+loginwind  149 runner  txt    REG   1,13    67496     0 3555887 /Library/Preferences/Logging/.plist-cache.RWzXxGkp
+distnoted  299 runner  txt    REG   1,13    67496     0 3555887 /Library/Preferences/Logging/.plist-cache.RWzXxGkp
+
+[exit 0]
+=== defaults read com.apple.finder AppleShowAllFiles
+2026-12-18 22:21:34.093 defaults[1184:6288] 
+The domain/default pair of (com.apple.finder, AppleShowAllFiles) does not exist
+
+[exit 1]
+=== sudo -n sfltool dumpbtm 2>&1 | head -5
+========================
+ Records for UID -2 : FFFFEEEE-DDDD-CCCC-BBBB-AAAAFFFFFFFE
+========================
+
+ ServiceManagement migrated: true
+
+[exit 0]
+=== pkgutil --pkg-info com.apple.pkg.CLTools_Executables 2>&1 | head -4
+package-id: com.apple.pkg.CLTools_Executables
+version: 16.4.0.0.1.1747106510
+volume: /
+location: /
+
+[exit 0]
+=== ls /var/db/receipts | head -3
+com.amazon.aws.cli2.bom
+com.amazon.aws.cli2.plist
+com.microsoft.powershell.bom
+
+[exit 0]
+=== ls -l /usr/lib/libncurses.5.4.dylib 2>&1 | head -2
+ls: /usr/lib/libncurses.5.4.dylib: No such file or directory
+
+[exit 0]
+=== which crontab; crontab -l 2>&1 | head -2
+/usr/bin/crontab
+crontab: no crontab for runner
+
+[exit 0]
+=== networksetup -getairportnetwork en1
+All Wi-Fi network services are disabled.
+
+[exit 0]
+=== printf '{"a":[1]}' > j.json; plutil -p - < j.json
+<stdin>: Unexpected character { at line 1
+
+[exit 1]
+=== plutil -extract a.0 raw j.json
+1
+
+[exit 0]
+=== security show-keychain-info "$HOME/Library/Keychains/login.keychain-db" 2>&1 | head -3
+Keychain "/Users/runner/Library/Keychains/login.keychain-db" no-timeout
+
+[exit 0]
+=== security list-keychains -d user
+    "/Users/runner/Library/Keychains/login.keychain-db"
+
+[exit 0]
+=== osascript -e 'tell application "Finder" to get name' 2>&1 | head -2
+Finder
+
+[exit 0]
+=== osascript -e 'return 1+1'
+2
+
+[exit 0]
+=== scutil --get HostName; echo rc=$?
+sat12-bq160-465e1fdc-90f3-4157-94d6-a0e0010bee90-EE1C2B8BA220.local
+rc=0
+
+[exit 0]
+=== /usr/libexec/PlistBuddy -c "Print :ProductName" /System/Library/CoreServices/SystemVersion.plist
+macOS
+
+[exit 0]
+=== plutil -extract ProgramArguments.0 raw /System/Library/LaunchDaemons/ssh.plist
+sshd-keygen-wrapper
+
+[exit 0]
+=== xcrun stapler validate /Applications/Safari.app 2>&1 | head -3
+Processing: /Applications/Safari.app
+Stapler is incapable of working with Alias files.
+
+[exit 0]
+=== launchctl print system/com.apple.cfprefsd.xpc.daemon 2>&1 | head -12
+system/com.apple.cfprefsd.xpc.daemon = {
+	active count = 2
+	path = /System/Library/LaunchDaemons/com.apple.cfprefsd.xpc.daemon.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /usr/sbin/cfprefsd
+	arguments = {
+		/usr/sbin/cfprefsd
+		daemon
+	}
+
+
+[exit 0]
+=== shortcuts list 2>&1 | head -3
+
+[exit 0]
+=== shortcuts --help 2>&1 | head -6
+OVERVIEW: Command-line utility for running shortcuts.
+
+USAGE: shortcuts <subcommand>
+
+OPTIONS:
+  -h, --help              Show help information.
+
+[exit 0]
+=== ls "/System/Applications/Utilities/Script Editor.app" 2>&1 | head -2
+Contents
+
+[exit 0]
+=== xcrun simctl list runtimes 2>&1 | head -5
+== Runtimes ==
+iOS 18.5 (18.5 - 22F77) - com.apple.CoreSimulator.SimRuntime.iOS-18-5
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+iOS 26.0 (26.0.1 - 23A8464) - com.apple.CoreSimulator.SimRuntime.iOS-26-0
+iOS 26.1 (26.1 - 23B86) - com.apple.CoreSimulator.SimRuntime.iOS-26-1
+
+[exit 0]
+=== xcodebuild -showsdks 2>&1 | head -8
+DriverKit SDKs:
+	DriverKit 24.5                	-sdk driverkit24.5
+
+iOS SDKs:
+	iOS 18.5                      	-sdk iphoneos18.5
+
+iOS Simulator SDKs:
+	Simulator - iOS 18.5          	-sdk iphonesimulator18.5
+
+[exit 0]
+=== which perf valgrind; echo rc=$?
+rc=1
+
+[exit 0]
+=== ls /Library/Developer/CommandLineTools 2>&1 | head -3
+Library
+SDKs
+usr
+
+[exit 0]
+=== brew --prefix
+/opt/homebrew
+
+[exit 0]
+=== brew --repository
+/opt/homebrew
+
+[exit 0]
+=== sample Finder 1 2>&1 | head -12
+Sampling process 337 for 1 second with 1 millisecond of run time between samples
+Sampling completed, processing symbols...
+Sample analysis of process 337 written to file /tmp/Finder_2026-12-18_222140_98NH.sample.txt
+
+Analysis of sampling Finder (pid 337) every 1 millisecond
+Process:         Finder [337]
+Path:            /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+Load Address:    0x104c84000
+Identifier:      com.apple.finder
+Version:         15.5 (1732.6.4.2)
+Build Info:      Finder_FE-1732006004002000~20
+Code Type:       ARM64E
+
+[exit 0]
+=== sysctl -a 2>/dev/null | grep -c .
+1646
+
+[exit 0]
+=== system_profiler SPInstallHistoryDataType 2>&1 | grep -i -m3 xprotect
+
+[exit 1]
+=== sudo -n mdutil -s / 2>&1 | head -3
+/:
+	Indexing enabled. 
+
+[exit 0]
+=== systemsetup -h 2>&1 | head -2
+You need administrator access to run this tool... exiting!
+
+[exit 0]
+=== ls -l /Library/Preferences/com.apple.SoftwareUpdate.plist
+-rw-r--r--@ 1 root  wheel  1313 Dec 15 05:04 /Library/Preferences/com.apple.SoftwareUpdate.plist
+
+[exit 0]
+=== defaults read /Library/Preferences/com.apple.SoftwareUpdate 2>&1 | head -6
+{
+    AutoUpdate = 0;
+    AutoUpdateRestartRequired = 0;
+    AutomaticDownload = 0;
+    AutomaticallyInstallMacOSUpdates = 0;
+    ConfigDataInstall = 0;
+
+[exit 0]
+=== softwareupdate -h 2>&1 | head -2
+usage: softwareupdate <cmd> [<args> ...]
+
+
+[exit 0]
+=== lpadmin -h 2>&1 | head -3
+lpadmin: Expected hostname after “-h” option.
+Usage: lpadmin [options] -d destination
+       lpadmin [options] -p destination
+
+[exit 0]
+=== printf 'a b\n' | awk '{print $2}'
+b
+
+[exit 0]
+=== date +%Y%m%d-%H%M%S
+20261218-222143
+
+[exit 0]
+=== du -sh /etc
+  0B	/etc
+
+[exit 0]
+=== echo a | wc -l
+       1
+
+[exit 0]
+=== ls -ldO /usr/local 2>&1
+drwxr-xr-x  7 root  wheel  sunlnk 224 Dec 15 05:03 /usr/local
+
+[exit 0]
+=== ls -le /etc 2>&1 | head -3
+lrwxr-xr-x@ 1 root  wheel  11 Nov  5 07:31 /etc -> private/etc
+
+[exit 0]
+=== sudo -n log show --last 1m --predicate 'subsystem == "com.apple.sandbox"' 2>&1 | head -3
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-18 22:20:48.728793+0000 0x2c9      Error       0x0                  142    0    sandboxd: [com.apple.sandbox:sandcastle] load_network_exemptions: failed to initialize network exemptions: Error Domain=NSCocoaErrorDomain Code=260 "The file “network-exemptions.db” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/private/var/db/Sandbox/network-exemptions.db, NSURL=file:///private/var/db/Sandbox/network-exemptions.db, NSUnderlyingError=0xa5c043270 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+
+[exit 0]
+=== sudo -n log show --last 5m --predicate 'process == "tccd"' 2>&1 | head -3
+Timestamp                       Thread     Type        Activity             PID    TTL  
+2026-12-18 22:20:48.329425+0000 0x2c8      Default     0x0                  147    0    tccd: (libsystem_coreservices.dylib) [com.apple.libcoreservices:] _dirhelper_update_tmpdir: old=(null), new=<private>
+2026-12-18 22:20:48.337235+0000 0x2c8      Default     0x0                  147    0    tccd: (libxpc.dylib) [com.apple.xpc:connection] [0x100849a50] activating connection: mach=true listener=false peer=false name=com.apple.security.syspolicy.exec
+
+[exit 0]
+=== tccutil reset All com.example.nonexistent 2>&1 | head -2
+tccutil: No such bundle identifier "com.example.nonexistent": The operation couldn’t be completed. (OSStatus error -10814.)
+
+[exit 0]
+=== sw_vers -productName
+macOS
+
+[exit 0]
+=== uname -v
+Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE
+
+[exit 0]
+=== sysctl kern.version
+kern.version: Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE
+
+[exit 0]
+=== sysctl machdep.cpu.features 2>&1 | head -1
+
+[exit 0]
+=== sysctl hw.ncpu hw.physicalcpu hw.logicalcpu
+hw.ncpu: 3
+hw.physicalcpu: 3
+hw.logicalcpu: 3
+
+[exit 0]
+=== /usr/bin/vm_stat | head -3
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                5874.
+Pages active:                            165351.
+
+[exit 0]
+=== nettop -h 2>&1 | head -3
+nettop [-n][-m <route | tcp | udp>][-t <interface-type>][-p <pid | process-name>][-c][-d][-x][-s <seconds>][-<l|L> samples][-P][-j <included-columns>][-k <excluded_columns>][-h]
+-m Set the mode
+  Without any parameters, nettop will monitor all tcp and udp sockets.
+
+[exit 0]
+=== fs_usage -h 2>&1 | head -3
+fs_usage: illegal option -- h
+Usage: fs_usage [-e] [-w] [-f mode] [-b] [-t seconds] [-R rawfile [-S start_time] [-E end_time]] [pid | cmd [pid | cmd] ...]
+  -e    exclude the specified list of pids from the sample
+
+[exit 0]
+=== sudo -n fs_usage -w -t 1 2>&1 | head -3
+22:21:47.646291  getattrlist                            /usr/libexec/tailspind                                                                                                                                                0.000039   tailspind.8827
+22:21:47.646308  access                       (R___)    /usr/libexec                                                                                                                                                          0.000015   tailspind.8827
+22:21:47.646320  open              F=3        (R_____________)  /usr/libexec                                                                                                                                                  0.000012   tailspind.8827
+
+[exit 0]
+=== iostat -c 1 2>&1 | head -3
+             disk19              disk21              disk23       cpu    load average
+    KB/t  tps  MB/s     KB/t  tps  MB/s     KB/t  tps  MB/s  us sy id   1m   5m   15m
+    6.42    5  0.03    54.00    4  0.20     5.49    8  0.05  37 28 34  47.67 17.68 6.86
+
+[exit 0]
+=== ioreg -p IODeviceTree -l -w0 2>&1 | head -c 300
++-o Root  <class IORegistryEntry, id 0x100000100, retain 8>
+  | {
+  |   "IOKitBuildVersion" = "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE"
+  |   "OS Build Version" = "24H241"
+  |   "OSKernelCPUSubtype" = 18446744072635809794
+  |  
+[exit 0]
+=== kmutil --help 2>&1 | head -3
+OVERVIEW: kmutil: KernelManagement Utility
+(KernelManagement_executables-463.100.7.700.1)
+
+
+[exit 0]
+=== sudo -n kmutil showloaded --collection boot 2>&1 | head -2
+No variant specified, falling back to release
+Index Refs Address            Size       Wired      Name (Version) UUID <Linked Against>
+
+[exit 0]
+=== launchctl blame system/com.apple.cfprefsd.xpc.daemon 2>&1 | head -2
+ipc (mach)
+
+[exit 0]
+=== launchctl help 2>&1 | head -4
+Usage: launchctl <subcommand> ... | help [subcommand]
+Many subcommands take a target specifier that refers to a domain or service
+within that domain. The available specifier forms are:
+
+
+[exit 0]
+=== launchctl version
+Darwin Bootstrapper Version 7.0.0: Mon Oct 12 01:36:31 PDT 2026; root:libxpc_executables-2894.140.12.706.1~4/launchd/RELEASE_ARM64E
+
+[exit 0]
+=== uuidgen
+24FE8330-59FD-4464-99C4-5327DBFB6FA7
+
+[exit 0]

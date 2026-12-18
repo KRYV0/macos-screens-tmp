@@ -1,0 +1,395 @@
+# версия окружения
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+Darwin 24.6.0 arm64
+=== type -a openssl
+openssl is /opt/homebrew/bin/openssl
+openssl is /usr/bin/openssl
+
+[exit 0]
+=== /usr/bin/openssl version
+LibreSSL 3.3.6
+
+[exit 0]
+=== which ldd; command -v strace; echo "rc=$?"
+rc=1
+
+[exit 0]
+=== printf 'a\r\n' | sed 's/\r$//' | od -c | head -2
+0000000    a  \n                                                        
+0000002
+
+[exit 0]
+=== printf 'a\r\n' | tr -d '\r' | od -c | head -2
+0000000    a  \n                                                        
+0000002
+
+[exit 0]
+=== iconv -l | head -3
+ARMSCII-7 AST166-7 AST_34.005
+ARMSCII-8 AST166-8 AST_34.002 ARMSCII-8A AST166-A AST_34.002_A
+ATARIST ATARI
+
+[exit 0]
+=== printf 'e\314\201\n' | iconv -f UTF-8-MAC -t UTF-8 | od -c | head -2
+0000000    é  **  \n                                                    
+0000003
+
+[exit 0]
+=== printf 'x' > f; xattr -w k v f; tar cf a.tar f; tar tf a.tar; COPYFILE_DISABLE=1 tar cf b.tar f; tar tf b.tar
+f
+f
+
+[exit 0]
+=== defaults read com.apple.desktopservices
+2026-12-18 21:50:35.726 defaults[1167:6123] 
+Domain com.apple.desktopservices does not exist
+
+[exit 1]
+=== ls -l /System/Library/Sandbox/rootless.conf; head -5 /System/Library/Sandbox/rootless.conf
+-rw-r--r--  1 root  wheel  5331 Nov  5 07:31 /System/Library/Sandbox/rootless.conf
+				/Applications/Safari.app
+				/Library/Apple
+CoreAnalytics			/Library/CoreAnalytics
+NetFSPlugins			/Library/Filesystems/NetFSPlugins/Staged
+NetFSPlugins			/Library/Filesystems/NetFSPlugins/Valid
+
+[exit 0]
+=== sudo -n sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" .tables
+access     access_overrides     active_policy     admin     expired     policies
+
+[exit 0]
+=== sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" .tables
+access     access_overrides     active_policy     admin     expired     policies
+
+[exit 0]
+=== ls /var/log/cups; ls -l /var/log/cups/error_log
+ls: /var/log/cups/error_log: No such file or directory
+
+[exit 1]
+=== log show --last 10m --predicate 'process == "cupsd"' | head -3
+Timestamp                       Thread     Type        Activity             PID    TTL  
+
+[exit 0]
+=== log show --last 1m --style compact | awk 'NR>1{print $3}' | sort | uniq -c | sort -rn | head -8
+187362 Df
+61442 A
+19460 "<private>";
+16112 
+9472 E
+1234 Time
+1216 MNP}
+ 857 1;
+sort: Broken pipe
+
+[exit 0]
+=== sudo -n lsmp -p $$ | head -5
+Process (1199) : bash
+  name      ipc-object    rights     flags   boost  reqs  recv  send sonce oref  qlimit  msgcount  context            identifier  type
+---------   ----------  ----------  -------- -----  ---- ----- ----- ----- ----  ------  --------  ------------------ ----------- ------------
+0x00000103  0x19d03acd  send        --------        ---            1                                                  0x00000000  THREAD-CONTROL (0x18d8)
+0x00000203  0x70f2bc87  send        --------        ---            2                                                  0x00000000  TASK-CONTROL SELF (1199) bash
+
+[exit 0]
+=== ls /System/Library/dyld | head -5
+ls: /System/Library/dyld: No such file or directory
+
+[exit 0]
+=== ls /System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld | head -5
+aot_shared_cache.0
+aot_shared_cache.1
+aot_shared_cache.2
+aot_shared_cache.3
+aot_shared_cache.4
+
+[exit 0]
+=== dyld_shared_cache_util -h 2>&1 | head -3
+bash: dyld_shared_cache_util: command not found
+
+[exit 0]
+=== otool -l /bin/ls | grep -c LC_ENCRYPTION
+0
+
+[exit 1]
+=== otool -l /Applications/Safari.app/Contents/MacOS/Safari | grep -c LC_ENCRYPTION
+0
+
+[exit 1]
+=== sudo -n wdutil info | head -12
+
+No Wi-Fi hardware installed
+
+[exit 0]
+=== sudo -n powermetrics -n1 --samplers cpu_power | head -5
+ERROR: cannot find the IO registry entry for IODeviceTree:/arm-io/pmgr
+Machine model: VirtualMac2,1
+OS version: 24H241
+Boot arguments: 
+Boot time: Fri Dec 18 21:49:47 2026
+
+
+[exit 0]
+=== ls -l /usr/libexec/mdmclient
+-rwxr-xr-x  1 root  wheel  4462448 Nov  5 07:31 /usr/libexec/mdmclient
+
+[exit 0]
+=== sudo -n /usr/libexec/mdmclient 2>&1 | head -5
+mdmclient: MDM (Mobile Device Management) client
+
+Used internally for communication with Mobile Device Management server. Provides support for configuration profiles. Part of Managed Client (MCX).
+
+WARNING: All command arguments are private. The arguments and output can and will change without notice. Do not rely on any output this command may produce.
+
+[exit 0]
+=== mdutil -sa
+/:
+	Indexing enabled. 
+/System/Volumes/Data:
+	Indexing enabled. 
+/System/Volumes/Preboot:
+	Indexing enabled. 
+
+[exit 0]
+=== system_profiler SPDisplaysDataType | head -12
+
+[exit 0]
+=== pmset -g log | sed -n 1,12p
+PM ASL data store: /var/log/powermanagement
+
+Time stamp                Domain              	Message                                                                    	Duration  	Delay     
+==========                ======              	=======                                                                    	========  	=====     
+UUID: (null)
+2026-12-14 04:02:03 +0000 Start               	powerd process is started                                                  	          
+2026-12-14 04:02:03 +0000 Assertions          	Summary- [System: No Assertions] Using AC          
+2026-12-14 04:02:03 +0000 Assertions          	PID 73(CSCSupportd) Created UserIsActive "com.apple.CSCSupport.disablesleep" 00:00:00  id:0x0x900008000 [System: DeclUser kDisp]          
+2026-12-14 04:02:04 +0000 Assertions          	Summary- [System: DeclUser kDisp] Using AC          
+2026-12-14 04:02:08 +0000 Notification        	Display is turned on                                                       	          
+2026-12-14 04:02:08 +0000 Assertions          	PID 37(powerd) Created UserIsActive "com.apple.powerd.ws.initialize" 00:00:00  id:0x0x900008030 [System: PrevIdle DeclUser kDisp]          
+2026-12-14 04:02:13 +0000 Assertions          	PID 107(WindowServer) Created UserIsActive "com.apple.iohideventsystem.queue.tickle serviceID:100000329 service:AppleVirtualPlatformHIDEventDriver product:Virtual USB Digitizer eventType:6" 00:00:00  id:0x0x900008052 [System: PrevIdle DeclUser kDisp]          
+
+[exit 0]
+=== which ggrep gsed gawk; echo "rc=$?"
+rc=1
+
+[exit 0]
+=== printf 'a\na\nb\n' | uniq -c | od -c | head -3
+0000000                2       a  \n               1       b  \n        
+0000016
+
+[exit 0]
+=== find -name '*.nonexistent' 2>&1 | head -2
+find: illegal option -- n
+usage: find [-H | -L | -P] [-EXdsx] [-f path] path ... [expression]
+
+[exit 0]
+=== echo 'é' | sed 's/./X/g'
+X
+
+[exit 0]
+=== date -j -f "%Y-%m-%d" "2026-12-18" +%s
+1797630646
+
+[exit 0]
+=== networksetup -getairportpower en1
+Wi-Fi Power (en1): Off (forced)
+
+[exit 0]
+=== sntp -d time.apple.com 2>&1 | head -3
+sntp: Exchange failed: Timeout
+sntp: Exchange failed: Timeout
+sntp: Exchange failed: Timeout
+
+[exit 0]
+=== xcrun --find swift
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift
+
+[exit 0]
+=== xcrun --find notarytool
+/Applications/Xcode_16.4.app/Contents/Developer/usr/bin/notarytool
+
+[exit 0]
+=== softwareupdate --schedule
+Automatic checking for updates is turned on
+
+[exit 0]
+=== swift -e 'print(1+1)' 2>&1 | head -3
+2
+
+[exit 0]
+=== sudo -n spctl --status
+assessments enabled
+
+[exit 0]
+=== sudo -n spctl --list 2>&1 | head -3
+8[Apple System] P20 allow lsopen
+	anchor apple
+3[Apple System] P20 allow execute
+
+[exit 0]
+=== codesign -d --entitlements - /bin/ls 2>&1 | head -3
+Executable=/bin/ls
+
+[exit 0]
+=== codesign -dvv /usr/bin/ssh 2>&1 | head -6
+Executable=/usr/bin/ssh
+Identifier=com.apple.ssh
+Format=Mach-O universal (x86_64 arm64e)
+CodeDirectory v=20500 size=6190 flags=0x10000(runtime) hashes=183+7 location=embedded
+Platform identifier=16
+Signature size=4442
+
+[exit 0]
+=== security verify-cert -h 2>&1 | head -2
+verify-cert: illegal option -- h
+Usage: verify-cert [options...] [url]
+
+[exit 0]
+=== security find-identity -v -p codesigning
+     0 valid identities found
+
+[exit 0]
+=== tmutil version
+tmutil version 4.0.0 (built Oct 12 2026)
+
+[exit 0]
+=== tmutil status
+Backup session status:
+{
+    ClientID = "com.apple.backupd";
+    Running = 0;
+}
+
+[exit 0]
+=== diskutil apfs list | grep -c "FileVault"
+6
+
+[exit 0]
+=== diskutil info -plist / | grep -c Encryption
+2
+
+[exit 0]
+=== asr help 2>&1 | head -2
+Usage: asr <verb> <options>
+  <verb> is one of the following:
+
+[exit 0]
+=== kextstat 2>&1 | head -2
+Executing: /usr/bin/kmutil showloaded
+No variant specified, falling back to release
+
+[exit 0]
+=== ls /Library/Extensions | head -3
+HighPointIOP.kext
+HighPointRR.kext
+
+[exit 0]
+=== ls /Library/Application\ Support | head -5
+Apple
+BTServer
+com.apple.backgroundassets.user
+com.apple.idleassetsd
+com.apple.TCC
+
+[exit 0]
+=== ls /Library/Preferences | head -5
+Audio
+com.apple.airport.opproam.plist
+com.apple.AppleFileServer.plist
+com.apple.apsd.launchd
+com.apple.apsd.plist
+
+[exit 0]
+=== ls /Library/LaunchDaemons | head -5
+change_hostname.plist
+com.veertu.anka.addons.ankaupd.plist
+com.veertu.anka.addons.plist
+com.veertu.anka.addons.proxy.plist
+com.veertu.anka.addons.ssh.plist
+
+[exit 0]
+=== ls /System/Library/LaunchDaemons | wc -l
+     411
+
+[exit 0]
+=== defaults read /Library/Preferences/com.apple.loginwindow 2>&1 | head -5
+{
+    AccountInfo =     {
+        FirstLogins =         {
+            runner = 1;
+        };
+
+[exit 0]
+=== sudo -n dscl . -read /Groups/admin GroupMembership
+GroupMembership: root runner
+
+[exit 0]
+=== sudo -n dscl . -read /Users/root AuthenticationAuthority 2>&1 | head -2
+No such key: AuthenticationAuthority
+
+[exit 0]
+=== sudo -n sysadminctl -guestAccount status 2>&1 | head -2
+2026-12-18 21:50:55.559 sysadminctl[1438:7895] Guest account disabled.
+
+[exit 0]
+=== sudo -n sysadminctl -screenLock status 2>&1 | head -2
+2026-12-18 21:50:55.591 sysadminctl[1443:7925] screenLock delay is 300 seconds
+
+[exit 0]
+=== sudo -n pmset -g custom | head -8
+AC Power:
+ Sleep On Power Button 1
+ standby              0
+ powernap             1
+ ttyskeepawake        1
+ displaysleep         0
+ sleep                0
+ tcpkeepalive         1
+
+[exit 0]
+=== sudo -n systemsetup -getsleep
+Sleep: Computer sleeps Never
+Sleep: Display sleeps Never
+Sleep: Disk sleeps Never
+
+[exit 0]
+=== sudo -n systemsetup -getwakeonnetworkaccess
+Wake On Network Access: Not supported on this machine.
+
+[exit 0]
+=== sudo -n systemsetup -getrestartfreeze
+Restart After Freeze: On
+
+[exit 0]
+=== sudo -n softwareupdate --background 2>&1 | head -3
+softwareupdate[1462]: Triggering a background check with forced scan ...
+
+[exit 0]
+=== sudo -n log config --status
+System mode = INFO
+
+[exit 0]
+=== mdfind -onlyin /Applications -name Safari
+2026-12-18 21:50:55.879 mdfind[1466:8123] [UserQueryParser] Loading keywords and predicates for locale "en_US"
+2026-12-18 21:50:55.879 mdfind[1466:8123] [UserQueryParser] Loading keywords and predicates for locale "en"
+/Applications/Safari.app
+
+[exit 0]
+=== launchctl print system/com.apple.mdmclient 2>&1 | head -5
+Bad request.
+Could not find service "com.apple.mdmclient" in domain for system
+
+[exit 0]
+=== launchctl print system/com.openssh.sshd 2>&1 | head -5
+system/com.openssh.sshd = {
+	active count = 0
+	path = /System/Library/LaunchDaemons/ssh.plist
+	type = LaunchDaemon
+	state = not running
+
+[exit 0]
+=== sudo -n launchctl print system/com.apple.cupsd 2>&1 | head -5
+Bad request.
+Could not find service "com.apple.cupsd" in domain for system
+
+[exit 0]

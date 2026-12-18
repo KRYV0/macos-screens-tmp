@@ -1,0 +1,1835 @@
+# версия окружения
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Darwin 27.0.0 arm64
+=== grep -V | head -2
+grep (BSD grep, GNU compatible) 2.6.0-FreeBSD
+
+[exit 0]
+=== sed --version
+sed: illegal option -- -
+usage: sed script [-EHalnru] [-i extension] [file ...]
+	sed [-EHalnu] [-i extension] [-e script] ... [-f script_file] ... [file ...]
+
+[exit 1]
+=== sed -i 's/a/b/' dup.txt
+sed: 1: "dup.txt
+": extra characters at the end of d command
+
+[exit 1]
+=== sed -i '' 's/a/b/' dup.txt && cat dup.txt
+b
+b
+b
+
+[exit 0]
+=== printf 'a\na\nb\n' > dup.txt; sed -i.bak 's/a/b/' dup.txt && ls dup.txt* && cat dup.txt
+dup.txt
+dup.txt.bak
+b
+b
+b
+
+[exit 0]
+=== printf 'x y\n' | sed 's/ /\n/' | od -c | head -3
+0000000    x  \n   y  \n                                                
+0000004
+
+[exit 0]
+=== printf 'x y\n' | sed 's/ /\\n/'
+x\ny
+
+[exit 0]
+=== printf 'x y\n' | sed $'s/ /\\\n/'
+x
+y
+
+[exit 0]
+=== echo aab | sed 's/a\+/X/'
+aab
+
+[exit 0]
+=== echo aab | sed -E 's/a+/X/'
+Xb
+
+[exit 0]
+=== echo 'a+b' | sed 's/a+b/OK/'
+OK
+
+[exit 0]
+=== awk --version
+awk version 20200816
+
+[exit 0]
+=== awk -version
+awk version 20200816
+
+[exit 0]
+=== awk 'BEGIN{print length("привет")}' 
+12
+
+[exit 0]
+=== LC_ALL=en_US.UTF-8 awk 'BEGIN{print length("привет")}'
+12
+
+[exit 0]
+=== LC_ALL=C awk 'BEGIN{print length("привет")}'
+12
+
+[exit 0]
+=== awk 'BEGIN{print gensub(/a/,"b","g","aaa")}'
+awk: calling undefined function gensub
+ source line number 1
+
+[exit 2]
+=== awk 'BEGIN{print strftime("%Y")}'
+awk: calling undefined function strftime
+ source line number 1
+
+[exit 2]
+=== awk 'BEGIN{n=asort(a)}'
+awk: calling undefined function asort
+ source line number 1
+
+[exit 2]
+=== sort --version | head -1
+2.3-Apple (199)
+
+[exit 0]
+=== sort -h nums.txt
+9
+10
+100
+1K
+2M
+
+[exit 0]
+=== sort -V vers.txt
+1.2
+1.9
+1.10
+
+[exit 0]
+=== sort -n nums.txt
+1K
+2M
+9
+10
+100
+
+[exit 0]
+=== printf 'a\na\nb\n' | uniq -c | cat -A
+cat: illegal option -- A
+usage: cat [-belnstuv] [file ...]
+uniq: stdout: Broken pipe
+
+[exit 1]
+=== : | xargs echo ran
+
+[exit 0]
+=== : | xargs -r echo ran
+
+[exit 0]
+=== find tree -name '*.txt' -print0 | xargs -0 echo
+tree/sub/f.txt
+
+[exit 0]
+=== printf 'a\nb\n' | xargs -I{} echo item-{}
+item-a
+item-b
+
+[exit 0]
+=== printf '1 2 3\n' | xargs -n1 echo
+1
+2
+3
+
+[exit 0]
+=== date -d yesterday
+date: illegal option -- d
+usage: date [-jnRu] [-I[date|hours|minutes|seconds|ns]] [-f input_fmt]
+            [ -z output_zone ] [-r filename|seconds] [-v[+|-]val[y|m|w|d|H|M|S]]
+            [[[[mm]dd]HH]MM[[cc]yy][.SS] | new_date] [+output_fmt]
+
+[exit 1]
+=== date -v-1d +%F
+2026-12-17
+
+[exit 0]
+=== date -u -r 0 +%F
+1970-01-01
+
+[exit 0]
+=== stat -c %a /etc
+stat: illegal option -- c
+usage: stat [-FLnq] [-f format | -l | -r | -s | -x] [-t timefmt] [file ...]
+
+[exit 1]
+=== stat -f "%Lp" /etc
+755
+
+[exit 0]
+=== stat -f "%Sp %Su" /etc
+lrwxr-xr-x root
+
+[exit 0]
+=== grep -P a /dev/null
+grep: invalid option -- P
+usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]
+	[-e pattern] [-f file] [--binary-files=value] [--color=when]
+	[--context[=num]] [--directories=action] [--label] [--line-buffered]
+	[--null] [pattern] [file ...]
+
+[exit 2]
+=== echo aab | grep -o 'a*'
+aa
+
+[exit 0]
+=== echo 'a-b' | grep -ow 'a'
+a
+
+[exit 0]
+=== grep -r x tree
+tree/sub/f.txt:x
+
+[exit 0]
+=== grep -R x tree
+tree/sub/f.txt:x
+
+[exit 0]
+=== cut -c1-3 ru.txt
+при
+
+[exit 0]
+=== LC_ALL=en_US.UTF-8 cut -c1-3 ru.txt
+при
+
+[exit 0]
+=== LC_ALL=C cut -c1-3 ru.txt
+п�
+
+[exit 0]
+=== echo $LANG; locale | head -3
+en_US.UTF-8
+LANG="en_US.UTF-8"
+LC_COLLATE="en_US.UTF-8"
+LC_CTYPE="en_US.UTF-8"
+
+[exit 0]
+=== readlink -f /tmp
+/private/tmp
+
+[exit 0]
+=== readlink /var
+private/var
+
+[exit 0]
+=== realpath /tmp
+/private/tmp
+
+[exit 0]
+=== head -n -1 dup.txt
+head: illegal line count -- -1
+
+[exit 1]
+=== tac dup.txt
+bash: tac: command not found
+
+[exit 127]
+=== shuf --version
+bash: shuf: command not found
+
+[exit 127]
+=== seq 1 3
+1
+2
+3
+
+[exit 0]
+=== base64 -D <<< "YQo="
+a
+
+[exit 0]
+=== base64 -d <<< "YQo="
+a
+
+[exit 0]
+=== du -sh --apparent-size /etc
+du: unrecognized option `--apparent-size'
+usage: du [--libxo] [-Aclnx] [-H | -L | -P] [-g | -h | -k | -m]
+          [-a | -s | -d depth] [-B blocksize] [-I mask] [-t threshold]
+          [file ...]
+
+[exit 64]
+=== ls --color /etc
+[;35m/etc[m
+
+[exit 0]
+=== ls -G -d /etc
+/etc
+
+[exit 0]
+=== cp -c dup.txt dup.clone && ls dup.clone
+dup.clone
+
+[exit 0]
+=== mktemp -d -t abc
+/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/abc.AjDHvkKgSN
+
+[exit 0]
+=== perl -v | head -2
+
+This is perl 5, version 44, subversion 0 (v5.44.0) built for darwin-thread-multi-2level
+
+[exit 0]
+=== printf 'a\n' > p.txt; perl -pi -e 's/a/b/' p.txt && cat p.txt
+b
+
+[exit 0]
+=== echo 'ab' | tr a-z A-Z
+AB
+
+[exit 0]
+=== echo -e 'a\tb' | od -c | head -2
+0000000    a  \t   b  \n                                                
+0000004
+
+[exit 0]
+=== sh -c "echo -e 'a\\tb'" | od -c | head -2
+0000000    -   e       a  \t   b  \n                                    
+0000007
+
+[exit 0]
+=== bash --version | head -1
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+
+[exit 0]
+=== bash -c 'declare -A m; m[a]=1; echo ${m[a]}'
+bash: line 0: declare: -A: invalid option
+declare: usage: declare [-afFirtx] [-p] [name[=value] ...]
+1
+
+[exit 0]
+=== bash -c 'x=Abc; echo ${x,,}'
+bash: ${x,,}: bad substitution
+
+[exit 1]
+=== bash -c 'mapfile -t a < /dev/null; echo ok'
+bash: mapfile: command not found
+ok
+
+[exit 0]
+=== zsh --version
+zsh 5.9 (arm64-apple-darwin26.0)
+
+[exit 0]
+=== zsh -c 'echo $ZSH_VERSION; setopt | head -3'
+5.9
+nohashdirs
+
+[exit 0]
+=== printf 'b\na\n' | sort | comm -12 - <(printf 'a\n')
+a
+
+[exit 0]
+=== split --help 2>&1 | head -3
+split: illegal option -- -
+usage: split [-cd] [-l line_count] [-a suffix_length] [file [prefix]]
+       split [-cd] -b byte_count[K|k|M|m|G|g] [-a suffix_length] [file [prefix]]
+
+[exit 0]
+=== tar --version | head -1
+bsdtar 3.5.3 - libarchive 3.7.4 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 
+
+[exit 0]
+=== tar -tf /dev/null 2>&1 | head -2
+
+[exit 0]
+=== rsync --version | head -1
+openrsync: protocol version 29
+
+[exit 0]
+=== diff --version | head -1
+Apple diff (based on FreeBSD diff)
+
+[exit 0]
+=== find --version
+find: illegal option -- -
+usage: find [-H | -L | -P] [-EXdsx] [-f path] path ... [expression]
+       find [-H | -L | -P] [-EXdsx] -f path [path ...] [expression]
+
+[exit 1]
+=== find tree -maxdepth 1 -type l
+tree/link
+
+[exit 0]
+=== find tree -L
+find: -L: unknown primary or operator
+
+[exit 1]
+=== ls -lO /usr 2>&1 | head -3
+total 0
+drwxr-xr-x  934 root  wheel  restricted 29888 Sep 24 07:10 bin
+drwxr-xr-x   36 root  wheel  restricted  1152 Sep 24 07:10 lib
+
+[exit 0]
+=== chflags --help 2>&1 | head -2
+chflags: illegal option -- -
+usage: chflags [-fhvx] [-R [-H | -L | -P]] flags file ...
+
+[exit 0]
+=== xattr -l /bin/ls
+
+[exit 0]
+=== mdls -name kMDItemKind /bin/ls
+kMDItemKind = (null)
+
+[exit 0]
+=== mdfind -count -name hosts
+2026-12-18 21:21:41.652 mdfind[1569:8820] [UserQueryParser] Loading keywords and predicates for locale "en_US"
+2026-12-18 21:21:41.652 mdfind[1569:8820] [UserQueryParser] Loading keywords and predicates for locale "en"
+41
+
+[exit 0]
+=== mdutil -s /
+/:
+	Indexing enabled. 
+
+[exit 0]
+=== diskutil list | head -30
+/dev/disk0 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *209.4 GB   disk0
+   1:             Apple_APFS_ISC Container disk1         524.3 MB   disk0s1
+   2:                 Apple_APFS Container disk2         203.5 GB   disk0s2
+   3:        Apple_APFS_Recovery                         5.4 GB     disk0s3
+
+/dev/disk2 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +203.5 GB   disk2
+                                 Physical Store disk0s2
+   1:                APFS Volume Macintosh HD            13.7 GB    disk2s1
+   2:              APFS Snapshot com.apple.os.update-... 13.7 GB    disk2s1s1
+   3:                APFS Volume Preboot                 10.7 GB    disk2s2
+   4:                APFS Volume Recovery                1.5 GB     disk2s3
+   5:                APFS Volume Data                    132.0 GB   disk2s5
+   6:                APFS Volume VM                      20.5 KB    disk2s6
+
+
+[exit 0]
+=== diskutil apfs list | head -40
+APFS Containers (3 found)
+|
++-- Container disk2 818BAEA9-8396-43A7-865C-2D5969A6897A
+|   ====================================================
+|   APFS Container Reference:     disk2
+|   Size (Capacity Ceiling):      203486658560 B (203.5 GB)
+|   Capacity In Use By Volumes:   158008168448 B (158.0 GB) (77.7% used)
+|   Capacity Not Allocated:       45478490112 B (45.5 GB) (22.3% free)
+|   |
+|   +-< Physical Store disk0s2 747F8806-55F0-4DA4-A357-0BF48084C683
+|   |   -----------------------------------------------------------
+|   |   APFS Physical Store Disk:   disk0s2
+|   |   Size:                       203486658560 B (203.5 GB)
+|   |
+|   +-> Volume disk2s1 5B125E01-05B8-4D68-8B18-E2F8C2FF3AFD
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s1 (System)
+|   |   Name:                      Macintosh HD (Case-insensitive)
+|   |   Mount Point:               Not Mounted
+|   |   Capacity Consumed:         13653508096 B (13.7 GB)
+|   |   Sealed:                    Yes
+|   |   FileVault:                 No
+|   |   |
+|   |   Snapshot:                  D00E65B3-FBD3-4698-8D76-972E9FA32A4C
+|   |   Snapshot Disk:             disk2s1s1
+|   |   Snapshot Mount Point:      /
+|   |   Snapshot Sealed:           Yes
+|   |
+|   +-> Volume disk2s2 943AC116-E1B6-4B3A-AAAE-0590B6303926
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s2 (Preboot)
+|   |   Name:                      Preboot (Case-insensitive)
+|   |   Mount Point:               /System/Volumes/Preboot
+|   |   Capacity Consumed:         10730651648 B (10.7 GB)
+|   |   Sealed:                    No
+|   |   FileVault:                 No
+|   |
+|   +-> Volume disk2s3 8BC41399-0463-4EFF-B285-A7CB5ADB9EFE
+|   |   ---------------------------------------------------
+|   |   APFS Volume Disk (Role):   disk2s3 (Recovery)
+
+[exit 0]
+=== diskutil apfs listUsers /
+Cryptographic user for disk2s1s1 (1 found)
+|
++-- 2D4BA39E-8E5A-4716-9EE8-DA726701B505
+    Type: Local Open Directory User
+    Volume Owner: Yes
+ 
+
+[exit 0]
+=== diskutil apfs listCryptoUsers /
+Cryptographic user for disk2s1s1 (1 found)
+|
++-- 2D4BA39E-8E5A-4716-9EE8-DA726701B505
+    Type: Local Open Directory User
+    Volume Owner: Yes
+ 
+
+[exit 0]
+=== diskutil info / | head -30
+   Device Identifier:         disk2s1s1
+   Device Node:               /dev/disk2s1s1
+   Whole:                     No
+   Part of Whole:             disk2
+
+   Volume Name:               Macintosh HD
+   Mounted:                   Yes
+   Mount Point:               /
+
+   Partition Type:            41504653-0000-11AA-AA11-00306543ECAC
+   File System Personality:   APFS
+   Type (Bundle):             apfs
+   Name (User Visible):       APFS
+   Owners:                    Enabled
+
+   OS Can Be Installed:       No
+   Booter Disk:               disk2s2
+   Recovery Disk:             disk2s3
+   Media Type:                
+   Protocol:                  
+   SMART Status:              Not Supported
+   Volume UUID:               D00E65B3-FBD3-4698-8D76-972E9FA32A4C
+   Disk / Partition UUID:     D00E65B3-FBD3-4698-8D76-972E9FA32A4C
+
+   Disk Size:                 203.5 GB (203486658560 Bytes) (exactly 397434880 512-Byte-Units)
+   Device Block Size:         4096 Bytes
+
+   Volume Used Space:         13.7 GB (13653508096 Bytes) (exactly 26667008 512-Byte-Units)
+   Container Total Space:     203.5 GB (203486658560 Bytes) (exactly 397434880 512-Byte-Units)
+   Container Free Space:      45.5 GB (45478559744 Bytes) (exactly 88825312 512-Byte-Units)
+
+[exit 0]
+=== diskutil list -plist | head -5
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AllDisks</key>
+
+[exit 0]
+=== fdesetup status
+FileVault is Off.
+
+[exit 0]
+=== fdesetup isactive
+false
+
+[exit 1]
+=== fdesetup list
+Error: This command requires root access.
+
+[exit 11]
+=== sudo -n sysadminctl -secureTokenStatus "$(id -un)"
+2026-12-18 21:21:42.748 sysadminctl[1633:9194] Secure token is ENABLED for user Anka
+
+[exit 0]
+=== bless --info
+Can't statfs , failed with error -1
+Could not extract BSD name from mount point 
+
+[exit 255]
+=== nvram -p | head -5
+boot-args	
+auto-boot	true
+boot-volume	EF57347C-0000-AA11-AA11-00306543ECAC:06887F74-F055-A44D-A357-0BF48084C683:D9E48A93-490F-4E51-A138-45C41519285A
+panicmedic-auxkc-present	false
+anka,addons-version	3.9.2.217 10
+
+[exit 0]
+=== system_profiler SPHardwareDataType | head -20
+Hardware:
+
+    Hardware Overview:
+
+      Model Name: Apple Virtual Machine 1
+      Model Identifier: VirtualMac2,1
+      Model Number: VM0001LL/A
+      Chip: Apple M1 (Virtual)
+      Total Number of Cores: 3
+      Memory: 7 GB
+      System Firmware Version: 20457.1.29
+      OS Loader Version: 20457.1.29
+      Serial Number (system): ZP2RLCNLV6
+      Hardware UUID: C5A3496E-6140-5911-9168-E007A05F9861
+      Provisioning UDID: 787b614ec8c6b36238e2d63aaceda5a5c311e9b7
+      Activation Lock Status: Disabled
+
+
+[exit 0]
+=== system_profiler SPHardwareDataType | grep -i activation
+      Activation Lock Status: Disabled
+
+[exit 0]
+=== system_profiler SPPrintersDataType
+Printers:
+
+      Status: The printers list is empty. To add printers, choose Apple menu > System Settings…, click Printers & Scanners, and then click Add Printer, Scanner, or Fax…
+      CUPS Version: CUPS/2.3.4 (macOS 27.0.1; arm64) IPP/2.0
+
+
+[exit 0]
+=== system_profiler SPPowerDataType | head -30
+Power:
+
+    System Power Settings:
+
+      AC Power:
+          System Sleep Timer (Minutes): 0
+          Disk Sleep Timer (Minutes): 0
+          Display Sleep Timer (Minutes): 0
+          Sleep on Power Button: Yes
+          Current Power Source: Yes
+
+    Hardware Configuration:
+
+      UPS Installed: No
+
+
+[exit 0]
+=== system_profiler SPStorageDataType | head -30
+Storage:
+
+    Data:
+
+      Free: 45.48 GB (45,477,384,192 bytes)
+      Capacity: 203.49 GB (203,486,658,560 bytes)
+      Mount Point: /System/Volumes/Data
+      File System: APFS
+      Writable: Yes
+      Ignore Ownership: No
+      BSD Name: disk2s5
+      Volume UUID: D9E48A93-490F-4E51-A138-45C41519285A
+      Physical Drive:
+          Media Name: AppleAPFSMedia
+          Medium Type: SSD
+          Internal: Yes
+          Partition Map Type: Unknown
+
+    Creedence11M6270.SECUREPKITRUSTSTOREASSETS_SECUREPKITRUSTSTORE_Cryptex:
+
+      Free: 3.1 MB (3,149,824 bytes)
+      Capacity: 4.2 MB (4,194,304 bytes)
+      Mount Point: /System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/6dd55b0d06633a00de6f57ccb910a66a5ba2409a.asset/.AssetData
+      File System: Case-sensitive APFS
+      Writable: No
+      Ignore Ownership: No
+      BSD Name: disk4s1
+      Volume UUID: A4B97E21-47AA-4E5E-A5D5-1F7563C37536
+      Physical Drive:
+          Device Name: Disk Image
+
+[exit 0]
+=== system_profiler SPUSBDataType | head -10
+
+[exit 0]
+=== system_profiler SPBluetoothDataType | head -10
+Bluetooth:
+
+      Bluetooth Controller:
+          Address: NULL
+          State: Off
+          Chipset: APPLE_VIRTUAL
+          Discoverable: Off
+          Firmware Version: v0
+          Supported services: 0x1390039 < HFP AVRCP A2DP HID LEA AACP GATT SerialPort SCO >
+          Transport: PCIe
+
+[exit 0]
+=== system_profiler SPNetworkDataType | head -20
+Network:
+
+    Ethernet:
+
+      Type: Ethernet
+      Hardware: Ethernet
+      BSD Device Name: en0
+      IPv4 Addresses: 192.168.64.5
+      IPv4:
+          Additional Routes:
+              Destination Address: 192.168.64.5
+              Subnet Mask: 255.255.255.255
+              Destination Address: 169.254.0.0
+              Subnet Mask: 255.255.0.0
+          Addresses: 192.168.64.5
+          ARP Resolved Hardware Address: a6:77:f3:60:6e:64
+          ARP Resolved IP Address: 192.168.64.1
+          Configuration Method: DHCP
+          Confirmed Interface Name: en0
+          Interface Name: en0
+
+[exit 0]
+=== system_profiler SPSoftwareDataType
+Software:
+
+    System Software Overview:
+
+      System Version: macOS 27.0.1 (26A434)
+      Kernel Version: Darwin 27.0.0
+      Boot Volume: Macintosh HD
+      Boot Mode: Normal
+      Computer Name: iad20-fj925-27364a7d-98c2-4ea5-9c54-3f6993a0daed-E2005858567B
+      User Name: Anka (runner)
+      Secure Virtual Memory: Enabled
+      System Integrity Protection: Disabled
+      Time since boot: 1 minute, 59 seconds
+
+
+[exit 0]
+=== system_profiler -listDataTypes | head -40
+Available Datatypes:
+SPParallelATADataType
+SPUniversalAccessDataType
+SPSecureElementDataType
+SPApplicationsDataType
+SPAudioDataType
+SPBluetoothDataType
+SPCameraDataType
+SPCardReaderDataType
+SPiBridgeDataType
+SPDeveloperToolsDataType
+SPDiagnosticsDataType
+SPDisabledSoftwareDataType
+SPDiscBurningDataType
+SPEthernetDataType
+SPExtensionsDataType
+SPFibreChannelDataType
+SPFirewallDataType
+SPFontsDataType
+SPFrameworksDataType
+SPDisplaysDataType
+SPHardwareDataType
+SPInstallHistoryDataType
+SPInternationalDataType
+SPNetworkLocationDataType
+SPLogsDataType
+SPManagedClientDataType
+SPMemoryDataType
+SPNVMeDataType
+SPNetworkDataType
+SPPCIDataType
+SPParallelSCSIDataType
+SPPowerDataType
+SPPrefPaneDataType
+SPPrintersSoftwareDataType
+SPPrintersDataType
+SPConfigurationProfileDataType
+SPRawCameraDataType
+SPLegacySoftwareDataType
+SPSASDataType
+
+[exit 0]
+=== softwareupdate --history | head -10
+Display Name                                       Version    Date                  
+------------                                       -------    ----                  
+Command Line Tools for Xcode 27.3                  27.3       12/16/2026, 12:14:47  
+
+[exit 0]
+=== softwareupdate -l
+Software Update Tool
+
+Finding available software
+Software Update found the following new or updated software:
+* Label: macOS 27.3-26C62
+	Title: macOS 27.3, Version: 27.3, Size: 7197086KiB, Recommended: YES, Action: restart, 
+
+[exit 0]
+=== softwareupdate --list-full-installers | head -12
+Finding available software
+Software Update found the following full installers:
+* Title: macOS 27 Golden Gate, Version: 27.3, Size: 17613413KiB, Build: 26C62, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.2.1, Size: 17389262KiB, Build: 26B131, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.2, Size: 17389792KiB, Build: 26B123, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.0.1, Size: 17955378KiB, Build: 26A434, Deferred: NO
+* Title: macOS 27 Golden Gate, Version: 27.0, Size: 17969056KiB, Build: 26A428, Deferred: NO
+* Title: macOS Tahoe, Version: 26.7.4, Size: 17960155KiB, Build: 25G429, Deferred: NO
+* Title: macOS Tahoe, Version: 26.7.3, Size: 17957880KiB, Build: 25G342, Deferred: NO
+* Title: macOS Tahoe, Version: 26.7.2, Size: 17958879KiB, Build: 25G332, Deferred: NO
+* Title: macOS Tahoe, Version: 26.7.1, Size: 17950170KiB, Build: 25G241, Deferred: NO
+* Title: macOS Tahoe, Version: 26.7, Size: 17951133KiB, Build: 25G229, Deferred: NO
+
+[exit 0]
+=== softwareupdate --help 2>&1 | head -30
+usage: softwareupdate <cmd> [<args> ...]
+
+** Manage Updates:
+	-l | --list		List all appropriate update labels (options:  --no-scan, --product-types)
+	-d | --download		Download Only
+	-i | --install		Install
+		<label> ...	specific updates
+		-a | --all		All appropriate updates
+		-R | --restart		Automatically restart (or shut down) if required to complete installation.
+		-r | --recommended	Only recommended updates
+		     --os-only	Only OS updates
+		     --safari-only	Only Safari updates
+		     --stdinpass	Password to authenticate as an owner. Apple Silicon only.
+		     --user	Local username to authenticate as an owner. Apple Silicon only.
+	--list-full-installers		List the available macOS Installers
+	--fetch-full-installer		Install the latest recommended macOS Installer
+		--full-installer-version	The version of macOS to install. Ex: --full-installer-version 10.15
+	--install-rosetta	Install Rosetta 2
+	--background		Trigger a background scan and update operation
+
+** Other Tools:
+	--dump-state		Log the internal state of the SU daemon to /var/log/install.log
+	--evaluate-products	Evaluate a list of product keys specified by the --products option 
+	--history		Show the install history.  By default, only displays updates installed by softwareupdate.  
+
+** Options:
+	--no-scan		Do not scan when listing or installing updates (use available updates previously scanned)
+	--product-types <type>		Limit a scan to a particular product type only - ignoring all others
+		Ex:  --product-types macOS  || --product-types macOS,Safari 
+	--products		A comma-separated (no spaces) list of product keys to operate on. 
+
+[exit 0]
+=== tmutil version
+tmutil version 4.0.0 (built Aug 11 2026)
+
+[exit 0]
+=== tmutil listlocalsnapshots /
+Snapshots for disk /:
+
+[exit 0]
+=== tmutil destinationinfo
+tmutil: No destinations configured.
+
+[exit 0]
+=== tmutil listbackups
+No machine directory found for host.
+Command exited with status 1.
+
+[exit 1]
+=== profiles list
+runner[1] attribute: profileIdentifier: com.apple.ManagedSettings.macOS.7BE22211-B222-4C33-9D44-110000000055
+There are 1 user configuration profiles installed for 'runner'
+
+[exit 0]
+=== profiles status -type enrollment
+Enrolled via DEP: No
+MDM enrollment: No
+
+[exit 0]
+=== profiles -P
+profiles: this command requires root privileges
+
+[exit 0]
+=== csrutil status
+System Integrity Protection status: disabled.
+
+[exit 0]
+=== spctl --status
+assessments enabled
+
+[exit 0]
+=== spctl --assess -vv /Applications/Safari.app
+/Applications/Safari.app: accepted
+source=Apple System
+origin=macOS Software Signing
+
+[exit 0]
+=== kmutil showloaded | head -5
+No variant specified, falling back to release
+Index Refs Address            Size       Wired      Name (Version) UUID <Linked Against>
+    1  102 0                  0          0          com.apple.kpi.bsd (27.0.0) D36225BA-FD41-3361-A406-B77B0E260801 <>
+    2   12 0                  0          0          com.apple.kpi.dsep (27.0.0) D36225BA-FD41-3361-A406-B77B0E260801 <>
+    3  117 0                  0          0          com.apple.kpi.iokit (27.0.0) D36225BA-FD41-3361-A406-B77B0E260801 <>
+    4  120 0                  0          0          com.apple.kpi.libkern (27.0.0) D36225BA-FD41-3361-A406-B77B0E260801 <>
+
+[exit 0]
+=== systemextensionsctl list
+0 extension(s)
+
+[exit 0]
+=== dscl . -list /Users | head -10
+_accessoryupdater
+_amavisd
+_analyticsd
+_aonsensed
+_appinstalld
+_appleevents
+_applepay
+_appowner
+_appserver
+_appstore
+
+[exit 0]
+=== dscl . -read /Users/root UserShell
+UserShell: /bin/bash
+
+[exit 0]
+=== dseditgroup -o checkmember -m "$(id -un)" admin
+yes runner is a member of admin
+
+[exit 0]
+=== id -Gn
+staff everyone localaccounts _appserverusr admin _appserveradm _webdeveloper _appstore _lpadmin _lpoperator _developer _analyticsusers com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh com.apple.access_remote_ae com.apple.sharepoint.group.1
+
+[exit 0]
+=== scutil --dns | head -25
+DNS configuration
+
+resolver #1
+  nameserver[0] : 192.168.64.1
+  if_index : 7 (en0)
+  flags    : Request A records
+  reach    : 0x00020002 (Reachable,Directly Reachable Address)
+
+resolver #2
+  domain   : local
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300000
+
+resolver #3
+  domain   : 254.169.in-addr.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300200
+
+resolver #4
+
+[exit 0]
+=== scutil --proxy | head -10
+<dictionary> {
+  ExceptionsList : <array> {
+    0 : *.local
+    1 : 169.254/16
+  }
+  FTPPassive : 1
+}
+
+[exit 0]
+=== scutil --get ComputerName
+iad20-fj925-27364a7d-98c2-4ea5-9c54-3f6993a0daed-E2005858567B
+
+[exit 0]
+=== scutil --get LocalHostName
+iad20-fj925-27364a7d-98c2-4ea5-9c54-3f6993a0daed-E2005858567B
+
+[exit 0]
+=== networksetup -listallnetworkservices
+An asterisk (*) denotes that a network service is disabled.
+Ethernet
+
+[exit 0]
+=== networksetup -listallhardwareports | head -12
+
+Hardware Port: Ethernet
+Device: en0
+Ethernet Address: e2:00:58:58:56:7b
+
+Hardware Port: Ethernet Adapter (en1)
+Device: en1
+Ethernet Address: ca:f1:0d:83:fc:bb
+
+VLAN Configurations
+===================
+
+[exit 0]
+=== networksetup -getdnsservers Ethernet
+There aren't any DNS Servers set on Ethernet.
+
+[exit 0]
+=== networksetup -getinfo Ethernet
+DHCP Configuration
+IP address: 192.168.64.5
+Subnet mask: 255.255.255.0
+Router: 192.168.64.1
+Client ID: 
+IPv6: Automatic
+IPv6 IP address: none
+IPv6 Router: none
+Ethernet Address: e2:00:58:58:56:7b
+
+[exit 0]
+=== pmset -g
+System-wide power settings:
+Currently in use:
+ powernap             1
+ sleep                0 (sleep prevented by powerd, runningboardd, addonsd)
+ Sleep On Power Button 1
+ ttyskeepawake        1
+ tcpkeepalive         1
+ disksleep            0
+ standby              0
+ displaysleep         0 (display sleep prevented by addonsd)
+
+[exit 0]
+=== pmset -g batt
+Now drawing from 'AC Power'
+
+[exit 0]
+=== pmset -g assertions | head -12
+2026-12-18 21:22:12 +0000 
+Assertion status system-wide:
+   BackgroundTask                 0
+   PreventDiskIdle                1
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    1
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+
+[exit 0]
+=== pmset -g log | head -5
+PM ASL data store: /var/log/powermanagement
+
+Time stamp                Domain              	Message                                                                    	Duration  	Delay     
+==========                ======              	=======                                                                    	========  	=====     
+UUID: (null)
+
+[exit 0]
+=== caffeinate -h 2>&1 | head -3
+usage: caffeinate [-disu] [-t timeout] [-w Process ID] [command arguments...]
+
+[exit 0]
+=== networkQuality -h 2>&1 | head -5
+USAGE: networkQuality [-B <bonjour instance>] [-b] [-C <configuration_url>] [-c [optional filename]] [-d]
+       [-f <comma-separated list>] [-h] [-I <network interface name>] [-k] [-p] [-r host] [-S <port>] [-s] [-u] [-v]
+    -B: Run against specified Bonjour instance
+    -b: Show Bonjour networkQuality servers
+    -C: Override Configuration URL or path (with scheme file://)
+
+[exit 0]
+=== ifconfig -l
+lo0 gif0 stf0 XHC12 anpi0 en1 en0 utun0 utun1 utun2 utun3
+
+[exit 0]
+=== ifconfig lo0 | head -4
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> mtu 16384
+	options=1203<RXCSUM,TXCSUM,TXSTATUS,SW_TIMESTAMP>
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128 
+
+[exit 0]
+=== netstat -rn | head -8
+Routing tables
+
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            192.168.64.1       UGScg                 en0       
+127                127.0.0.1          UCS                   lo0       
+127.0.0.1          127.0.0.1          UH                    lo0       
+169.254            link#7             UCS                   en0      !
+
+[exit 0]
+=== route -n get default
+   route to: default
+destination: default
+       mask: default
+    gateway: 192.168.64.1
+  interface: en0
+      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>
+ recvpipe  sendpipe  ssthresh  rtt,msec    rttvar  hopcount      mtu     expire
+       0         0         0         0         0         0      1500         0 
+
+[exit 0]
+=== lsof -nP -iTCP -sTCP:LISTEN | head -5
+
+[exit 0]
+=== arp -a | head -3
+
+[exit 0]
+=== ping -c1 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.059 ms
+
+--- 127.0.0.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 0.059/0.059/0.059/0.000 ms
+
+[exit 0]
+=== traceroute -m1 127.0.0.1
+traceroute to 127.0.0.1 (127.0.0.1), 1 hops max, 40 byte packets
+ 1  localhost (127.0.0.1)  0.451 ms  0.078 ms  0.023 ms
+
+[exit 0]
+=== dig +short example.com
+104.20.23.154
+172.66.147.243
+
+[exit 0]
+=== nslookup example.com | head -6
+Server:		192.168.64.1
+Address:	192.168.64.1#53
+
+Non-authoritative answer:
+Name:	example.com
+Address: 104.20.23.154
+
+[exit 0]
+=== host example.com
+example.com has address 104.20.23.154
+example.com has address 172.66.147.243
+example.com has IPv6 address 2606:4700:10::ac42:93f3
+example.com has IPv6 address 2606:4700:10::6814:179a
+example.com mail is handled by 0 .
+
+[exit 0]
+=== dns-sd -h 2>&1 | head -3
+dns-sd -E                          (Enumerate recommended registration domains)
+dns-sd -F                          (Enumerate recommended browsing     domains)
+dns-sd -R <Name> <Type> <Domain> <Port> [<TXT>...]         (Register a service)
+
+[exit 0]
+=== smbutil 2>&1 | head -3
+
+usage: smbutil [-hv] subcommand [args]
+where subcommands are:
+
+[exit 0]
+=== mount_nfs 2>&1 | head -2
+usage: mount_nfs [-o options] server:/path directory
+
+[exit 0]
+=== showmount -e 127.0.0.1 2>&1 | head -2
+showmount: Cannot retrieve info from host: 127.0.0.1: RPC failed:: RPC: Timed out
+
+[exit 0]
+=== curl --version | head -2
+curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0
+Release-Date: 2024-03-27
+
+[exit 0]
+=== openssl version
+OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)
+
+[exit 0]
+=== nc -h 2>&1 | head -3
+usage: nc [-46AacCDdEFhklMnOortUuvz] [-K tc] [-b boundif] [-i interval] [-p source_port]
+	  [--apple-recv-anyif] [--apple-awdl-unres]
+	  [--apple-boundif ifbound]
+
+[exit 0]
+=== nc -z -w1 127.0.0.1 1; echo rc=$?
+rc=1
+
+[exit 0]
+=== ssh -V
+OpenSSH_10.3p1, LibreSSL 3.3.6
+
+[exit 0]
+=== ssh-keygen -q -t ed25519 -N '' -f k && ls k k.pub
+k
+k.pub
+
+[exit 0]
+=== sudo -n sshd -T | head -3
+port 22
+addressfamily any
+listenaddress 0.0.0.0:22
+
+[exit 0]
+=== sudo -n pfctl -s info | head -4
+No ALTQ support in kernel
+ALTQ related functions disabled
+Status: Disabled                              Debug: Urgent
+
+State Table                          Total             Rate
+  current entries                        0               
+
+[exit 0]
+=== sudo -n systemsetup -getremotelogin
+Remote Login: On
+
+[exit 0]
+=== sudo -n systemsetup -getcomputersleep
+Computer Sleep: Never
+
+[exit 0]
+=== sudo -n systemsetup -gettimezone
+Time Zone: GMT
+
+[exit 0]
+=== sudo -n systemsetup -getnetworktimeserver
+Network Time Server: 0.pool.ntp.org
+
+[exit 0]
+=== lpstat -p -d
+lpstat: No destinations added.
+no system default destination
+
+[exit 1]
+=== lpstat -t
+lpstat: No destinations added.
+lpstat: No destinations added.
+lpstat: No destinations added.
+lpstat: No destinations added.
+scheduler is running
+no system default destination
+
+[exit 1]
+=== lpoptions -l | head -3
+lpoptions: No printers.
+
+[exit 0]
+=== cupsctl
+_debug_logging=0
+_remote_admin=0
+_remote_any=0
+_share_printers=0
+_user_cancel_any=0
+BrowseLocalProtocols=dnssd
+DefaultAuthType=Basic
+JobPrivateAccess=default
+JobPrivateValues=default
+PageLogFormat=
+SubscriptionPrivateAccess=default
+SubscriptionPrivateValues=default
+
+[exit 0]
+=== lpinfo -v | head -5
+network smb
+network lpd
+network http
+network ipp
+network https
+
+[exit 0]
+=== sw_vers -productVersionExtra
+
+[exit 0]
+=== sw_vers -buildVersion
+26A434
+
+[exit 0]
+=== sysctl hw.model hw.memsize machdep.cpu.brand_string kern.osversion
+hw.model: VirtualMac2,1
+hw.memsize: 7516192768
+machdep.cpu.brand_string: Apple M1 (Virtual)
+kern.osversion: 26A434
+
+[exit 0]
+=== sysctl kern.boottime kern.hv_support
+kern.boottime: { sec = 1797628816, usec = 0 } Fri Dec 18 21:20:16 2026
+kern.hv_support: 0
+
+[exit 0]
+=== sysctl sysctl.proc_translated
+sysctl.proc_translated: 0
+
+[exit 0]
+=== sysctl -n kern.hv_vmm_present
+1
+
+[exit 0]
+=== arch
+arm64
+[exit 0]
+=== arch -x86_64 uname -m
+x86_64
+
+[exit 0]
+=== pgrep -l oahd
+456 oahd
+
+[exit 0]
+=== ls /Library/Apple/usr/libexec/oah 2>&1 | head -3
+debugserver
+libRosettaRuntime
+RosettaLinux
+
+[exit 0]
+=== ls /System/Library/Frameworks/Virtualization.framework | head -3
+Resources
+Versions
+Virtualization
+
+[exit 0]
+=== ls /System/Library/Frameworks/Hypervisor.framework | head -3
+Hypervisor
+Resources
+Versions
+
+[exit 0]
+=== ioreg -c IOPlatformExpertDevice -d 2 | head -25
++-o Root  <class IORegistryEntry, id 0x100000100, retain 8>
+  +-o VMA2MACOSAP  <class IOPlatformExpertDevice, id 0x10000012e, registered, matched, active, busy 0 (15394 ms), retain 28>
+      {
+        "#address-cells" = <02000000>
+        "AAPL,phandle" = <01000000>
+        "serial-number" = <5a5032524c434e4c563600000000000000000000000000000000000000000000>
+        "IOBusyInterest" = "IOCommand is not serializable"
+        "target-type" = <"VMA2MACOS">
+        "platform-name" = <766d6170706c6532000000000000000000000000000000000000000000000000>
+        "name" = <"device-tree">
+        "secure-root-prefix" = <"md">
+        "region-info" = <4c4c2f4100000000000000000000000000000000000000000000000000000000>
+        "manufacturer" = <"Apple Inc.">
+        "target-sub-type" = <"VMA2MACOSAP">
+        "compatible" = <"VMA2MACOSAP","VirtualMac2,1","AppleVirtualPlatformARM">
+        "config-number" = <00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000>
+        "IOPlatformSerialNumber" = "ZP2RLCNLV6"
+        "time-stamp" = <"Sat Aug 8 12:52:53 PDT 2026">
+        "clock-frequency" = <00366e01>
+        "model" = <"VirtualMac2,1">
+        "device-tree-tag" = <"EmbeddedDeviceTrees-12661.1.5">
+        "mlb-serial-number" = <0000000000000000000000000000000000000000000000000000000000000000>
+        "model-number" = <564d303030310000000000000000000000000000000000000000000000000000>
+        "IOConsoleSecurityInterest" = "IOCommand is not serializable"
+        "IONWInterrupts" = "IONWInterrupts"
+
+[exit 0]
+=== ioreg -l -w0 | head -c 1500
++-o Root  <class IORegistryEntry, id 0x100000100, retain 8>
+  | {
+  |   "IOKitBuildVersion" = "Darwin Kernel Version 27.0.0: Tue Aug 11 21:00:07 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_VMAPPLE"
+  |   "OS Build Version" = "26A434"
+  |   "OSKernelCPUSubtype" = 18446744072635809794
+  |   "OSKernelCPUType" = 16777228
+  |   "OSPrelinkKextCount" = 5
+  |   "IORegistryPlanes" = {"IOPort"="IOPort","IOPower"="IOPower","IODeviceTree"="IODeviceTree","IOService"="IOService","IOUSB"="IOUSB","IOAccessory"="IOAccessory"}
+  |   "IOConsoleLocked" = No
+  |   "IOConsoleUsers" = ({"kCGSSessionOnConsoleKey"=Yes,"kSCSecuritySessionID"=100002,"kCGSSessionSystemSafeBoot"=No,"kCGSessionLoginDoneKey"=Yes,"kCGSSessionIDKey"=257,"kCGSSessionUserNameKey"="runner","kCGSSessionGroupIDKey"=20,"CGSSessionUniqueSessionUUID"="E9881FEF-401E-47A6-A4FD-5A16CB542783","kCGSessionLongUserNameKey"="Anka","kCGSSessionAuditIDKey"=100002,"kCGSSessionLoginwindowSafeLogin"=No,"kCGSSessionUserIDKey"=501})
+  |   "IOKitDiagnostics" = {"Instance allocation"=2235560,"Container allocation"=2976728,"Pageable allocation"=73629840,"Classes"={"IosaWdmaControlMSR11"=0,"AppleARMFunctionChargerMux"=0,"IORSMReceiveQueue"=0,"AppleDisplay"=0,"AppleVirtIONetworkTransaction"=130,"IOSharedInterruptController"=0,"M2ScalerScalingControlMSR8"=0,"IOAppleLabelScheme"=0,"IOUSBMassStorageCBIDriverNub"=0,"TSNBSDTestInterface"=0,"AppleVirtIOSocketEventTransaction"=8,"IOGPUSharedEventFence"=0,"AppleBacklightDisplay"=0,"AppleVirtIOSoundControlTran
+[exit 0]
+=== vm_stat | head -5
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     4647.
+Pages active:                                 185346.
+Pages inactive:                               184160.
+Pages speculative:                              1134.
+
+[exit 0]
+=== top -l 1 -n 3 | head -12
+Processes: 548 total, 17 running, 1 stuck, 530 sleeping, 1836 threads 
+2026/12/18 21:22:52
+Load Avg: 40.42, 39.37, 18.01 
+CPU usage: 54.71% user, 43.39% sys, 1.88% idle 
+SharedLibs: 760M resident, 201M data, 167M linkedit.
+MemRegions: 45792 total, 1289M resident, 461M private, 502M shared.
+PhysMem: 7072M used (977M wired, 317M compressor), 85M unused.
+VM: 249T vsize, 57G framework vsize, 0(0) swapins, 0(0) swapouts.
+Networks: packets: 13163/15M in, 7196/1678K out.
+Disks: 168185/3595M read, 61592/1427M written.
+
+PID   COMMAND %CPU TIME     #TH #WQ #PORTS MEM   PURG CMPRS PGRP PPID STATE    BOOSTS %CPU_ME %CPU_OTHRS UID FAULTS COW MSGSENT MSGRECV SYSBSD SYSMACH CSW PAGEINS IDLEW POWER INSTRS CYCLES JETPRI USER   #MREGS RPRVT VPRVT VSIZE KPRVT KSHRD
+
+[exit 0]
+=== ps -axo pid,ppid,comm | head -5
+  PID  PPID COMM
+    1     0 /sbin/launchd
+   94     1 /usr/libexec/logd
+   96     1 /usr/libexec/smd
+   97     1 /usr/libexec/UserEventAgent
+ps: stdout: Broken pipe
+
+[exit 0]
+=== ps -p 1 -o pid,ppid,comm
+  PID  PPID COMM
+    1     0 /sbin/launchd
+
+[exit 0]
+=== launchctl print system | head -20
+system = {
+	type = system
+	handle = 0
+	active count = 969
+	service count = 419
+	active service count = 180
+	maximum allowed shutdown time = 71 s
+	service stats = {
+	}
+	trial factors = {
+		reload count = 1
+		memory = 0/9
+		active config locked = 0
+	}
+	creator = launchd[1]
+	creator euid = 0
+	auxiliary bootstrapper = com.apple.xpc.smd (complete)
+	security context = {
+		uid unset
+		asid = 0
+
+[exit 0]
+=== launchctl list | head -5
+PID	Status	Label
+-	0	com.apple.SafariHistoryServiceAgent
+-	0	com.apple.progressd
+-	0	com.apple.enhancedloggingd
+-	0	com.apple.cloudphotod
+
+[exit 0]
+=== launchctl print "gui/$(id -u)" | head -20
+gui/501 = {
+	type = login
+	handle = 100002
+	active count = 452
+	service count = 451
+	active service count = 172
+	creator = loginwindow[164]
+	creator euid = 0
+	session = Aqua
+	endpoint destination = com.apple.xpc.launchd.domain.user.501
+	auxiliary bootstrapper = com.apple.xpc.otherbsd (complete)
+	security context = {
+		uid = 501
+		asid = 100002
+	}
+
+	bringup time = 388 ms
+	death port = 0x14233
+
+	environment = {
+
+[exit 0]
+=== launchctl print-disabled system | head -5
+
+	disabled services = {
+		"com.veertu.anka.addons" => enabled
+		"com.veertu.anka.addons.systemsetup" => enabled
+		"com.apple.CSCSupportd" => disabled
+
+[exit 0]
+=== launchctl managername
+Aqua
+
+[exit 0]
+=== log show --last 1m --style compact | head -5
+Timestamp               Ty Process[PID:TID]
+2026-12-18 21:21:54.010 Df heard[423:a02] [com.apple.Hearing:HCHearing] HeardController: BT not yet ready, delaying shutdown check
+2026-12-18 21:21:54.020 E  softwareupdated[277:5f7] [com.apple.AppKit:StateRestoration] -[NSApplication(NSQuietSafeQuit) _updateCanQuitQuietlyAndSafely] _LSSetApplicationInformationItem(NSCanQuitQuietlyAndSafely) returned error -50
+2026-12-18 21:21:54.020 Df softwareupdated[277:5f7] [com.apple.AppKit:AutomaticTermination] void _updateToReflectAutomaticTerminationState(void) Setting _kLSApplicationWouldBeTerminatedByTALKey=1
+2026-12-18 21:21:54.023 Df softwareupdated[277:1741] [com.apple.CFNetwork:Default] Task <0BE33158-BB3E-485C-A09D-1B49CD8413E9>.<0> received response, status 200 content K
+
+[exit 0]
+=== log help 2>&1 | head -5
+usage:
+    log <command>
+
+global options:
+    -?, --help
+
+[exit 0]
+=== log stats | head -8
+== archive =============================================================
+size:               234,109,936 bytes
+                    883,521,609 bytes (uncompressed)
+start:              Mon Oct  5 04:11:43 2026
+end:                Fri Dec 18 21:22:56 2026
+statedump:          1,499
+
+events:             [       total        log      trace   signpost       loss ]
+
+[exit 0]
+=== log config --status
+log: Must be root to run 'config' command
+
+[exit 77]
+=== ls /Library/Logs/DiagnosticReports | head -3
+bsdtar_2026-12-16-125052_Ankas-Virtual-Machine.diag
+cp_2026-12-16-122056_Ankas-Virtual-Machine.diag
+curl_2026-12-16-122151_Ankas-Virtual-Machine.diag
+
+[exit 0]
+=== ls ~/Library/Logs | head -5
+Assistant
+Baseband
+CoreSimulator
+DiagnosticReports
+fsck_hfs.log
+
+[exit 0]
+=== ls /var/log | head -10
+anka.log
+apache2
+asl
+CDIS.custom
+com.apple.xpc.launchd
+CoreDuet
+cups
+DiagnosticMessages
+dm
+fsck_apfs_error.log
+
+[exit 0]
+=== spindump -h 2>&1 | head -3
+
+usage: spindump [<pid/partial name> [duration [interval]]] <options>
+
+
+[exit 0]
+=== sample 2>&1 | head -3
+[invalid usage]: no process id or name or memgraph specified
+
+Usage: sample <pid | partial-process-name> [duration [samplingInterval]] [options...]
+
+[exit 0]
+=== vmmap -summary $$ | head -8
+Process:         bash [4831]
+Path:            /bin/bash
+Load Address:    0x100184000
+Identifier:      bash
+Version:         147
+Code Type:       ARM64E
+Platform:        macOS
+Parent Process:  bash [1206]
+
+[exit 0]
+=== otool -L /bin/ls
+/bin/ls:
+	/usr/lib/libutil.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+
+[exit 0]
+=== otool -hv /bin/ls
+/bin/ls:
+Mach header
+      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags
+MH_MAGIC_64    ARM64          E USR00     EXECUTE    20       1712   NOUNDEFS DYLDLINK TWOLEVEL PIE
+
+[exit 0]
+=== lipo -info /bin/ls
+Architectures in the fat file: /bin/ls are: x86_64 arm64e arm64e.x1 
+
+[exit 0]
+=== file /bin/ls
+/bin/ls: Mach-O universal binary with 3 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e] [arm64e.x1:Mach-O 64-bit executable arm64e.x1]
+/bin/ls (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/bin/ls (for architecture arm64e):	Mach-O 64-bit executable arm64e
+/bin/ls (for architecture arm64e.x1):	Mach-O 64-bit executable arm64e.x1
+
+[exit 0]
+=== vtool -show /bin/ls | head -8
+/bin/ls (architecture x86_64):
+Load command 9
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform MACOS
+    minos 10.14
+      sdk 27.0
+   ntools 1
+
+[exit 0]
+=== nm -m /bin/ls | head -3
+
+/bin/ls (for architecture x86_64):
+                 (undefined) external __DefaultRuneLocale (from libSystem)
+LLVM ERROR: IO failure on output stream: Broken pipe
+
+[exit 0]
+=== dyld_info -platform /bin/ls
+/bin/ls [x86_64]:
+    -platform:
+        platform     minOS      sdk
+           macOS     10.14     27.0   
+/bin/ls [arm64e]:
+    -platform:
+        platform     minOS      sdk
+           macOS     11.0      27.0   
+/bin/ls [arm64e.x1]:
+    -platform:
+        platform     minOS      sdk
+           macOS     11.0      27.0   
+
+[exit 0]
+=== codesign -dv --verbose=4 /bin/ls
+Executable=/bin/ls
+Identifier=com.apple.ls
+Format=Mach-O universal (x86_64 arm64e arm64e.x1)
+CodeDirectory v=20400 size=325 flags=0x0(none) hashes=5+2 location=embedded
+Platform identifier=26
+VersionPlatform=1
+VersionMin=720896
+VersionSDK=1769472
+Hash type=sha256 size=32
+CandidateCDHash sha256=45d1613a435c6cb05794cbb585587a5245989943
+CandidateCDHashFull sha256=45d1613a435c6cb05794cbb585587a5245989943ad1999f183d0f165a4750244
+Hash choices=sha256
+CMSDigest=45d1613a435c6cb05794cbb585587a5245989943ad1999f183d0f165a4750244
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=32768
+Executable Segment flags=0x1
+Page size=16384
+CDHash=45d1613a435c6cb05794cbb585587a5245989943
+Signature size=4202
+Authority=macOS Software Signing
+Authority=Apple Code Signing Certification Authority
+Authority=Apple Root CA
+Signed Time=Aug 8, 2026 at 8:31:18 PM
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=1 size=60
+Total signatures=1
+Chosen signature=1
+
+[exit 0]
+=== codesign --verify --deep --strict --verbose=2 /bin/ls
+/bin/ls: valid on disk
+/bin/ls: satisfies its Designated Requirement
+
+[exit 0]
+=== codesign -dv /Applications/Safari.app
+Executable=/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/MacOS/Safari
+Identifier=com.apple.Safari
+Format=app bundle with Mach-O universal (x86_64 arm64e arm64e.x1)
+CodeDirectory v=20400 size=457 flags=0x2000(library-validation) hashes=3+8 location=embedded
+Platform identifier=26
+Signature size=4567
+Signed Time=Sep 24, 2026 at 7:19:44 AM
+Info.plist entries=48
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=1575
+Internal requirements count=1 size=64
+
+[exit 0]
+=== pkgutil --pkgs | head -5
+com.apple.pkg.CLTools_SDK_macOS13
+com.apple.pkg.CLTools_SDK_macOS12
+com.apple.pkg.CLTools_Executables
+com.apple.files.data-template
+com.apple.pkg.CLTools_SDK_macOS_LMOS
+
+[exit 0]
+=== pkgutil --help 2>&1 | head -5
+Usage: pkgutil [OPTIONS] [COMMANDS] ...
+
+Options:
+  --help                 Show this usage guide
+  --verbose, -v          Show contextual information and format for easy reading
+
+[exit 0]
+=== lldb --version
+lldb-2103.0.34.103
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+
+[exit 0]
+=== xcodebuild -version
+Xcode 27.1
+Build version 27A9275
+
+[exit 0]
+=== xcrun --show-sdk-path
+/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+
+[exit 0]
+=== xcrun --show-sdk-version
+27.0
+
+[exit 0]
+=== xcode-select -p
+/Applications/Xcode_27.1.app/Contents/Developer
+
+[exit 0]
+=== xcrun notarytool --version
+1.1.3 (42)
+
+[exit 0]
+=== xcrun stapler 2>&1 | head -3
+Usage: stapler staple [-q] [-v] path
+        Retrieves a ticket and attaches it to the supported file
+        format at path.
+
+[exit 0]
+=== swift --version
+swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+
+[exit 0]
+=== clang --version | head -2
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+
+[exit 0]
+=== git --version
+git version 2.56.1
+
+[exit 0]
+=== brew --version
+Homebrew 7.0.21
+
+[exit 0]
+=== python3 --version
+Python 3.15.3
+
+[exit 0]
+=== plutil -p /System/Library/CoreServices/SystemVersion.plist
+{
+  "BuildID" => "0B27979E-B7E7-11F1-B3D2-24EC53F49301"
+  "iOSSupportVersion" => "27.0"
+  "ProductBuildVersion" => "26A434"
+  "ProductCopyright" => "1983-2026 Apple Inc."
+  "ProductName" => "macOS"
+  "ProductUserVisibleVersion" => "27.0.1"
+  "ProductVersion" => "27.0.1"
+}
+
+[exit 0]
+=== plutil -lint /System/Library/CoreServices/SystemVersion.plist
+/System/Library/CoreServices/SystemVersion.plist: OK
+
+[exit 0]
+=== defaults read com.apple.finder 2>&1 | head -5
+{
+    ComputerViewSettings =     {
+        CustomViewStyleVersion = 1;
+        IconViewSettings =         {
+            arrangeBy = name;
+
+[exit 0]
+=== defaults domains | head -c 300
+.GlobalPreferences_m, ContextStoreAgent, TokenBucketRateLimiter, com.apple.APFSUserAgent, com.apple.Accessibility, com.apple.Accessibility.Assets, com.apple.AdLib, com.apple.AdPlatforms, com.apple.AddressBook, com.apple.AddressBook.abd, com.apple.AppleMediaServices, com.apple.AppleMultitouchMouse, c
+[exit 0]
+=== defaults read NSGlobalDomain AppleLanguages
+(
+    "en-US"
+)
+
+[exit 0]
+=== echo "int main(void){return 0;}" > h.c; clang h.c -o h && ./h; echo run-rc=$?; codesign -dv h 2>&1 | head -5
+run-rc=0
+Executable=/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.lf8WcPtkMM/h
+Identifier=h
+Format=Mach-O thin (arm64)
+CodeDirectory v=20400 size=250 flags=0x20002(adhoc,linker-signed) hashes=5+0 location=embedded
+Signature=adhoc
+
+[exit 0]
+=== codesign -s - -f h && codesign -dv h 2>&1 | head -8
+h: replacing existing signature
+Executable=/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.lf8WcPtkMM/h
+Identifier=h-55554944ed60157d0a2030c9b4881921b5b603d2
+Format=Mach-O thin (arm64)
+CodeDirectory v=20400 size=259 flags=0x2(adhoc) hashes=2+2 location=embedded
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+
+[exit 0]
+=== codesign --verify --verbose h
+h: valid on disk
+h: satisfies its Designated Requirement
+
+[exit 0]
+=== xattr -w com.apple.quarantine "0083;5f8f0000;Safari;" h && xattr -l h
+com.apple.quarantine: 0083;5f8f0000;Safari;
+
+[exit 0]
+=== spctl --assess --type execute -vv h
+h: rejected
+
+[exit 3]
+=== hdiutil create -size 4m -fs APFS -volname T t.dmg && hdiutil attach t.dmg -nobrowse && ls /Volumes/T && hdiutil detach /Volumes/T
+created: /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.lf8WcPtkMM/t.dmghdiutil: WARNING: 'hdiutil create -size -volname ...' is deprecated. Please use 'diskutil image create from/blank -size --volumeName ...' instead.
+
+hdiutil: WARNING: 'hdiutil attach -nobrowse ...' is deprecated. Please use 'diskutil image attach --mountOptions nobrowse ...' instead.
+/dev/disk5          	GUID_partition_scheme          	
+/dev/disk5s1        	Apple_APFS                     	
+/dev/disk6          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk6s1        	41504653-0000-11AA-AA11-0030654	/Volumes/T
+hdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.
+"disk5" ejected.
+
+[exit 0]
+=== hdiutil help 2>&1 | head -3
+Usage: hdiutil <verb> <options>
+<verb> is one of the following:
+help
+
+[exit 0]
+=== ditto --help 2>&1 | head -3
+Usage: ditto [ <options> ] src [ ... src ] dst
+
+    <options> are any of:
+
+[exit 0]
+=== security list-keychains
+    "/Users/runner/Library/Keychains/login.keychain-db"
+    "/Library/Keychains/System.keychain"
+
+[exit 0]
+=== security default-keychain
+    "/Users/runner/Library/Keychains/login.keychain-db"
+
+[exit 0]
+=== security find-certificate -a -c "Apple Root CA" /System/Library/Keychains/SystemRootCertificates.keychain | grep -c labl
+3
+
+[exit 0]
+=== security find-generic-password -s nonexistent-service-xyz
+security: SecKeychainSearchCopyNext: The specified item could not be found in the keychain.
+
+[exit 44]
+=== security authorizationdb read system.preferences 2>&1 | head -3
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+
+[exit 0]
+=== tccutil help 2>&1 | head -3
+tccutil: Usage: tccutil reset SERVICE [BUNDLE_ID]
+
+[exit 0]
+=== sqlite3 -version
+3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)
+
+[exit 0]
+=== git -C "$W" init -q x && git -C x config --list --show-origin | head -3
+file:/opt/homebrew/etc/gitconfig	credential.helper=osxkeychain
+file:/opt/homebrew/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:/opt/homebrew/etc/gitconfig	filter.lfs.required=true
+
+[exit 0]
+=== env | grep -c ^
+108
+
+[exit 0]
+=== echo "$SHELL"; ps -p $$ -o comm=
+/bin/bash
+bash
+
+[exit 0]
+=== who -b
+                 system boot  Dec 18 21:20 
+
+[exit 0]
+=== uptime
+21:24  up 4 mins, 1 user, load averages: 14.62 30.80 17.05
+
+[exit 0]
+=== last -3
+runner     console                         Fri Dec 18 21:20   still logged in
+reboot time                                Fri Dec 18 21:20
+shutdown time                              Wed Dec 16 13:07
+
+[exit 0]
+=== sudo -n -l | head -5
+Matching Defaults entries for runner on iad20-fj925-27364a7d-98c2-4ea5-9c54-3f6993a0daed-E2005858567B:
+    env_reset, env_keep+=BLOCKSIZE, env_keep+="COLORFGBG COLORTERM", env_keep+=__CF_USER_TEXT_ENCODING, env_keep+="CHARSET LANG LANGUAGE LC_ALL LC_COLLATE LC_CTYPE", env_keep+="LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME", env_keep+="LINES COLUMNS", env_keep+=LSCOLORS, env_keep+=SSH_AUTH_SOCK, env_keep+=TZ, env_keep+="DISPLAY XAUTHORIZATION XAUTHORITY", env_keep+="EDITOR VISUAL", env_keep+="HOME MAIL", lecture_file=/etc/sudo_lecture, !log_allowed
+
+User runner may run the following commands on iad20-fj925-27364a7d-98c2-4ea5-9c54-3f6993a0daed-E2005858567B:
+    (ALL) NOPASSWD: ALL
+
+[exit 0]
+=== sudo -V | head -1
+Sudo version 1.9.17p2
+
+[exit 0]
+=== visudo -c 2>&1 | head -2
+visudo: unable to open /private/etc/sudoers: Permission denied
+
+[exit 0]

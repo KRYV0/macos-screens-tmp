@@ -1,0 +1,35 @@
+# v8: проверка утверждений глав (BSD-утилиты, diskutil, fdesetup, softwareupdate и др.) на настоящей macOS.
+# Одноразовый публичный репозиторий. Скрипт читает состояние и пишет только во временный каталог.
+name: macos-v9
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  claims:
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, tag: macos-15 }
+          - { os: macos-15-intel, tag: macos-15-intel }
+          - { os: macos-26, tag: macos-26 }
+          - { os: xcode-27, tag: xcode-27 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Прогон проверок
+        timeout-minutes: 30
+        run: bash labs/macos/verify-claims2.sh "$PWD/claims-out" || true
+      - name: Сохранить результаты
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "results10-${{ matrix.tag }}"
+          mkdir -p results
+          cp -R claims-out/* results/ || true
+          git add -f results
+          git commit -m "claims10 ${{ matrix.tag }}"
+          git push origin "results10-${{ matrix.tag }}"
